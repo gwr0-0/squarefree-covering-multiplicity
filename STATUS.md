@@ -1,0 +1,224 @@
+# Status of claims
+
+Checkpoint date: 2026-12-24. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
+
+## Standing external input
+
+The proofs labelled `[proved]` below use the scalar independent-exponent comparison theorem (SCAL) of Dai–Li–Li–Yi for squarefree moduli. The relevant forms are stated in the proof reports. SCAL is a cited published theorem, not reproved inside this repository. All arithmetic certificates downstream of it are checked separately where indicated.
+
+For the free-box normalization, removing at most \(r\) singleton boxes per coordinate leaves directions of size at least two and at most \(r\) boxes per direction. Put \(q_i=p_i-r\). The scalar inequality used is
+
+\[
+1\le U_n^{(r)}(c):=\sum_{j=1}^n c_j\,
+  \mathbb E\!\left[
+  \left(\frac{r(2^{K_{j-1}}-1)}{q_j}-\delta_j\right)_+
+  \right],
+\]
+
+where \(B_i\sim\mathrm{Bernoulli}(c_i/q_i)\) independently, \(K_{j-1}=B_1+\cdots+B_{j-1}\), \(\delta_j=1-1/c_j\), and \(1\le c_j\le q_j\).
+
+<a id="s1"></a>
+## S1. All-\(n\) no-2 theorem
+
+**Status:** `[proved]` using SCAL.
+
+For every \(n\) and all distinct odd primes \(p_1<\cdots<p_n\) with \(p_1\ge5\), no 2-admissible family covers \(B_n\). Equivalently,
+
+\[
+r^*(n)\ge3\quad\text{for all }n,\qquad
+r^*_\infty(p)\ge3\quad\text{for all }p\ge5.
+\]
+
+The proof takes \(c=3/2\) and gives a uniformly bounded \(U_n<1\), with an analytic tail. Authoritative report: `docs/originals/erdos7-distortion-alln-result.md`. It was independently audited: PASS WITH CORRECTIONS; the final version incorporates the corrections.
+
+<a id="s2"></a>
+## S2. Explicit \(p_1=5,n=8\) 3-cover
+
+**Status:** `[verified]`, exact enumeration of every point.
+
+For primes \((5,7,11,13,17,19,23,29)\), the family has 255 directions with exactly 3 boxes each: 741 non-singleton boxes and 24 singleton boxes, 765 boxes total. On the free box of size \(|\!F\!|=74{,}547{,}200\), where singleton rows are removed, there are 0 holes, minimum coverage 1 and maximum 7. On the full box of size \(|\!B_8\!|=1{,}078{,}282{,}205\), there are 0 holes, minimum coverage 1 and maximum 8. The histogram sums and total point visits are checked by the verifier.
+
+Canonical files:
+
+- `artifacts/lns8/best_family8.json`, SHA-256 `ee653a3552581b1eef0c154146479e6b0585161d4007948c641d4b54781a7a5c`;
+- `artifacts/lns8/best_family8.init8`, SHA-256 `d1f005bdb2c8b7d32f7e4311704140060841d1d1001f4792a941f35aed0cd085`.
+
+Authoritative report: `docs/originals/erdos7-rstar3-equals3.md`. The JSON and full-box enumeration were independently audited in `artifacts/lns8/ref8zero/`.
+
+<a id="s3"></a>
+## S3. \(r^*_\infty(5)=3\)
+
+**Status:** `[proved + verified]`.
+
+Lifting the n=8 cover gives \(r^*(n)\le3\) for every \(n\ge8\). S1 gives the lower bound 3. Therefore
+
+\[
+r^*(n)=3\quad(n\ge8),\qquad r^*_\infty(5)=3.
+\]
+
+<a id="s4"></a>
+## S4. All-\(n\) no-3 theorem at \(p_1=7\)
+
+**Status:** `[proved]` with an exact directed-arithmetic certificate.
+
+For primes starting at \(p=7\), no 3-admissible squarefree box cover exists for any \(n\). Hence \(r^*_\infty(7)\ge4\). The certificate uses a capped scalar schedule and evaluates
+
+\[
+U_N^{\text{upper}}+\text{truncation}^{\text{upper}}+\text{tail}^{\text{upper}}
+  < 0.892335531282636\ldots < 1
+\]
+
+at \(N=200000\). The original certificate was independently audited: PASS WITH CORRECTIONS (documentary/justification corrections; value stands). Authoritative proof: `docs/originals/erdos7-p7alln-result.md` and `artifacts/p7cert/FINDINGS.md`.
+
+<a id="s5"></a>
+## S5. Explicit \(p_1=7,n=5\) 5-cover
+
+**Status:** `[verified]`, exact enumeration by independent pure-Python code.
+
+Primes are \((7,11,13,17,19)\). With \(q=p-5=(2,6,8,12,14)\), the 84 non-singleton boxes occupy 17 directions: 16 directions have 5 boxes and the mask-21 direction has 4. Adding the 25 singleton boxes gives 109 boxes on the full box of size \(323{,}323\). Both free and full checks have 0 holes; full maximum multiplicity is 5.
+
+Canonical witness: `artifacts/p7r5n5/best_p7r5_n5_84.init`, SHA-256 `bf547594f49ec8cd51dde38f61e670ac7c00a1e2fe2148c49c26ba85c09ff68c`.
+
+Authoritative report: `docs/originals/erdos7-p7r5-cover-result.md`. The witness and enumerations are in `artifacts/p7r5n5/`.
+
+<a id="s6"></a>
+## S6. Exact \(r=4\) obstruction through \(n=10\), and the \(p=7\) bracket
+
+**Status:** `[proved]` from SCAL plus exact rational computation; `[verified]` for the rational values.
+
+For \(q=(3,7,9,13,15,19,25,27,33,37)\) and the admissible schedule
+
+\[
+c=(1,1,1,13/9,15/11,19/15,25/13,9/5,11/7,37/9),
+\]
+
+exact rational Poisson-binomial evaluation gives
+
+\[
+U_{10}^{(4)}(c)=\frac{928138856}{940355325}
+  =0.9870086671758891\ldots<1.
+\]
+
+Therefore no 4-admissible cover exists at any \(n\le10\). Combined with S5,
+
+\[
+r^*(n)=5\quad(5\le n\le10),\qquad
+4\le r^*_\infty(7)\le5.
+\]
+
+Moreover \(r^*_\infty(7)=4\) if and only if some 4-admissible cover exists at some \(n\ge11\).
+
+At \(n=11\), the best schedule found gives \(U_{11}^{(4)}=110644325768/105354624375>1\). That is an exact value **at one schedule**, not a lower bound over all schedules. The reported near-minimum \(m_{11}\approx1.050208535\) is `[numerical]` and is not a theorem. Authoritative report: `artifacts/p7r4dist/FINDINGS.md`; original overview: `docs/originals/erdos7-p7r4-result.md`.
+
+<a id="s7"></a>
+## S7. Shifted \(r=4\) obstruction for primes at least 11
+
+**Status:** `[proved]`, after repair, using SCAL and directed arithmetic.
+
+There is no 4-admissible cover when every coordinate prime is at least 11. The repaired certificate evaluates
+
+\[
+U_N^{\text{upper}}+\text{truncation}^{\text{upper}}+\text{tail}^{\text{upper}}
+  <0.7770965548313518906<1
+\]
+
+at \(N=100000\), last prime \(1{,}299{,}791\), \(K_{\max}=80\). Hence
+
+\[
+r^*_\infty(p)\ge5\quad\text{for every prime }p\ge11.
+\]
+
+The submitted version of this certificate had an incorrect Chernoff exponent and an invalid direction for the Abel boundary term; it was repaired without changing the intended theorem. The authoritative repaired proof and audit are `artifacts/smallprime_audit/AUDIT.md`; use `corrected_certificate.py`, not the older submitted formulas. The corollary is `docs/originals/erdos7-shifted-prime-corollary.md`.
+
+For the upper bound at \(p=11\), slicing the verified \(p=7\) 5-cover gives \(r^*_\infty(11)\le10\), so
+
+\[
+5\le r^*_\infty(11)\le10.
+\]
+
+**Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through \(n=27\) gives
+
+\[
+U_{27}^{(5)}=\frac{9224808540600476000032135714485240785}
+{9241270098272022648973448437524848448}
+=0.9982186909919856\ldots<1.
+\]
+
+Therefore no 5-admissible cover exists for \(n\le27\) at primes starting 11. The certificate and script are `research/rstar11/scalar_n27_exact.json` and `exact_scalar_n27.py`; `FINDINGS.md` records the search. Numerical optimization indicates that the all-n r=5 scalar method crosses 1 at n=28, so this does not prove a lower bound of 6 for all n. The finite exact result is labelled `[proved]` from SCAL plus exact arithmetic; the crossing is `[numerical]`.
+
+<a id="s8"></a>
+## S8. Certified prime staircase
+
+**Status:** `[proved]` conditional on SCAL, with exact rational certificate identities verified by script.
+
+The latest envelope is in `artifacts/staircase_more/REPORT.md` and `artifacts/staircase_more/certificates2.json`. It has 35 certified record rows and implies:
+
+| primes \(p\ge\) | certified lower bound on \(r^*_\infty(p)\) |
+|---:|---:|
+| 13 | 6 |
+| 17 | 7 |
+| 19 | 8 |
+| 23 | 10 |
+| 29 | 11 |
+| 31 | 12 |
+| 37 | 14 |
+| 41 | 15 |
+| 43 | 16 |
+| 47 | 18 |
+| 53 | 19 |
+| 59 | 20 |
+| 61 | 22 |
+| 67 | 23 |
+| 71 | 24 |
+| 73 | 26 |
+| 79 | 27 |
+| 83 | 28 |
+| 89 | 30 |
+| 97 | 31 |
+| 101 | 32 |
+| 103 | 33 |
+| 107 | 34 |
+| 109 | 35 |
+| 113 | 36 |
+| 127 | 38 |
+| 131 | 39 |
+| 137 | 40 |
+| 139 | 41 |
+| 149 | 42 |
+| 151 | 43 |
+| 157 | 44 |
+| 163 | 45 |
+| 167 | 46 |
+
+Every row satisfies \(U_N^++\mathrm{trunc}^++\mathrm{tail}^+=T^+<1\) as an exact `Fraction`; the analytic tail is upper-bounded by directed arithmetic. `artifacts/staircase_more/audit_independent.py` audits the parent codes and selected rows, but it is not a substitute for re-running `verify_certificates2.py`. The earlier `artifacts/prime_staircase/` data is retained only because the independent audit script reads it; its older envelope is superseded and must not be cited. The transition at \(p=23\) is 10 (not the obsolete 9), and \(p=29\) gives 11.
+
+<a id="s9"></a>
+## S9. Forgoing-tree exclusions
+
+**Status:** `[computer-assisted]`, solver-status evidence, not independent certificates.
+
+A finite rooted forgoing tree is a restricted recursive structure for an \(r\)-admissible cover. It does not represent every general cover. The excluded results concern **only** this subclass.
+
+- No finite 4-admissible forgoing tree with at most 15 split primes. This combines all-n construction bounds with corrected MILP exclusions through n=15. See `docs/originals/erdos7-round74-forgoing-n15-result.md` and the round72/73 reports.
+- At n=16 (primes through 67), only root ranks 0, 1, 3 (primes 7, 11, 17) returned infeasible. Other roots were killed while their root LP was still running, or not attempted. n=16 is therefore open. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/n16_forgoing/REPORT.md`.
+- The earlier n=12–14 claims were initially affected by a saturation-encoding bug and were later rebuilt and rerun. Only the rebuilt results are cited. See `RETRACTIONS.md`.
+
+These results do **not** prove \(r^*_\infty(7)\ge6\), do **not** prove no general 4-cover, and do **not** affect the upper bound 5 from the explicit cover.
+
+<a id="s10"></a>
+## S10. All-\(n\) forgoing LP observation
+
+**Status:** `[proved]` for the stated LP feasibility observation; the proposed all-\(n\) conclusion remains `[open]`.
+
+At n=13 and root prime 7, the full compact base LP plus the six valid cuts has minimum objective 7 and a feasible point. Padding by zeros makes the base LP feasible for all larger \(n\). Hence the current linear base plus those six cuts cannot give an all-\(n\) Farkas obstruction. The reduced base LP has a fractional star with value 4, showing where integrality enters. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/forgoing_alln_theorem/REPORT.md`.
+
+## Current headline
+
+\[
+\boxed{r^*_\infty(5)=3},\qquad
+\boxed{r^*_\infty(7)\in\{4,5\}},
+\qquad
+\boxed{r^*_\infty(11)\in[5,10]}.
+\]
+
+The official Erdős–Selfridge problem is still untouched.

@@ -1,0 +1,15 @@
+PASS independent NumPy exact free-box coverage check
+numpy_version = 2.5.5
+input = best_family8.json (parsed directly; not lns8 txt/init8/verifier)
+shape = (2, 4, 8, 10, 14, 16, 20, 26); |F| = 74547200
+non-singleton boxes added = 741; singleton rows skipped on F = 8
+total point visits (sum of box volumes) = 152698335
+holes = 0 / 74547200
+covered = 74547200; nonzero fraction = 1.000000000000
+minimum coverage on F = 1; maximum coverage = 7
+coverage histogram = 0:0 1:26612599 2:25459408 3:15826784 4:5625497 5:954863 6:66078 7:1971
+histogram total = 74547200; weighted coverage sum = 152698335
+weighted sum equals total point visits: True
+histogram exactly matches lns8 verify8_free_best.log: True
+timing: load=0.000159s alloc=0.000007s fill(741 boxes)=0.047310s count+histogram=0.307056s total=0.354532s
+platform = darwin; ru_maxrss = 773177344 (bytes on macOS, KiB on Linux)

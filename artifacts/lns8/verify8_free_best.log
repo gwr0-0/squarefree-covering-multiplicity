@@ -1,0 +1,5 @@
+F=74547200 boxes=741 directions_with_boxes=247 max_per_direction=3
+holes free: 0 / 74547200 = 0.0000000000
+max coverage multiplicity: 7
+coverage histogram: 0:0 1:26612599 2:25459408 3:15826784 4:5625497 5:954863 6:66078 7:1971
+OK free-box verification

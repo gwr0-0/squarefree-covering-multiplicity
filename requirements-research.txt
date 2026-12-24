@@ -1,0 +1,9 @@
+# Optional dependencies for continuing exploratory research.
+# The checkpoint itself does not need these.
+numpy>=2.0
+scipy>=1.11
+ortools>=9.10
+
+# The n15/n16 forgoing MILP scripts also require the Python package `highspy`
+# (HiGHS). It was not installed in the default Python environment used for the
+# checkpoint; install an environment-appropriate build before rerunning them.

@@ -1,0 +1,19 @@
+slab a0=0: size=215656441 holes=0 max_cov=8 hist=[0, 17908843, 66223619, 77334043, 41290588, 11239097, 1558473, 99591, 2187] elapsed=1.599901s
+slab a0=1: size=215656441 holes=0 max_cov=8 hist=[0, 17908843, 66223619, 77334043, 41290588, 11239097, 1558473, 99591, 2187] elapsed=0.897036s
+slab a0=2: size=215656441 holes=0 max_cov=8 hist=[0, 17908843, 66223619, 77334043, 41290588, 11239097, 1558473, 99591, 2187] elapsed=0.850644s
+slab a0=3: size=215656441 holes=0 max_cov=7 hist=[0, 45706027, 83218160, 60014449, 22009563, 4286771, 407691, 13780] elapsed=0.881998s
+slab a0=4: size=215656441 holes=0 max_cov=7 hist=[0, 9752328, 46453721, 77444272, 58258427, 20491872, 3101577, 154244] elapsed=1.065271s
+PASS independent NumPy exact full-B slab coverage check
+full box size |B| = 1078282205; slabs = 5 of shape (7, 11, 13, 17, 19, 23, 29)
+boxes represented in decoded JSON = 765
+total point visits (sum of full-B box volumes) = 3035719785
+holes full = 0 / 1078282205
+covered = 1078282205; nonzero fraction = 1.000000000000
+minimum coverage on B = 1
+maximum coverage on B = 8
+coverage histogram = 1:109184884 2:328342738 3:369460850 4:204139754 5:58495934 6:8184687 7:466797 8:6561
+histogram total = 1078282205; weighted coverage sum = 3035719785
+weighted sum equals total box volumes: True
+matches lns8 full-box max coverage multiplicity: 8
+timing: load=0.000293s slabs_total=5.294850s wall_total=5.295627s
+platform = darwin; ru_maxrss = 2175565824 (bytes on macOS, KiB on Linux)

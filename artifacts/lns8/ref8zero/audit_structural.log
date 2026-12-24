@@ -1,0 +1,29 @@
+PASS structural/CRT audit (independent implementation)
+primes p = [5, 7, 11, 13, 17, 19, 23, 29]
+free box sizes q = p-3 = [2, 4, 8, 10, 14, 16, 20, 26]
+|B| = prod p_i = 1078282205
+|F| = prod q_i = 74547200
+|B\F| = 1003735005; singleton union inclusion-exclusion = 1003735005
+JSON rows = 255; distinct directions = 255
+singleton rows = 8; singleton boxes = 24
+non-singleton rows = 247; non-singleton boxes = 741
+total boxes = 765; class-count histogram = {3: 255}
+non-singleton directions by |S| = {2: 28, 3: 56, 4: 70, 5: 56, 6: 28, 7: 8, 8: 1}
+all singleton rows are exactly [1<<i, p_i, [0,1,2]] for i=0..7
+all 247 masks with |S|>=2 present; all 8 unit masks present; no mask repeated; <=3 boxes/direction (exactly 3 each)
+non-singleton fixed-residue constraints = 3048
+per-coordinate fixed residues min = [3, 3, 3, 3, 3, 3, 3, 3]
+per-coordinate fixed residues max = [4, 6, 10, 12, 16, 18, 22, 28]
+CRT reconstructions checked = 765; all exact
+B-box volumes range: [1, 215656441]
+F-restriction volumes range: [1, 9318400]
+sum full-B volumes over singleton boxes = 2264733708
+sum full-B volumes over non-singleton boxes = 770986077
+sum full-B volumes over all 765 boxes = 3035719785
+sum induced-F volumes over 741 non-singleton boxes = 152698335 (per-point mean 2.048344337547)
+cross-format checks: init8 -> JSON = 247/247 directions, 741/741 boxes; txt -> JSON = 255/255 masks, 765/765 boxes
+sha256 best_family8.json = ee653a3552581b1eef0c154146479e6b0585161d4007948c641d4b54781a7a5c
+sha256 best_family8.init8 = d1f005bdb2c8b7d32f7e4311704140060841d1d1001f4792a941f35aed0cd085
+sha256 best_family8.txt = 4cb3c81633811b1badcf666ea4f918d9de6bfe0dd0b42c6c969175c8e493f691
+stored hash file matches JSON and init8 hashes; txt has no saved hash entry
+elapsed_seconds = 0.005019; platform = darwin; ru_maxrss = 18907136 (bytes on macOS, KiB on Linux)
