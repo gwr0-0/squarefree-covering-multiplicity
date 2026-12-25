@@ -1,0 +1,2 @@
+{'partially_blocked': 196, 'iterates': 168, 'fixed': 10, 'zero_residual': 2, 'latent': 3605, 'states': 182453, 'systems': 42}
+PASS

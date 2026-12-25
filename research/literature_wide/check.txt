@@ -1,0 +1,5 @@
+trees 19766 n_max 16 full_and_deleted_systems 165 all_choices 110179
+two_components_four_parts PASS
+ordered_minor_obstructions 864
+fixed_order_clique_comparisons 1152 half_bound_above_zero_branch 61 actual_above_zero_branch 6
+PASS

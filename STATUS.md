@@ -306,7 +306,9 @@ At n=13 and root prime 7, the full compact base LP plus the six valid cuts has m
 
 ## Related research archived on 2026-12-25
 
-The [research index](research/INDEX.md) records the separate rough-covering and transversal projects. The [latest draft](research/overlap_02815/PROOF.md) gives a written argument for the coefficient 0.2815 in the complete-graph pairwise model and exact finite counting checks. Independent review is pending. The squarefree claims S1–S10 and their hypotheses remain unchanged. The root manifest covers file integrity across both collections.
+The [research index](research/INDEX.md) separates the rough-covering and transversal projects from S1–S10. The [0.2815 argument](research/overlap_02815_followup/revision/PROOF.md) for all \(n\ge2\) has a written proof [proved] and finite counting checks [verified]. The [review](research/overlap_02815_referee/REFEREE_REPORT.md) applies to the original draft. The [follow-up](research/overlap_02815_followup/REVIEW.md) clarifies the interval of convexity and corrects parts of the review.
+
+The subsequent [17/60 draft](research/joint_slack/PROOF.md) for all \(n\ge2\), the [0.2835 draft](research/blocker_tails/APPLICATION.md) for \(n\ge23000\), and the [extremal counting notes](research/INDEX.md#counting) await independent mathematical review. The [public-source comparison](research/literature_github/REPORT.md) is [searched]. Priority remains [open]. The root manifest checks file integrity only.
 
 ## Current headline
 

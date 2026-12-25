@@ -1,0 +1,46 @@
+snapshot	field	query	rows_in_saved_page	html_sha256
+alpha	abstract	"""hypergraphs"" ""spectral radius"" ""threshold"""	3	de4f4ed04bb168d9231d15b9a715271fe01ae3ff6e47582ebb254a76e4911a13
+arxiv_t	title	independent transversals	42	b6c211419b4802017aee0e7c2535ef377f80a19a620d9cbc87209aa146efef4a
+blow	abstract	"""blow-ups"" ""transversal"" ""density"""	10	7781e5d0305aa0c7e6c923d6d42dae3bdde3e91ff2f3549d9f87a755948c0493
+cliq	abstract	"""cliques"" ""partite"" ""densities"""	19	1eab7f8bc4859ef9c91c0da920fa0a83ec429d155361d65c5b7f1fafef5e7590
+countcsp	abstract	"""counting"" ""Shearer"" ""Lovász"""	0	74c9089c1c4c0de9395568cb7cc4f89990d851db8c885fd92b6fd347df0972d3
+coverage	all	"""cylinder sets"" ""local lemma"""	0	92bd9a3f01c171292ce3de0010bd060f72ef546dc35037a3b866f5f8a5314c52
+cp	abstract	"""independent transversals"" ""average degree"""	4	45b2d357c0345421753022f72c148a8167ddd2377841d218d688e717a99e0c27
+cyl	all	"""cylinder"" ""Shearer"" ""exclusive"""	0	951448b99f2d4371f9897ca26a11ae157fbc56975bc0ee96c6a379fd3e399df0
+den	all	"""density Turán"""	4	aab8f98ad7afd0d2d00ea212cdd000024cc03abdfc76bbd9487ef35fbc271417
+deps	abstract	"""random graph"" ""limited dependencies"""	2	4541dcb2cedefb12ce4338c868d103bf3b4806e5a0445d3316726cf753ec73ff
+exclusive	all	"""exclusive"" ""Shearer"""	3	39d875564bd33295521031e70b729288bc24ba3a05f11bcfada7ed7cb745256d
+extremal	abstract	"""extremal"" ""partial rejection sampling"""	0	409da98e063429647584480210a3ce4776bb8e088620d93315ccb53bc360908f
+g2	all	"""variable version"" ""Shearer"""	1	e7e703f4e0c05c16a2526b5f23337b5108510df21e8aad59fbd15112b055f3d0
+gaps	all	"""beyond Shearer"""	3	f35e90e967c5e0dae460ad155c17b6480f597675a80503985fe8f5a0d376a39f
+gm	abstract	"""density"" ""transversal"" ""multipartite"""	13	3b17c928cadf91027be211b463e73fff8950f374ce235854d5baa8900dff4005
+gt	abstract	"""partite"" ""transversal"" ""copies"""	7	530a58060c13924f0a0e0d28a42200616185e8e43bf6bd59f806d1b185ad2966
+ik	abstract	"""transversal"" ""edge densities"""	6	ec607529bf6f84034cf4816a2e5aff0159e10cee2c7276318549ddde48c00f51
+ita	abstract	"""independent transversals"" ""density"""	11	62ba9a20d6c2097197503f25735e74cd22aaa4fd6fde11aa80a5de42640a8f3b
+llg	abstract	"""Shearer"" ""gap"" ""local lemma"""	4	371b5d839a1ec03b01d7ba95ba3a2316a2b5f7cbb23a921b0e58b8a62056be2a
+lli	all	"""exclusive"" ""local lemma"""	3	0fd18e3b4e9cecc90231401aeac9a7b061936009cbed5880320efed2ae346360
+lllgap	abstract	"""Shearer"" ""variable"" ""local lemma"""	6	a9b23f550203da176c356740c78c8ea56933f4cfc80c50da3e0aef750f3c9d6f
+local	abstract	"""locally dependent"" ""random graphs"""	18	4af1c094979d845562cfe7b62728cd60cb00e4fb9cd85401d5c3a93c33d98b69
+lvar	abstract	"""variable"" ""Lovász Local Lemma"""	38	e95a4bd0f93af13f6c3fc902d566f98be1f2d880c685e9477ec48c22fc7e4658
+mc	abstract	"""clique density"" ""partite"""	0	ee8315b11989eb268b52d724bae72a0505793802fbf7ac55d5500422dfa78972
+mintri	abstract	"""density"" ""tripartite"" ""minimum"""	2	195038c0aba2f6e4be076bd18485bb275f7dd4f5581f2edc199b9357a21a0c06
+mm	abstract	"""independent transversal"" ""number"""	26	d750d3cbffc150539868882f40713065b2f718d1e3e0725030659ef1e2622a67
+mobs	all	"""complete graph"" ""density Turán"""	0	3230da036073391958e2e4a41ceb0385c1112a2788aceff6ab5886e9292da468
+nl	abstract	"""multipartite"" ""clique density"""	1	ce78d4289ed49d033da6c6f57ad9d984bff046e4a761f6cacf00a2ffec3b24f5
+partite	all	"""partite"" ""minimum number"" ""cliques"""	34	9609f1066e6b92103a8ae6a8e84c369606fa719a20d5a42d782c14ea486d8009
+prob	abstract	"""independent random variables"" ""cliques"""	6	a1607b3cf68094cfde8eb1bef96f982125efef8cf692de3d4925f800ec9050fa
+qlll	all	"""quantum"" ""Shearer"" ""Lovász"""	4	12d857c34c9a395ea58eda1d44ed3a77be445d5a7016c7a2815bdc251e30f953
+randgraph	all	"""connectivity"" ""limited dependencies"""	18	1fdb65825f2ce0a9965be75760eaf0a310abb55af8e3087d99ec35c5e576e44a
+spec	all	"""spectral radius"" ""alpha-normal"""	0	8b388a2d42bb123925ad5048968f3c8bea76fadcd1f50cc6cf2244fd54462190
+ss	all	"""repulsive lattice gas"""	3	6839ab959b52e17e800c95f3f8da428d17acc296ebf6f0b150dce082a39166fe
+sup	abstract	"""multipartite"" ""supersaturation"""	0	0955eb3b964d638202f1a8072eae9aa9025c049e497427a2bba906791396e94f
+td	all	"""transversal"" ""critical density"""	30	f30e40027009144ed787a4fa883401962bbdd23e36e0eb9a0d506f86f076f2c4
+td2	abstract	"""partite"" ""density"" ""transversal"""	27	b58f9c12cdcf3d66683efd3329238d6b5614c202e4a08496a0fd9e7d389fc4c3
+trans	all	"""independent transversals"" ""edge density"""	1	2785776b28a9c3b557bb4436d9ef2bbe762211cacf230eb52483c11d08ef6485
+trcl	all	"""transversal cliques"""	0	906b5fd63993d9514239d903d10f884dce9b0395d63ce0113f0d4901b2770d8a
+tri	abstract	"""triangles"" ""tripartite graphs"""	20	162587060ebcfb446882688c144769fd4f888b4dd5a398eebb4751f15a82d959
+trid	all	"""minimal density of triangles"""	2	91c3befb39628773e48af8856b8c2c3fb63c8ede26495859580c0f12c0dccd37
+tur	abstract	"""density"" ""transversal"" ""blowup"""	0	6f6416b50cb07fc92cb436fa322a33cb401add8c0b9bc121e1299f791e3a230f
+twob	all	"""tale of two boundaries"""	0	abef0807870ce55f63629dcff0f913f4c8df14c291e27cb4388bbdf79e926455
+vc	all	"""vertex random graphs"""	7	28ee7f926520a0b19f504fc6d19e3e6c586ac0e3d3e49eaadfbe4eeaf76258f4
+vertex	all	"""vertex-based"" ""random graph"""	1	01e21089c9b439fd347cc2e3e47448269d7616c54139b910474cc539fb14928e

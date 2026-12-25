@@ -66,4 +66,6 @@ If a new session needs to rely on these again from scratch, run those scripts in
 
 ## Research archive, 2026-12-25
 
-The root manifest now also covers the research archive. The core verifier checks the archived bytes. For mathematical checks on the latest review draft run `python3 -B scripts/verify_research.py`. For all ten research packages run `python3 -B scripts/verify_research.py --all`. On Python 3.15.3 the full replay ended with `RESEARCH REPLAY: PASS`. See the [scope and review history](research/INDEX.md). The external Lean build, solver projects and independent reviewers' full workspaces are outside this replay.
+The root manifest covers the research archive. The core verifier checks the archived bytes. Run `python3 -B scripts/verify_research.py` for the five programs in the revised 0.2815 package. Run `python3 -B scripts/verify_research.py --all` for all 18 packages, including the fixed original, independent certificate replay, subsequent drafts and the three literature supplements. The replay uses Python 3.11+ with assertions enabled and the standard library. It runs the independent counting verifier with `--verify independent_certificate.json` and never regenerates that certificate.
+
+See [scope and review history](research/INDEX.md). The replay does not rebuild external Lean projects, rerun literature searches or establish general mathematical arguments. Original search tables preserve tab-separated empty fields. Historical research reports may refer to local files outside the archive.

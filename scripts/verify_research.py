@@ -9,9 +9,20 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1] / "research"
-CURRENT = "overlap_02815"
+CURRENT = "overlap_02815_followup/revision"
 PACKAGES = {
     CURRENT: "constants counting crosscheck finite old_limit",
+    "overlap_02815_followup": (
+        "independent_theorem1 independent_counting independent_finite_enumeration "
+        "independent_old_limit check_slack"
+    ),
+    "joint_slack": "constants counting replay finite",
+    "blocker_tails": "constants finite",
+    "exclusive_stability": "construction_checks stability_checks",
+    "literature_counts": "check_label check_full",
+    "literature_wide": "check",
+    "literature_github": "check",
+    "overlap_02815": "constants counting crosscheck finite old_limit",
     "pair_0272": "constants activation second_check finite",
     "next_directions": "constants tests star_test",
     "harmonic_followup": "check_constants check_finite",
@@ -36,12 +47,21 @@ def replay(name):
                 raise SystemExit(f"Hash mismatch in {name}/{filename}")
     for stem in PACKAGES[name].split():
         script = folder / (stem + ".py")
-        output = subprocess.check_output([sys.executable, "-B", str(script)], cwd=folder)
+        command = [sys.executable, "-B", str(script)]
+        if stem == "independent_counting":
+            # The referee's generator is separate. Replay only the fixed certificate.
+            command.extend(["--verify", "independent_certificate.json"])
+        output = subprocess.check_output(command, cwd=folder)
         if name in ("theorem_d_revision1", "horizon/review"):
             if not output.rstrip().splitlines()[-1].startswith(b"PASS"):
                 raise SystemExit(f"Missing PASS in {name}/{stem}")
         else:
-            expected = script.with_name(script.stem.removeprefix("check_") + ".txt")
+            output_name = stem.split("/")[-1]
+            if name == "overlap_02815_followup":
+                output_name = output_name.removeprefix("independent_")
+            if not script.with_suffix(".txt").is_file():
+                output_name = output_name.removeprefix("check_")
+            expected = script.with_name(output_name + ".txt")
             if output != expected.read_bytes():
                 sys.stdout.buffer.write(output)
                 raise SystemExit(f"Output differs from {expected}. Inspect any platform differences.")

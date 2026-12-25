@@ -1,0 +1,14 @@
+Hsu histogram [(1, 770), (2, 1736), (3, 1752), (4, 1278), (5, 589), (6, 291), (7, 80), (8, 42), (9, 17), (10, 5), (12, 1)] assignments 6561
+u8 interval 20968639441/250000000000 41937278883/500000000000 strictly below 1/9
+three budget examples OK
+grouped choices r D 4 1 valid prefixes [1, 4, 15, 52, 163, 444]
+grouped choices r D 5 1 valid prefixes [1, 5, 24, 110, 478, 1950, 7360]
+grouped choices r D 6 1 valid prefixes [1, 6, 35, 198, 1083, 5706, 28821, 138690]
+grouped choices r D 2 2 valid prefixes [1, 2, 3, 4, 1, 0]
+grouped choices r D 3 2 valid prefixes [1, 3, 8, 20, 39, 73, 63, 51]
+grouped choices r D 4 2 valid prefixes [1, 4, 15, 54, 175, 552, 1439, 3742, 6483, 11752]
+triple tables r=8 D=2 2040
+soft matrix comparisons 155
+J and h exact intervals OK; 99 finite birthday counts
+uniform certificate equality n=3..2048
+PASS

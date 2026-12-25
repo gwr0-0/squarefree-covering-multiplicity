@@ -1,0 +1,2 @@
+{'assignments': 137010, 'systems': 106, 'ratio_ok': 105, 'positive_triple': 102, 'directed_cells': 2368, 'positive_pair_correction': 30, 'cannot_omit_ell': 75, 'positive_change_in_row': 3, 'local_tests': 3876, 'needs_loss': 542, 'nonzero_trim': 809, 'global_nonzero': 19, 'global_k2_nonzero': 7}
+PASS

@@ -1,0 +1,3 @@
+systems {'assignments': 13140, 'scalar': 1362, 'needs_de': 17, 'rho_ne_uv': 551, 'subsets_H': 7156, 'systems': 84, 'triple': 2683}
+including scalar stress {'assignments': 13140, 'scalar': 26362, 'needs_de': 7396, 'rho_ne_uv': 551, 'subsets_H': 7156, 'systems': 84, 'triple': 2683}
+PASS

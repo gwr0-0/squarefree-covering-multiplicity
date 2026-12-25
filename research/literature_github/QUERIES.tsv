@@ -1,0 +1,75 @@
+id	scope	query	reported_results	kept_page_one	utc	snapshot_sha256	incomplete_results
+cm00	commits	"density Turán" is:public	3	3	2026-12-25T11:07:58.835078+00:00	0874427e5ad9adb92706907269b12d3f508b3e2ae9de8133f733ee64d6281b95	False
+cm01	commits	"independent transversals" is:public	151	100	2026-12-25T11:08:05.022013+00:00	fa3f807ab104123c75883fc36dc3fda1d52e911ea8ef389536ed70741215d3e3	False
+cm02	commits	"independent transversal" is:public	155	100	2026-12-25T11:08:10.060434+00:00	8d7fe4a6c620f4e3e56178e4043cc3d6f70353c2761b09172e8a1fd764608e19	False
+cm03	commits	"single-conflict colouring" is:public	0	0	2026-12-25T11:08:13.591516+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+cm04	commits	"uniform star decomposition" is:public	0	0	2026-12-25T11:08:17.594072+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+cm05	commits	"squarefree odd coverings" is:public	1	1	2026-12-25T11:08:21.273378+00:00	5f0ea5d67e6ec9c94b163c2f7325fe3e3c423fcb417b9dcd75917047e2761fad	False
+cm06	commits	"transversal clique" is:public	6	6	2026-12-25T11:08:24.830859+00:00	923a557eb7db448fe70e8478222ec4fc051c7caa1d4fa06b549fa59dc2312b4a	False
+cm07	commits	"density Turan" Nagy is:public	0	0	2026-12-25T11:08:30.268135+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+cm08	commits	"avoiding conflicts up to load" is:public	3	3	2026-12-25T11:08:34.673699+00:00	aa9dbe39565767f9dcc220d8b1cf6edad76610172a0238057100df0ae16a1d2d	True
+co00	code	"density Turán"	33	33	2026-12-25T11:07:06.221839+00:00	7f80306ef28eb43ad7e273cae6c9a2fee7ea53f6b0027604063477ecdeeb234b	False
+co01	code	"density Turan" Nagy	1	1	2026-12-25T11:07:18.493641+00:00	7924fb60429cd2acab63be0da1ea91646b0abcc724b275268c4c23697427005d	False
+co02	code	"independent transversals" extension:tex	30	30	2026-12-25T11:07:27.659883+00:00	128eca4639f71a96de01a5af2fb789213df3d9331b4dcd7405558864d7e82938	False
+co03	code	"star decomposition" Csikvari	6	6	2026-12-25T11:07:35.259777+00:00	ebefbd909f1f6a255338b2489852f6211f93f17306fa0d8e778fd284c23e952c	False
+co04	code	"transversal clique" multipartite	40	40	2026-12-25T11:07:43.980061+00:00	3544e32c70cad8f6cf0c1051256c2093f84f809472dc5fb5f8ac4c188b043404	False
+co05	code	"1407.7873" extension:tex	0	0	2026-12-25T11:07:52.815841+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+co06	code	"independent transversal" extension:md	488	100	2026-12-25T11:08:02.707931+00:00	77d408bcc35bb373df151b74424e84f4e807f47d6afc7f7204d39e871986b354	False
+co07	code	"single-conflict colouring"	31	31	2026-12-25T11:08:10.829218+00:00	7662f81fb26e71ecbc8ecce12760667124544b6bb59cf1a38e9d9b01ea104f48	False
+co08	code	"single-conflict coloring"	11	11	2026-12-25T11:08:18.513943+00:00	22897f667813f98a8b7b502cb882dce1625261929232d1b65b8d4233403d96fb	False
+co09	code	"Nagy" "blow-up" "density" extension:tex	26	26	2026-12-25T11:08:26.949285+00:00	a1b19eaf5305fc416bf84d910981354d5307d378e67cb2da601ec3656cad6769	False
+co10	code	"independent transversals" extension:md	181	100	2026-12-25T11:08:35.213379+00:00	c17fe144ee8beaf0dba9144b5ebf2591026bc3b0b732ce61493aab40cc6d65f8	False
+co11	code	"2612.23464"	7	7	2026-12-25T11:08:43.988266+00:00	a701c3f6f64a3535582576e4c33b4269c0ee169b91174680110817750ec57a72	False
+co12	code	"conflicts" "average load" extension:tex	65	65	2026-12-25T11:08:52.409493+00:00	8216018a197f312a5e4c0410a39d7414dc358046faab70e70bcd3e3046f64f1f	False
+co13	code	"The multipartite Turán problem"	0	0	2026-12-25T11:08:59.997399+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+co14	code	"density Turan" extension:lean	1	1	2026-12-25T11:16:28.189007+00:00	db44f5fcd2c2bc95a3ed1bfa3aae124882449d49236fba9b2fbffd1ee6b09f12	False
+co15	code	"independent transversals" extension:lean	59	59	2026-12-25T11:16:38.052870+00:00	c3707d6d799d3b17e68485f4c08a4a49f44846c2f3dd2f57a2555890b936c3e9	False
+co16	code	"minimally unsatisfiable" "transversals"	30	30	2026-12-25T11:16:46.534129+00:00	d7c69216f4c64dfc61204590a6c23e3748cae9cb8dd66793e02c01222e3df670	False
+co17	code	"squarefree odd coverings"	0	0	2026-12-25T11:16:54.719209+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+co18	code	"critical edge density" Nagy	12	12	2026-12-25T11:17:03.730585+00:00	187db4484de5cf5ca4d5d3839f7f7676a583dfc9c258770d11ff4fc97df8d93f	False
+co19	code	"uniform star decomposition"	6	6	2026-12-25T11:17:12.249778+00:00	65324bc85a4825c6ca702678d7b7deb29989fcb5ce5674e7d8101e7534b219db	False
+co20	code	"cooperative coloring" transversals	14	14	2026-12-25T11:17:20.827137+00:00	87d7dc1d4d2a58e82262cc698a4c014faebc5fe4de34eef1b36908db7f147d10	False
+co21	code	"critical density" "blow-ups" Turan	2	2	2026-12-25T11:17:30.308230+00:00	ac80e53e831f778d5a3fd31e9f744bea7de90257c976113dc8d516b10739bd80	False
+co22	code	"独立横截集"	0	0	2026-12-25T11:17:38.853562+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+co23	code	"independent transversal" extension:tex	77	77	2026-12-25T11:17:49.161726+00:00	12fe581b22d3be92fcc1a109b085cb75edaa1a5038bfcad2d3fda6877fec2c28	False
+is00	issues	"density Turán" is:public	279	100	2026-12-25T11:13:43.562096+00:00	3b1e10128db1c1d76c9939acbd34e975b9edafbadff4e57fa32b0918faa2fb63	False
+is01	issues	"density Turan" graph is:public	152	100	2026-12-25T11:13:54.024524+00:00	52ddd7e776246f742d4f23910c5276cafb154f42e28a82c066988de6a8168e4f	False
+is02	issues	"independent transversal" graph is:public	199	100	2026-12-25T11:14:05.304983+00:00	8fe0f12d2e9961e2110a50f5bdabc057ec16214a6e95443e70cb68a1fbec873e	False
+is03	issues	"independent transversals" graph is:public	61	61	2026-12-25T11:14:14.938258+00:00	f8111ffbb6db12bd686181fb0dd29dab995de630c219459593b5dd26ec3d4ec6	False
+is04	issues	"single-conflict colouring" is:public	4	4	2026-12-25T11:14:24.253980+00:00	a3ed17ac2ae774f39249c3cef6e28771e8354ecc78953c125352759c788ef017	False
+is05	issues	"avoiding conflicts" "load one half" is:public	2	2	2026-12-25T11:14:32.745307+00:00	9c527c95255b6686563faa9e9fd928c73a766ba9d15b52f500dade381010995e	False
+is06	issues	"1407.7873" is:public	0	0	2026-12-25T11:14:40.998629+00:00	22c364d4264d0ace084b826ba28927795abf46a681df760e95e887d117183587	False
+is07	issues	"uniform star decomposition" is:public	2	2	2026-12-25T11:14:49.397195+00:00	42a165934555288101c5190de12735b913634232afd51dae92e9b798e32c1e46	False
+is08	issues	"squarefree odd coverings" is:public	1	1	2026-12-25T11:14:58.429816+00:00	a6b143860b47b22b0b631fa864ae088fde96f628099c260da68ddf8faa6e98f1	False
+is09	issues	"transversal clique" multipartite is:public	22	22	2026-12-25T11:15:07.946145+00:00	d4c84e5dbd815c063132897a605e55e6fbf39f5ec632345c5b87d2d612f6a189	False
+is10	issues	"2612.23464" is:public	0	0	2026-12-25T11:15:16.151329+00:00	22c364d4264d0ace084b826ba28927795abf46a681df760e95e887d117183587	False
+re00	repositories	"density Turán" in:name,description,readme is:public	1	1	2026-12-25T11:07:05.939271+00:00	2375c3d445e80da80c3a052107a8f69887a22c9ab3a8b5201f41f884c442b5b4	False
+re01	repositories	"density Turan" in:name,description,readme is:public	1	1	2026-12-25T11:07:09.472281+00:00	2375c3d445e80da80c3a052107a8f69887a22c9ab3a8b5201f41f884c442b5b4	False
+re02	repositories	"independent transversal" in:name,description,readme is:public	75	75	2026-12-25T11:07:15.060221+00:00	1a2e1acdfd98fc3b113891159ec76a5446e90ebf6f6c61e9ebb311ee1ca8f81b	False
+re03	repositories	"independent transversals" in:name,description,readme is:public	75	75	2026-12-25T11:07:20.241215+00:00	6d6150ca9fadbf9d960164debab449223ad6e3feb5f06871cb89ae8f3fac5e9a	False
+re04	repositories	"single-conflict" colouring in:name,description,readme is:public	6	6	2026-12-25T11:07:23.732618+00:00	059521b523e1b1853b6307547554d09463f8c85a948c57e94908ac4fddf43bcb	False
+re05	repositories	"single-conflict" coloring in:name,description,readme is:public	6	6	2026-12-25T11:07:27.572819+00:00	a0dbe2c6453e27ec99d5ab33a56c4047f67504340ac28c3c563971c22618798a	False
+re06	repositories	"avoiding conflicts" "load" in:name,description,readme is:public	28489	100	2026-12-25T11:07:34.746610+00:00	e60841bcebfa91278053d7714b81ed1933d7d990817c5d02684c4ee80ee62ef7	False
+re07	repositories	"Csikvari" "Nagy" in:name,description,readme is:public	0	0	2026-12-25T11:07:38.348488+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+re08	repositories	"Wanless" "Wood" transversal in:name,description,readme is:public	3	3	2026-12-25T11:07:41.793005+00:00	cd303b9e9bd224ce4491343ad1f7231c9e8dd80a1c27b541b7e3459045a77d58	False
+re09	repositories	"local lemma" "variable model" in:name,description,readme is:public	2	2	2026-12-25T11:07:45.768094+00:00	d91fa25429bf674c1888b370e7b1f23317e7118f295940136e019b061e95733b	False
+re10	repositories	"cooperative coloring" in:name,description,readme is:public	1	1	2026-12-25T11:07:49.217089+00:00	d2398fafe96a0bce8e23d332f6eba9167f3acd9ef0f3adc1510fca93c15b6161	False
+re11	repositories	"cooperative colouring" in:name,description,readme is:public	1	1	2026-12-25T11:07:52.925792+00:00	d9cd1fd4514d199f71a14e790239012a4010fc4656a61fef6f779810cd889c3b	False
+re12	repositories	"odd coverings" squarefree in:name,description,readme is:public	9	9	2026-12-25T11:07:56.759036+00:00	daa59525f9c25786ebd0e65203c15489424627340c2181628e99ac0ccf8648c7	False
+re13	repositories	"covering systems" multiplicity in:name,description,readme is:public	25	25	2026-12-25T11:08:00.855980+00:00	532895e65736a422850296717ae1c03866e7f9cbafa3745886ccddfcdef52b88	False
+re14	repositories	"transversal clique" in:name,description,readme is:public	10	10	2026-12-25T11:08:04.517759+00:00	1a589023f2db50574fc880dfe81c5b46de483689028a944ca081d2f139d22eb1	False
+re15	repositories	"rainbow clique" multipartite in:name,description,readme is:public	1	1	2026-12-25T11:08:07.925840+00:00	6606f4df25f73a695feb9a5b0cb46f3730d8a0c225292b67700e8e689c810549	False
+re16	repositories	"star decomposition" Turán in:name,description,readme is:public	1	1	2026-12-25T11:08:11.843650+00:00	06b98541d026a660f5b96440b4cb468ddeb16d995f0fc264f852513119ee0761	False
+re17	repositories	"critical edge density" graph in:name,description,readme is:public	1	1	2026-12-25T11:08:15.314420+00:00	f67f97f41c878e4be6e42d4064fef3ac30fdcc13b28c96066e222eed61c9251e	False
+re18	repositories	"minimally unsatisfiable" deficiency in:name,description,readme is:public	6	6	2026-12-25T11:08:18.943834+00:00	a7c302879bc98400a13c451bdad38b3373933b25827b17332173e762b928c41d	False
+re19	repositories	"独立横截集" in:name,description,readme is:public	0	0	2026-12-25T11:08:22.609286+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+re20	repositories	"密度图兰" in:name,description,readme is:public	0	0	2026-12-25T11:08:26.025534+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+re21	repositories	"local lemma" Shearer lean in:name,description,readme is:public	16	16	2026-12-25T11:08:29.835739+00:00	535bac7271e5ffff7272a395a02198f39f7f544660195cec0bd5818f6790a30e	False
+re22	repositories	"partite" transversal Nagy in:name,description,readme is:public	0	0	2026-12-25T11:08:33.262477+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+re23	repositories	"conflict colouring" multigraph in:name,description,readme is:public	0	0	2026-12-25T11:15:24.374195+00:00	44237c0b8744e50ccc2657ae3b3f9f92d3dcf02cb1e47dc64cb3e0908e829a49	False
+re24	repositories	"Groenland" transversals in:name,description,readme is:public	5	5	2026-12-25T11:15:33.373443+00:00	f9a0906489396ea8e1ef33056db75076cea81199b0adaff3a1717337f2285857	False
+re25	repositories	"partite" "transversals" density in:name,description,readme is:public	18	17	2026-12-25T11:15:43.002829+00:00	691abad9f577c46e620f695f52d6a0317a55e184e3d25489398e48f6fce35b00	False
+re26	repositories	"squarefree" "odd covering" in:name,description,readme is:public	9	9	2026-12-25T11:15:51.788747+00:00	04964a9146214834d6140d371f4d97a9883127a3c6f956f367d9a8b141ff0776	False
+re27	repositories	"load one half" in:name,description,readme is:public	13	13	2026-12-25T11:16:00.538324+00:00	a683afdab94a6af99e56eb3ff145d3456b90d65e0b4c28367aebc2f0302c5245	False
+re28	repositories	"multipartite" "Turan" graph in:name,description,readme is:public	52	51	2026-12-25T11:16:10.346723+00:00	5e69a45e32bf23ccf7aefc2152cd30fe8664b7b42bf1cc68e9d95d6caea9ef79	False
+re29	repositories	"independent transversal" fork:only in:name,description,readme is:public	12	12	2026-12-25T11:16:19.002989+00:00	e59b5d9cf2bf76177f4422c5dc81db5fc17251679ad80df52727d2d75af1289e	False

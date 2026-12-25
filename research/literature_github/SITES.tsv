@@ -1,0 +1,32 @@
+file_key	public_url	snapshot_sha256	page_entries_if_counted
+palomar-doc.txt	https://palomar-registry.org/llms.txt	8fc79c72d1d6fdd21a4fac4e82453eb12a2546f2bb75ae7463d0a1bc2c3954de	
+diderot-doc.html	https://projectdiderot.com/documentation	612eb095b77a180a9d200d9c862a2bb29c20dbe694d0ff0a47829f87b7d55676	
+diderot-main.html	https://projectdiderot.com/	2251b8b4d36dec1899dc2ea3ebb1eb607b0ab3d415370b1cfa5dace7cfe19e15	
+palomar-recent.json	https://data.palomar-registry.org/recent.json	a68f2aa9dbb57d0ea1af1e5758d6de8fe80943ae404e02eebaf1fe242adcbd6f	200
+hx0.html	https://hexagonmath.org/search?q=independent%20transversals	5381bca1955c38f5d177f8e2d7e25257c9f02068a2995f152b0bf4a979e799d7	10
+hx1.html	https://hexagonmath.org/search?q=density%20Tur%C3%A1n	a41a47f48d347a71e19a45c5893de7ed824c9692064726da78d71d0d63e05dbb	0
+hx2.html	https://hexagonmath.org/search?q=single-conflict	9ad213427a32d5ecf196257ebc5a99815c8888f93bb9f73635445cbe8111de05	0
+hx3.html	https://hexagonmath.org/search?q=avoiding%20conflicts	33ec8127bde6b32ac88d5ddb8c09a707063cf67dc46f9586cb246da8e1560bcf	1
+hx4.html	https://hexagonmath.org/search?q=odd%20coverings	928757548be0f1fb34b2052ec569c105cff216867c63809444ac63268b765ad2	0
+hx5.html	https://hexagonmath.org/search?q=multipartite%20Tur%C3%A1n	ef26262e91b2ed5949738be962309082bc8e0121af647f7c07b370b29e573836	0
+hx6.html	https://hexagonmath.org/search?q=local%20lemma	f06d6909254b42496d8b3b70ebe4d383b917374a880966cda24601a5e223f8f1	8
+hx7.html	https://hexagonmath.org/search?q=cooperative%20coloring	7cf8da0002de7b2ce8eab745feece9b7062f239d963dede5078cc51ec3291977	0
+hx8.html	https://hexagonmath.org/search?q=unsatisfiable%20deficiency	5daade3244da97b52f05a3dbb1bbb505665974ca8747743e391b3ef639909e6b	0
+hx9.html	https://hexagonmath.org/search?q=transversal%20clique	923818ada80e00fd891ceaa110bc5c133b8b5ae3f085750fdd5abc7193031295	0
+pa0.json	https://data.palomar-registry.org/api/v1/results?q=independent%20transversal	63ab40276033b626f5bb5a039ba875a7c9f5391253fdd78431c98c04a38d3969	10
+pa1.json	https://data.palomar-registry.org/api/v1/results?q=independent%20transversals	147f58bf682d7fedc61f83fd82f819ae5c53ad0bd097dd21f881b6c48eeb04f9	5
+pa2.json	https://data.palomar-registry.org/api/v1/results?q=density%20Turan	0bb926d1f6a92e74cc68b4af205384ee3c5beae1ab438ee5eb584dc4b885d370	24
+pa3.json	https://data.palomar-registry.org/api/v1/results?q=conflict%20colouring	79cd3be366ca4cac086505b0e9681a800a9d1a000037b5378f601982a7b9b0ba	2
+pa4.json	https://data.palomar-registry.org/api/v1/results?q=local%20lemma	06bada58abf16ce6d3742d762d6a6e7b58abf3d1f608f72c547b8ee80f1d81e8	25+
+pa5.json	https://data.palomar-registry.org/api/v1/results?q=odd%20coverings	bc2f1c1e58ef1356af5c897d8ee11cd704ac6d9c924711542af01cbcf816e82e	1
+pa6.json	https://data.palomar-registry.org/api/v1/results?q=covering%20systems	39dc0048bf1280e70107591ee02c844c60a5e44bcc980c787c61d007b74ff21f	10
+pa7.json	https://data.palomar-registry.org/api/v1/results?q=multipartite%20Tur%C3%A1n	cb03b39d30457dd083263e7b384b0bd6f7b6376464415e80ab19ff0f89a08e6c	1
+pa8.json	https://data.palomar-registry.org/api/v1/results?q=single%20conflict	e07c9219a085541a922b196284473b2e72baef1b42b3856e82e15a02968b5ab3	2
+pa9.json	https://data.palomar-registry.org/api/v1/results?q=minimally%20unsatisfiable	2c30c10a959ff4d179c1d6349d9531a018b39c79caba084c01b40867f269d1ed	0
+pa-special.json	https://data.palomar-registry.org/api/v1/results?id=PALOMAR-2026-12-24-000039	4b4b06d982d6bff894cf89e32b74e815c292b27960e821ae34f4a547093d52ed	1
+pa-entry.json	https://data.palomar-registry.org/entries/PALOMAR-2026-12-24-000039-v1.json	1279d530b85e8784534327a248310106ff6e72640dbaa63553343d6c853d44d1	
+pa-it.json	https://data.palomar-registry.org/api/v1/results?repo=Sinity%2Findependent-transversals	e2c913ab16ec0bee4338b01a88db7d3026402ddaff91f08c486ec580358e7714	0
+pa-sinity.json	https://data.palomar-registry.org/api/v1/results?q=Sinity	648e8ed089aae872f51d69af1d2c23a8e63b527fe85e8ed78ebf970ab269b717	12
+hexagon.html	https://hexagonmath.org/2612.06371	590050acbdc4305303957a400bfea97ab9420d383fa3a622e022e54a3f6c1de5	
+diderot.html	https://projectdiderot.com/papers/a4c50544-976c-4ceb-b4eb-2057cb909561	7261b3098885eff36c756256f6876b55073688ce7f66b2762987ac199b72e373	
+lts.html	https://lefttosolve.com/p/independent-transversals-count-at-twice-maximum-degree	356bee94f45dde2eb3fa92b482faba50588ecac8cea758bccf6ba53fcf52d300	

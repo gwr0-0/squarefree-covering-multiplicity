@@ -4,7 +4,7 @@ Research checkpoint, 2026-12-24. Public repository: <https://github.com/gwr0-0/s
 
 This is **not** a solution of the official Erdős–Selfridge / Erdős #7 odd-covering problem. It studies a different, explicitly defined squarefree box-covering problem. Some conclusions use a cited scalar-comparison theorem; others are exact finite certificates or solver-assisted statements. See [STATUS.md](STATUS.md) for the exact support of every claim.
 
-The [research index](research/INDEX.md) links the rough-covering manuscripts, transversal results, checks and review corrections. The [latest review brief](research/overlap_02815/REFEREE_TASK.md) concerns a separate pairwise model.
+The [research index](research/INDEX.md) links the rough-covering manuscripts, transversal results, checks and review corrections. For the separate pairwise model see the [reviewed version and corrections](research/overlap_02815_followup/REVIEW.md) and the [comparison with public preprints and code](research/literature_github/REPORT.md).
 
 ## Mathematical object
 
@@ -84,7 +84,7 @@ TRANSFER.md                  moving to another machine; raw-data boundary
 AGENTS.md                    working rules for an AI agent
 artifacts/                   small witnesses, verifiers, exact certificates
 docs/originals/              selected contemporaneous reports, verbatim
-research/                    selected frontier code; environment-dependent
+research/                    related drafts, reviews, literature and selected solver code
 scripts/verify_core.py       one-command checkpoint verifier
 MANIFEST.sha256              hashes for the curated files
 ```

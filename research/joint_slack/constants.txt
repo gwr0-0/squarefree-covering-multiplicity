@@ -1,0 +1,11 @@
+r, axis gap, diagonal gap: 13/30 64679/900000000 93574991/44100000000
+r, axis gap, diagonal gap: 1 2477999/900000000 9658418951/44100000000
+finite-size gaps: 1459/30000 233/5000
+f, upper envelope, rounded bound: 1/12 5/52 48077/500000
+f, upper envelope, rounded bound: 1/4 15/52 144231/500000
+f, upper envelope, rounded bound: 5/12 8569975/18293923 468461/1000000
+f, upper envelope, rounded bound: 7/12 11997965/18913913 317173/500000
+f, upper envelope, rounded bound: 3/4 5141985/6511301 394851/500000
+f, upper envelope, rounded bound: 11/12 18853945/20153893 935499/1000000
+E lower bound, final gap: 174211/187500 371/9000000
+PASS c=17/60

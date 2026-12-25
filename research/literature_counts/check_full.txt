@@ -1,0 +1,2 @@
+{'multi_target': 35, 'D_above_one': 7, 'latent': 4544, 'strict_union': 496, 'negative_T': 380, 'states': 21803, 'subset_steps': 2072, 'finite_gate': 62, 'nontrivial_gate': 32, 'cyclic': 1, 'systems': 66, 'nonzero_q': 76, 'joint_tail': 251}
+PASS

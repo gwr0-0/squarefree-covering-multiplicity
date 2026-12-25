@@ -65,4 +65,7 @@ The official problem allows distinct odd moduli with prime powers and includes a
 
 ## 7. Related research
 
-Independently audit the [overlap manuscript](research/overlap_02815/REFEREE_TASK.md), especially the shared unique-blocker probability, the pointwise estimate and the finite-size induction. The limit of the extremal counting base and optimality of the recursive star are [open]. In rough coverings the centered saving may still depend on the model. See the [handoff](research/INDEX.md).
+- For independent transversals with each forbidden pair of parts having probability at most \(c/n\), let \(F_n(c)\) be the infimum of the \(n\)-th root of the avoidance probability. Does \(F_n(1/4)\) tend to \((2+\sqrt2)/4\)? The [construction](research/exclusive_stability/CONSTRUCTION.md) beats the recursive star for positive counting. It gives an upper bound only. The [label theorem](research/literature_counts/LABEL_FULL.md) needs a partition and a uniform bound on the mean number of targets on the label side.
+- Check the [external average-degree input and exceptional values](research/literature_github/DIFFUSE.md). Can one pass to the label class with a loss of \(o(n)\) in log probability? Deleting forbidden edges increases the avoidance probability. A lower bound on the relaxed system needs a separate transfer argument.
+- The exact existence threshold for general systems remains [open]. The [tree optimization](research/literature_wide/TREE.md) requires minimality under deletion of a part and exactly \(n-1\) disjoint nontrivial complete bipartite components.
+- For rough coverings, existence and equality of the centered limits across the three models remain [open]. See the [research handoff](research/INDEX.md).

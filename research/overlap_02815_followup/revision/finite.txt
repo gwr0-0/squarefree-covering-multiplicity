@@ -1,0 +1,15 @@
+N=1 4020
+N=2 1912
+N>=3 1662
+abstract tuples 4500
+equality in (5) 203
+forbidden points 3456
+full assignments 23508
+rho!=uv 931
+rho<min 395
+subset assignments 114952
+subsets 4208
+systems 316
+violations if no overlap discount 200
+violations with 2.99/k 5
+FINITE CHECKS PASS

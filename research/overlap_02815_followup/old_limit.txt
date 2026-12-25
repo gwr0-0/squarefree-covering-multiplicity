@@ -1,0 +1,4 @@
+boxes checked 263175 skipped below diagonal 461825
+min E lower bound 73723901851/2883690000000 0.025565820823666898 (275, 536, Fraction(11, 40), Fraction(69, 250), Fraction(67, 125), Fraction(537, 1000))
+min D lower bound 324320138053/68421718750000 0.004740017409355125 (275, 551, Fraction(11, 40), Fraction(69, 250), Fraction(551, 1000), Fraction(69, 125))
+INDEPENDENT 2D OLD-LIMIT REDUNDANT CHECK PASS

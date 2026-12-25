@@ -1,0 +1,16 @@
+16951 inputs {'systems': 656, 'empty_edge_set': 9, 'positive_budget': 125, 'positive_triple_visits': 2, 'both_positive': 2, 'triple_positive': 2, 'nesting_positive': 16, 'uv_fails': 7}
+triangle 1/10 L = 11232981/305630000 uv/L = 19/20
+triangle 1/100 L = 897654681/3005630000000 uv/L = 199/200
+triangle 3/10 L = 189/500 uv/L = 17/20
+SLACK PASS
+clique 2 q = 1/10 uv/L = 1
+clique 3 q = 1/10 uv/L = 19/20
+clique 4 q = 1/10 uv/L = 10/11
+clique 5 q = 1/10 uv/L = 7/8
+clique 6 q = 1/10 uv/L = 11/13
+clique 7 q = 1/10 uv/L = 23/28
+clique 8 q = 1/10 uv/L = 4/5
+clique 9 q = 1/10 uv/L = 25/32
+star: R-L = 1/512 cap-R = 0
+split: R-L = 0 cap-R = 8551/567552
+ADDITIONAL CHECKS PASS

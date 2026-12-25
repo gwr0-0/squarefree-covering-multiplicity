@@ -1,0 +1,12 @@
+A(X) = [Fraction(437, 1000), Fraction(563, 500)]
+K(X) = [Fraction(7469, 20000), Fraction(113, 200), Fraction(-2, 5)]
+(3) RHS-LHS coefficients = [Fraction(1593599, 62500000000), Fraction(22879577, 31250000000), Fraction(358856671, 62500000000), Fraction(153073, 312500), Fraction(-4, 25)]
+(6) P coefficients = [Fraction(37696043, 400000000000), Fraction(-5812953843, 400000000000), Fraction(1939160279, 2000000000), Fraction(-143279559, 200000000), Fraction(86139, 250000), Fraction(-563, 6250)]
+quadratic minorant V = 300060621/500000000
+discriminant 4p0V-p1^2 = 2405081448984180951/160000000000000000000000
+D3 Bernstein interval 0 1/128 all > 0
+D3 Bernstein interval 1/128 1/2 all > 0
+P6 Bernstein interval 0 1/128 all > 0
+P6 Bernstein interval 1/128 1/2 all > 0
+scalar equality: k=2/5,a=1,d=e=k/3,u=v=rho=1-k/3,at=as=p; LHS=RHS= 26/15
+INDEPENDENT THEOREM-1 ARITHMETIC PASS

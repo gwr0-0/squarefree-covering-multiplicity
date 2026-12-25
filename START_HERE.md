@@ -2,7 +2,7 @@
 
 Read this file first, then [STATUS.md](STATUS.md), [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), and [RETRACTIONS.md](RETRACTIONS.md). Do not start by reading every historical report.
 
-For the 2026-12-25 research handoff see the [research index](research/INDEX.md). For an independent review of the latest transversal manuscript follow the [fixed-version brief](research/overlap_02815/REFEREE_TASK.md) after the required reading. Its review is pending.
+For the 2026-12-25 research handoff see the [research index](research/INDEX.md). The fixed 0.2815 transversal draft has a [review and corrections](research/overlap_02815_followup/REVIEW.md). For later, unreviewed results start with the [counting and literature overview](research/INDEX.md#counting).
 
 ## Checkpoint in one paragraph
 
