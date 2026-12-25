@@ -304,11 +304,22 @@ These results do **not** prove \(r^*_\infty(7)\ge6\), do **not** prove no genera
 
 At n=13 and root prime 7, the full compact base LP plus the six valid cuts has minimum objective 7 and a feasible point. Padding by zeros makes the base LP feasible for all larger \(n\). Hence the current linear base plus those six cuts cannot give an all-\(n\) Farkas obstruction. The reduced base LP has a fractional star with value 4, showing where integrality enters. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/forgoing_alln_theorem/REPORT.md`.
 
-## Related research archived on 2026-12-25
+## Related research through 2026-12-26
 
 The [research index](research/INDEX.md) separates the rough-covering and transversal projects from S1–S10. The [0.2815 argument](research/overlap_02815_followup/revision/PROOF.md) for all \(n\ge2\) has a written proof [proved] and finite counting checks [verified]. The [review](research/overlap_02815_referee/REFEREE_REPORT.md) applies to the original draft. The [follow-up](research/overlap_02815_followup/REVIEW.md) clarifies the interval of convexity and corrects parts of the review.
 
-The subsequent [17/60 draft](research/joint_slack/PROOF.md) for all \(n\ge2\), the [0.2835 draft](research/blocker_tails/APPLICATION.md) for \(n\ge23000\), and the [extremal counting notes](research/INDEX.md#counting) await independent mathematical review. The [public-source comparison](research/literature_github/REPORT.md) is [searched]. Priority remains [open]. The root manifest checks file integrity only.
+The subsequent [17/60 draft](research/joint_slack/PROOF.md) for all \(n\ge2\) and [0.2835 draft](research/blocker_tails/APPLICATION.md) for \(n\ge23000\) await independent mathematical review.
+
+<a id="transversal-counts"></a>
+### Minimum counts and stability for independent transversals
+
+The [English manuscript](research/strong_blockers_revision3/transversals.tex) studies arbitrary finite independent probability spaces. Each forbidden pair relation has original product mass at most \(c/n\). Let \(Z\) be the probability of avoiding all forbidden pairs, \(F_n(c)=\inf Z^{1/n}\) over such systems, and \(h(c)=(1+\sqrt{1-2c})/2\).
+
+- [proved] For each fixed \(0<c\le1/4\), \(F_n(c)\to h(c)\). A sequence attains this rate exactly when its distance \(d_n\) to balanced label systems tends to zero. After allowing atom splitting, the distance uses the sum of original product masses of symmetric differences divided by \(n\). Theorem 2 gives \(k_c d_n^3-r_n\le n^{-1}\log Z-\log h(c)\le4d_n+r_n\) with \(k_c>0\) and uniform \(r_n\to0\).
+- [proved] For fixed \(0<c\le1/2\), some system-dependent set of \(o(n)\) whole parts can be omitted so that the remaining avoidance probability is at least \(h(c)^n\exp(-o(n))\). This leaves full existence at the endpoint [open].
+- [proved] The transition at \(c_*=2e/(1+e)^2\) in Proposition 4 describes the balanced family. Section 8 requires a uniform positive recovery ratio for every admissible system and every subset at the chosen budget for all sufficiently large \(n\). With this input the limit and stability extend up to \(c_*\). For \(c_*<c<1/2\) the conditional conclusion is only \(\liminf F_n(c)>h(c)\). The self-contained proof of recovery ends at \(1/4\). Appendix B lists separate recovery results.
+
+The [independent AI-assisted review](research/strong_blockers_revision2_referee/README.md) covers [Revision 2](research/strong_blockers_revision2/README.md). [Revision 3](research/strong_blockers_revision3/RESPONSE.md) adds intermediate arguments and literature context without changing the statements. It has not had a separate review. Author checks are finite [verified]. The [literature review](research/strong_blockers_revision2_referee/LITERATURE_REVIEW.md) is [searched] and priority remains [open]. The root manifest checks file integrity only.
 
 ## Current headline
 

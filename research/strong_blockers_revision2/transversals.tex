@@ -1,0 +1,1149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,color}
+\definecolor{ink}{rgb}{0.06,0.21,0.32}
+\definecolor{teal}{rgb}{0.00,0.34,0.38}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Minimum counts and stability for independent transversals under pairwise density bounds}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\av}{\mathcal A}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sinpaper}[2]{\href{https://github.com/Sinity/independent-transversals/blob/dfcb3922e895d14023f0d95d94cae75f10e75522/paper/#1.tex}{source}
+  and \href{https://hexagonmath.org/#2}{Hexagon #2}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{ink}\itshape Independent transversals under pairwise density bounds\hfill\normalfont\small Research draft\quad\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal} RESEARCH DRAFT\quad / \quad REVISION 2\quad / \quad DECEMBER 2026\par}
+\vspace{12pt}
+{\LARGE\bfseries\color{ink} Minimum counts and stability for independent\\[3pt]
+transversals under pairwise density bounds\par}
+\end{center}
+\begin{abstract}
+Choose one value independently from each of $n$ finite probability spaces.
+For each pair of spaces, forbid an arbitrary relation of probability at most $c/n$.
+For fixed $0<c\le 1/4$, we determine the limiting minimum of the $n$th
+root of the probability of avoiding every relation. It is
+$(1+\sqrt{1-2c})/2$. We characterize all sequences attaining this rate
+by their distance to a family of balanced constructions. A cubic lower
+bound on the logarithmic excess gives a quantitative form of stability,
+up to a uniform vanishing error. For $0<c\le1/2$ we obtain a corresponding
+lower bound after omitting a vanishing fraction of the parts.
+The proof uses directed conflicts and two processes on the same independent
+samples. Counting in reverse controls the probability of an output, and
+repeated hits reveal the structure of near minimizers.
+\end{abstract}
+
+\section{The minimum and its near minimizers}
+For $n\ge2$, let $(V_i,\mu_i)$, $i\in[n]$, be finite probability spaces.
+Discard atoms of mass zero. For each $i<j$, let $E_{ij}\subseteq V_i\times V_j$
+be a forbidden relation, put $E_{ji}=E_{ij}^{\mathrm T}$ and write
+$\pi_{ij}=\mu_i\otimes\mu_j$. Our only density assumption is
+\begin{equation}\label{budget}
+                     \pi_{ij}(E_{ij})\le c/n\qquad (i<j).
+\end{equation}
+An independent transversal chooses one point per part and avoids all
+forbidden pairs. Let $Z(S)$ be the probability of this event on $S\subseteq[n]$
+under independent sampling, using just the pairs internal to $S$.
+Write $Z(\varnothing)=1$, $Z=Z([n])$, and $S-i=S\setminus\{i\}$.
+Set
+\[
+ F_n(c)=\inf Z^{1/n},\qquad h=h(c)=\frac{1+\sqrt{1-2c}}2,\qquad
+ s=2h-1,\qquad b=h(1-h)=c/2 .
+\]
+The infimum ranges over all systems satisfying \eqref{budget}, allowing
+the part sizes and the distributions to vary with $n$. All logarithms
+are natural.
+
+\begin{theorem}[Minimum count]\label{main}
+For each fixed $0<c\le1/4$,
+\[
+                         \lim_{n\to\infty} F_n(c)=h(c).
+\]
+\end{theorem}
+For parts of $q$ equally likely points this gives at least
+$(q h(c))^n\exp(-o(n))$ independent transversals, uniformly in $q$.
+At $c=1/4$ the base relative to $q$ is $(2+\sqrt2)/4$.
+
+\subsection{Balanced constructions}
+Put $h_n=h(c(1-1/n))$ and $b_n=h_n(1-h_n)=b(1-1/n)$.
+Take a nonnegative matrix $w$ with zero diagonal such that
+\begin{equation}\label{balanced}
+ w_{ij}+w_{ji}=c/n\quad(i\ne j),\qquad
+ \sum_{j\ne i}w_{ij}=\sum_{j\ne i}w_{ji}=b_n .
+\end{equation}
+In part $i$ give ordinary values total mass $h_n$ and labels targeting
+$j$ mass $w_{ji}/h_n$. A label conflicts precisely with all ordinary
+values in its target part. The masses sum to one, and every pair
+saturates \eqref{budget}. An arrow from an ordinary value in $i$ to
+a label in $j$ has the opposite direction to the label's target.
+Thus $w_{ij}$ is the mass of the rectangle directed from $i$ to $j$.
+The symmetric choice $w_{ij}=c/(2n)$ works for every $n$. For odd $n$,
+place the parts on a circle and give $w_{ij}=c/n$ to the next $(n-1)/2$
+parts clockwise from $i$, with all other entries zero.
+
+Splitting an atom into copies of the same total mass duplicates all its
+incidences. It preserves all avoidance probabilities. For systems on the
+same spaces put
+\[
+ d(E,E')=\frac1n\sum_{i<j}\pi_{ij}(E_{ij}\triangle E'_{ij}).
+\]
+Write $d_n=d_n(E)$ for the infimum of this distance to a balanced
+construction on the parts after arbitrary finite atom splittings.
+Throughout, distances use the original product measures.
+
+\begin{theorem}[Stability]\label{stability}
+Fix $0<c\le1/4$. There exist $k_c>0$ and a sequence $r_n\to0$,
+independent of the system, such that
+\begin{equation}\label{power}
+ k_c d_n^3-r_n\le \frac1n\log Z-\log h \le 4d_n+r_n .
+\end{equation}
+In particular, $Z^{1/n}\to h$ along a sequence of systems if and only
+if $d_n\to0$.
+\end{theorem}
+We do not know whether the exponent three is optimal. The proof gives
+no explicit rate for $r_n$ and leaves open the exact finite minimizers.
+
+\begin{theorem}[Partial transversals]\label{partial}
+Fix $0<c\le1/2$. For every $\varepsilon>0$, for all sufficiently large
+$n$, each system satisfying \eqref{budget} has a set $U\subseteq[n]$ with
+\[
+ |U|\le\varepsilon n,\qquad
+ Z([n]\setminus U)\ge h(c)^n \exp(-\varepsilon n).
+\]
+\end{theorem}
+The set $U$ can depend on the system. The conclusion controls the count
+on its complement and gives no guarantee of a full transversal.
+
+\subsection{Context and scale of the improvement}
+In the graph of allowed pairs, an independent transversal is a transversal
+copy of $K_n$. The density Tur\'an problem asks for densities that force
+existence \cite{Nagy,CN}. The proof of \cite[Theorem 4.4]{CN} also gives
+a probability bound, by the independence polynomial estimate of
+Scott and Sokal \cite[Theorem 4.1]{SS}. At uniform missing density $c/n$
+the relevant polynomial is the matching sum on $K_n$.
+Its limiting base for $0<c\le1/4$ is
+\[
+ B(c)=r\exp((1/r-1)/2),\qquad r=(1+\sqrt{1-4c})/2.
+\]
+Appendix~\ref{matching} gives the calculation and the strict comparison
+$B(c)<h(c)$ throughout this interval. Sinity \cite[Proposition $2'$]{load}
+gives the same base assuming only that the expected total conflict load
+in each part is at most $c$. At $c=1/4$, the two bases are approximately
+$0.824361$ and $0.853553$, respectively. The additional information here
+is the bound on each separate pair. For the opposite extremal question,
+Ruotolo, Wang and Wei \cite{RWW} give upper bounds on the maximum count
+at prescribed pair densities.
+
+A value's load is the sum over other parts of the probabilities that
+it conflicts with a random value there. Sinity \cite{load} gives $Z\ge18^{-n}$ for
+pointwise load at most $1/2$. Its proof samples a table with vacant
+positions and subtracts transversals using them. Here each stack has
+fixed length during the limit in $n$, and a vacancy in the partial
+result means omitting a whole part. After rescaling each row to mass two, \cite{two}
+proposes two deletion inequalities and proves special cases. The soft conflict bound
+\cite[Theorems 1.1 and 1.2]{soft} contains the same radical after
+substituting $u=2c$. It retains weight $1-u$ per conflict, assumes a
+pointwise load bound and proves the ring bound for $u\le1/220$.
+Here one conflict gives weight zero. The average-degree result
+\cite[Theorem 7.2]{average} additionally bounds every value's degree
+into each other part by $\delta d$ for a sufficiently small parameter
+$\delta$ and average-degree bound $d$. A positive-mass label in our example
+conflicts with mass $h_n>1/2$ in one part alone.
+
+The counting results in \cite{TZ,CHKW} impose maximum-degree conditions.
+Haxell and Wdowinski \cite[Theorem 11]{HW} study stability near a
+degree threshold for systems with no transversal. Haxell, Mittal and Zhao
+\cite{HMZ} give partial transversals under maximum-degree conditions.
+Here a rare value can conflict with every value of many other parts.
+
+\subsection{Proof strategy}
+We first count the balanced systems exactly on the exponential scale.
+For the general lower bound we orient almost all relevant conflicts.
+A draw can forbid little mass in any single part, and few parts lie on
+short directed cycles in a bounded sample. This allows a comparison with
+a process in which previously drawn values keep all their prohibitions.
+A second process removes one value at a time. Reversing the actual
+removals lets us bound the mass of all histories leading to fixed terminal
+values without enumerating orders. The difference between the sum and
+the union of the prohibitions then measures a loss. We keep this loss
+throughout the count, and use it to derive the label structure directly
+in quantitative form.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\hline
+Symbol & Meaning throughout the proof\\ \hline
+$K,T,M$ & stack size, number of rounds, cutoff for the total load\\
+$N_i^t, B_i^t,D_i^t$ & prefix length, forbidden union, sum of forbidden masses\\
+$\kappa_i,y_i$ & fixed terminal position and value for reverse exposure\\
+$g_i,b_i$ & available mass from the fixed point and $1-g_i$\\
+$p_{ij},P_{ij}$ & retained directed mass, then mass after further deletions\\
+$\ell_{ij}$ & mass in $i$ of labels targeting $j$ (paired with $P_{ji}$)\\
+$\lambda_i$ & expected excess multiplicity after the first update\\
+$\alpha$ & lower bound for a single extension ratio\\ \hline
+\end{tabular}
+\end{center}
+
+\section{The rate of the balanced constructions}\label{rate}
+Define
+\[
+ t=\frac{1-h}{h},\qquad t_n=\frac{1-h_n}{h_n},\qquad
+ c_*=\frac{2\ee}{(1+\ee)^2}=0.3932238\ldots .
+\]
+Write $H(x)=-x\log x-(1-x)\log(1-x)$, with $0\log0=0$.
+
+\begin{proposition}\label{rates}
+Fix $0<c<1/2$. Uniformly over \eqref{balanced}, the avoidance probability
+$Z_w$ satisfies
+\[
+ \lim_{n\to\infty} Z_w^{1/n}=
+ \begin{cases}
+ h,& c\le c_*,\\
+ (1-h)\exp\!\big(h/(\ee(1-h))\big),&c>c_* .
+ \end{cases}
+\]
+For $c\le c_*$ one has $h_n^n\le Z_w\le(n+1)h_n^n$.
+\end{proposition}
+\begin{proof}
+Let $A$ be the set of parts taking labels. Every label must target
+a part in $A$, and this suffices. Put $S_i(A)=\sum_{j\in A}w_{ji}$. Then
+\begin{equation}\label{tag}
+             Z_w/h_n^n=\sum_{A\subseteq[n]}\prod_{i\in A}\frac{S_i(A)}{h_n^2},
+\end{equation}
+where an empty product equals one.
+Equivalently, choose independent targets $F(i)$ with probabilities
+$w_{ji}/b_n$ for target $j$. The right side is the expectation of
+$\sum_{A:F(A)\subseteq A}t_n^{|A|}$. This is the successor-closed
+set polynomial of a functional digraph \cite[Definitions 2.11 and 2.14]{Marty},
+averaged over the independent targets. The fixed-graph extremal theorem
+\cite[Theorem 5.1]{Marty} assumes fewer edges than vertices. Here each
+vertex has one outgoing edge. A related closed-set probability for
+uniform random automata appears in \cite[Lemma A3]{CD}.
+
+For $|A|=k\ge1$, the sum of $S_i(A)$ over $i\in A$ is $ck(k-1)/(2n)$.
+By the arithmetic-geometric mean inequality the summand is at most
+$[t_n(k-1)/(n-1)]^k\le(t_n k/n)^k$, with equality in the first bound
+for symmetric $w$. The empty set contributes one. If $\ee t\le1$,
+then $\ee t_n\le1$ and $\binom nk\le(\ee n/k)^k$ gives the finite bounds.
+More generally, using $\binom nk\le\exp(nH(k/n))$, the contribution
+at size $k$ is at most $\exp(n f_{t_n}(k/n))$, where
+\[
+ f_t(x)=-(1-x)\log(1-x)+x\log t.
+\]
+There are $n+1$ sizes, and $f_{t_n}\to f_t$ uniformly.
+
+For a lower bound fix $0<x<1$ and generate an auxiliary set $A$ by
+independent inclusion with probability $x$. For each $i$,
+$\E S_i(A)=xb_n$ and $\sum_j w_{ji}^2\le cb_n/n$. With
+$\delta_n=n^{-1/4}$, Hoeffding's inequality gives
+\[
+ \Prob\big(|S_i(A)-xb_n|>\delta_n\big)
+ \le 2\exp\big(-2n\delta_n^2/(cb_n)\big).
+\]
+By a union bound and concentration of $|A|$, with probability $1-o(1)$
+all $S_i(A)\ge xb_n-\delta_n$ and $\big||A|/n-x\big|\le\delta_n$.
+No independence between different sums is needed. Each such set has
+sampling probability $\exp(-nH(x)+o(n))$, so there are at least
+$\exp(nH(x)-o(n))$ of them. Each contributes at least
+$[(xb_n-\delta_n)/h_n^2]^{|A|}=\exp(nx\log(xt)+o(n))$ for large $n$.
+All errors are uniform in $w$. This gives the lower exponent
+$H(x)+x\log(xt)=f_t(x)$. Take the supremum over $x$ and use continuity.
+
+Finally $f_t'(x)=1+\log(t(1-x))$ for $x<1$. The maximum of
+$f_t$ is zero when $\ee t\le1$, equivalently $c\le c_*$,
+and $\log t+1/(\ee t)>0$ otherwise. Multiplying the exponential of
+this maximum by $h$ proves both branches.
+\end{proof}
+
+\section{Orientations and available mass}\label{orientation}
+For now fix $0<c<1/2$. All estimates as $n\to\infty$ with auxiliary
+parameters fixed are uniform over \eqref{budget}. Define
+$d_{ij}(x)=\mu_j\{y:(x,y)\in E_{ij}\}$.
+In each part mark as exceptional the values with
+$\sum_{j\ne i}d_{ij}(x)>M$. Their mass in each part is at most $c/M$.
+Keep their sampling probabilities and temporarily remove their incident
+conflicts. We do not yet bound the total mass of these conflicts.
+Recompute $d_{ij}$ on the remaining relations.
+
+Set $m=\lfloor\sqrt{\log n}\rfloor$ for large $n$, and
+$t_\ell=n^{-\ell/(4m)}$ for $0\le\ell\le m$. Group the pairs of
+conflicting values by the intervals
+\[
+ (t_{\ell+1},t_\ell],\qquad 0\le\ell<m,
+\]
+containing $\max(d_{ij}(x),d_{ji}(y))$, leaving values at most $t_m$
+ungrouped. Remove a whole group of minimum mass. Its mass is at most
+$cn/(2m)$. Write $\tau=t_{\ell+1}$ and $\eta=t_\ell$ for its endpoints.
+Also remove pairs with both degrees greater than $\tau$. By Markov's
+inequality and the original product measure, this costs at most
+$(c/(n\tau))^2$ per pair of parts and $O(\tau^{-2})=O(\sqrt n)$ in total.
+Thus these two removals together cost $o(n)$. We have $\tau\to0$ and
+$\tau/\eta\to0$ uniformly in the interval chosen.
+
+Use degrees from before the two removals. If both degrees are at most
+$\tau$, orient the conflict from the smaller part index to the larger.
+Otherwise orient from the endpoint of degree at most $\tau$ to the
+endpoint of degree greater than $\eta$ and call this arrow strong.
+For $x\in V_i$ let $f_{ij}(x)$ be the mass it forbids in $j$ by an
+outgoing arrow, and $p_{ij}=\int f_{ij}\,\dd\mu_i$. Then
+\begin{equation}\label{small}
+ f_{ij}(x)\le\tau,\qquad \sum_{j\ne i} f_{ij}(x)\le M,\qquad
+ p_{ij}+p_{ji}\le c/n .
+\end{equation}
+A part index always refers to a different part in a cross-part sum,
+or equivalently all diagonal terms are zero.
+
+Draw independent stacks $X_{i,1},\ldots,X_{i,K}$ with law $\mu_i$.
+Join $i$ to $j$ by a directed edge if some pair of their candidates
+realizes that arrow. Both directions can occur.
+
+\begin{lemma}\label{short}
+For each fixed positive integer $a$, the expected number of parts on
+simple directed cycles of length at most $a$ is $o(n)$. From any fixed
+part the number of parts reachable in at most $a$ steps, including the
+root, has uniformly bounded second moment. The second assertion also
+holds for the union with a copy in which the root stack is redrawn.
+\end{lemma}
+\begin{proof}
+A cycle must contain a strong arrow $i\to j$, since all other arrows
+increase the index. Given the stack of $j$, the possible indices $i$
+belong to a list of size at most $KM/\eta$ since some candidate in $j$ has
+degree greater than $\eta$ into $i$. Starting at $j$, count simple paths
+of length $l-2$ for a cycle of length $l\ge2$. An extension from a part
+$u$ to a fresh part $v$ has conditional probability at most
+$K\sum_{k=1}^K f_{uv}(X_{u,k})$. Its sum over fresh parts is at most
+$K^2 M$ and each term is at most $K^2\tau$. For the last step require
+a fresh part from the list and relax all remaining conditions.
+The expected count is bounded by
+\[
+ n(K^2M)^{l-2}(KM/\eta)K^2\tau=o(n).
+\]
+The conditioning here is along each fixed path. We never condition on
+the outcomes of testing other paths. Summing over bounded lengths and
+multiplying by the lengths gives the first assertion.
+
+For the second moment count ordered pairs of reachable vertices. The
+union of two witnessing paths contains a directed tree from the root
+reaching both marks with at most $2a$ edges, by taking a shortest path
+tree in this union. Allow coincident marks and marks at the root.
+There are finitely many marked tree types. Sum over injective assignments
+of parts to each tree by integrating out leaves in turn. With the parent
+fixed, the leaf costs at most $K^2 M$ after summing its possible indices.
+The same proof uses at most $2K$ candidates per part when the root is
+redrawn.
+\end{proof}
+
+\begin{lemma}[Available mass]\label{fixed}
+There are numbers $g_i$ satisfying
+\begin{equation}\label{g}
+ s\le g_i\le1,\qquad g_i=1-\sum_j p_{ji}/g_j,\qquad
+ A:=n^{-1}\sum_i g_i^{-1}\le 1/h .
+\end{equation}
+In particular $\prod_i g_i\ge h^n$.
+\end{lemma}
+\begin{proof}
+Multiply all $p_{ji}$ by $u\in[0,1]$ and iterate the right side
+simultaneously from the all-ones vector. Suppose the preceding
+iterate is continuous in $u$ and its mean reciprocal is at most
+$1/h(uc)$. By \eqref{small}, every new entry is at least
+$1-uc/h(uc)=\sqrt{1-2uc}>0$. The map preserves order, so the iterates
+are nonincreasing. Write $v_i$ for the new reciprocals and $A'$ for
+their mean. The preceding reciprocals are at most $v_i$, giving
+\[
+ A'-1\le\frac un\sum_{i<j}(p_{ij}+p_{ji})v_i v_j
+        \le\frac{uc}{2}(A')^2 .
+\]
+At $u=0$ we have $A'=1$, and $A'=2$ violates the inequality for every
+$u\in[0,1]$. Continuity therefore selects the smaller root bound,
+$A'\le1/h(uc)$. This proves the induction. Take $u=1$ and pass to the
+monotone limit. The geometric mean dominates the harmonic mean.
+\end{proof}
+
+\section{An upper bound on the prefixes used}
+Start with $N_i^0=1$. At time $t$ keep the first $N_i^t$ candidates
+of each stack. Write $B_i^t$ for the union of the sets in $V_i$ forbidden
+by the retained arrows from all these prefixes. Define
+\[
+ D_i^t=\sum_{j\ne i}\sum_{k=1}^{N_j^t} f_{ji}(X_{j,k}),\quad
+ Y_i^t=\mu_i(B_i^t),\quad L_i^t=D_i^t-Y_i^t,\quad b_i=1-g_i.
+\]
+If $N_i^t<K$ and $X_{i,N_i^t}\in B_i^t$, increase $N_i^t$ by one.
+Otherwise leave it unchanged. All updates are simultaneous. A candidate
+continues to forbid values after its replacement. In particular $L_i^t$
+is nondecreasing, since a value hit $m$ times contributes $(m-1)_+$
+to its integrand.
+
+\begin{lemma}\label{prefix}
+For fixed $M,K,T$ with $K\ge2$, $T\ge1$, uniformly at each $0\le t\le T$ and in the indicated indices,
+\begin{align}
+ \sum_i\big(\Var D_i^t+\Var Y_i^t\big)&=o(n),\label{var}\\
+ \sum_i\big(\Prob(N_i^t\ge k)-b_i^{k-1}\big)_+&=o(n)
+                  &&(1\le k\le K),\label{tail}\\
+ \E D_i^t&\le b_i+o(1) &&1\le i\le n .\label{mean}
+\end{align}
+Use $0^0=1$ throughout.
+\end{lemma}
+\begin{proof}
+Redraw the stack of part $a$, marking the resulting quantities with
+tildes. If a different part changes prefix length by time $t$, the first
+change at that part must be caused by a change in an incoming
+prohibition. Induction traces a directed path of length at most $t$
+from $a$ in the union of the two candidate graphs. Let $R$ be the
+number of parts so reachable, including $a$. For either $Q=D$ or $Q=Y$,
+\[
+ \max_i |Q_i^t-\widetilde Q_i^t|\le2K\tau R,\qquad
+ \sum_i |Q_i^t-\widetilde Q_i^t|\le2KMR.
+\]
+For $Y$ bound the symmetric difference of the two unions by the
+contributions from the affected stacks in both runs. The expected
+sum of squares is at most $4K^2M\tau\,\E R^2=O_{K,M,T}(\tau)$ by
+Lemma~\ref{short}. Sum over the redrawn part in the Efron--Stein
+inequality to get \eqref{var}.
+
+The event $N_j^t\ge k$ can be determined by running until the stack
+first reaches position $k$ or time runs out. It does not read
+$X_{j,k}$. Thus \eqref{tail} at time $t$ implies
+\[
+ \E D_i^t=\sum_{j\ne i}p_{ji}\sum_{k=1}^K\Prob(N_j^t\ge k)
+ \le\sum_{j\ne i}p_{ji}/g_j+o(1)=b_i+o(1),
+\]
+where $p_{ji}\le c/n$ makes the error uniform and the geometric sum is bounded by $1/g_j$. By \eqref{var} and
+Cauchy--Schwarz we also have $\sum_i\E(D_i^t-b_i)_+=o(n)$.
+
+To advance \eqref{tail}, omit stack $i$ entirely and run on the others.
+Write $B_i^{t,-i}$ for the union they would forbid in part $i$.
+It is independent of the entire omitted stack. The remaining prefix
+lengths cannot increase as a result of the omission. Indeed, at equal
+lengths compare forbidden unions by inclusion, and a strictly shorter
+prefix can grow by at most one. Hence $\mu_i(B_i^{t,-i})\le D_i^t$.
+
+Unless $i$ lies on a simple directed cycle of length at most $t+1$,
+the two unions agree \emph{on the $K$ candidates of part $i$}.
+A differing hit would require an affected stack reachable from $i$
+within $t$ steps and a candidate edge back to $i$. Take the shortest
+such path. Denote the probability of the short-cycle exception by $P_i$.
+
+If $N_i^{t+1}\ge k$, all first $k-1$ candidates were hit by $B_i^t$.
+Pay for the cycle exception first, then drop the no-cycle restriction
+before using independence. This gives
+\begin{align*}
+ \Prob(N_i^{t+1}\ge k)
+ &\le P_i+\E\big[\mu_i(B_i^{t,-i})^{k-1}\big]\\
+ &\le P_i+b_i^{k-1}+(k-1)\E(D_i^t-b_i)_+ .
+\end{align*}
+For $k\ge2$ apply the derivative bound for $x^{k-1}$ on $[0,1]$
+with $x=\min(1,D_i^t)$. The case $k=1$ is immediate.
+Lemma~\ref{short} gives $\sum_iP_i=o(n)$. As \eqref{tail} holds at
+time zero, this completes the induction.
+\end{proof}
+
+\section{Counting actual removals in reverse}
+Resampling tables and witness bounds go back to Moser and Tardos
+\cite{MT}. Output entropy has also been used to count independent
+transversals \cite[Proposition 7.5]{HS}. In the following estimate the
+order witnessing an exposure is allowed to depend on all values.
+
+\begin{lemma}[Reverse exposure]\label{reverse}
+Fix an arbitrary system of arrows, positions $1\le\kappa_i\le K$,
+positive-mass terminal values $y_i$ and thresholds $0\le u_i\le1$.
+Condition only on $X_{i,\kappa_i}=y_i$ for every $i$. The probability
+that both of the following hold is at most $\prod_i u_i^{\kappa_i-1}$.
+\begin{enumerate}
+\item The prefixes through the terminal positions together forbid mass
+at most $u_i$ in each part $i$.
+\item Starting from the terminal values, there exists an order exposing
+all earlier positions such that each value exposed is forbidden by
+one already exposed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Keep all exposed candidates. Repeatedly scan the unexposed positions
+in a fixed order. At each visit ask if the value belongs to the current
+forbidden set. Reveal it only on a positive answer. Stop if an entire
+scan makes no progress. If a successful order exists, the process
+finishes. Otherwise consider its first still hidden position in that
+order. Its witness is already exposed and remains so.
+
+Given the history, unexposed values are independent with their original
+laws restricted to the complements of the last sets rejected at their
+positions. This follows by induction on questions, since a negative
+answer only restricts the queried value and the sets are nested.
+For each position initially assign an independent uniform number
+$U$ in $(0,1)$. If the previous rejected set has mass $a$ (initially
+zero) and the current set mass $b'\ge a$, use $U\le b'$ as the positive
+answer. At a positive-probability history the remaining uniform is
+conditioned only on $U>a$, so the success probability is
+$(b'-a)/(1-a)$. This threshold conversion also occurs in
+\cite[Eq.~(3.2) and Lemma 3.1]{KKT}. Here the revealed value matters
+for subsequent prohibitions. On success draw that value, using fresh
+randomness, from the newly added set with its conditional law.
+This reproduces the full history distribution, including the values.
+
+On completion under the first condition every initial uniform for a
+nonterminal position in $i$ is at most $u_i$. Their initial independence
+gives the bound, with no factor for the number of orders.
+\end{proof}
+
+\subsection{The actual process}
+On the same stacks run a second process, again starting at position one.
+At the beginning of each round set aside all parts already at position
+$K$ permanently. Among the remaining current candidates repeatedly
+choose a present arrow by a fixed rule and remove its head. Continue
+until there is no arrow. All removed parts advance together by one
+position at the end of the round. Only candidates present at the moment
+of removal can witness it.
+
+At the start of round $t$ each position is at most $N_i^t$. Inductively,
+a removal at equality has a witness from an upper prefix and forces
+the upper process to advance as well. A smaller position advances by
+at most one. Run rounds $0,\ldots,T-1$. Choose the earliest round
+minimizing the number of removals and record the entire position and
+value vectors at its \emph{start}, including set-aside parts.
+This round removes at most $n(K-1)/T$ candidates. Reverse all removals
+strictly before this round. Each witness was present at the time, so
+it is either a terminal value or was removed later. This verifies the
+second condition of Lemma~\ref{reverse}. Candidates used only by the
+upper process play no part in this reconstruction.
+
+\subsection{Paying for omitted parts}
+Put $\lambda_i=\E L_i^1$. Fix $0<\xi<s/2$. Lemma~\ref{prefix} and
+monotonicity give
+\[
+ \E Y_i^T\le b_i-\lambda_i+o(1),\qquad
+ u_i=b_i-\lambda_i+\xi\in[0,1)
+\]
+uniformly for large $n$. In particular, $u_i-\E Y_i^T\ge\xi/2$, so
+\[
+ \sum_i\Prob(Y_i^T>u_i)\le4\xi^{-2}\sum_i\Var Y_i^T=o(n).
+\]
+This uses the expectation of the repeated hits. No pointwise
+subtraction of $\lambda_i$ is required.
+
+Include in $U$ all parts with $Y_i^T>u_i$ and all parts in the
+following four groups.
+\begin{enumerate}
+\item Parts with $N_i^T=K$. Their expected number is at most
+$n(1-s)^{K-1}+o(n)$ by \eqref{tail}. They include all set-aside parts.
+\item Parts removed in the chosen round, at most $n(K-1)/T$.
+\item Parts with an exceptional value among their $K$ candidates.
+Their expected number is at most $nKc/M$.
+\item Both parts of any candidate pair realizing a conflict discarded
+in the two small-mass removals of Section~\ref{orientation}. The
+expected cost is at most $2K^2 o(n)$ by summing pair probabilities.
+\end{enumerate}
+The recorded values outside $U$ therefore avoid every original conflict.
+They remain present throughout the chosen round and no arrow remains
+at its end.
+
+Fix $0<\rho<1/2$ and take $K\ge2$, then $T,M$, large enough that
+\begin{equation}\label{choice}
+ (1-s)^{K-1}+(K-1)/T+Kc/M<\rho/3.
+\end{equation}
+We can take $K=O_c(1+\log(1/\rho))$. Markov's inequality gives
+$\Prob(|U|\le\rho n)\ge1/2$ for sufficiently large $n$.
+
+For a fixed possible exception set $U_0$ use thresholds $1$ on $U_0$
+and $u_i$ elsewhere. The actual prefixes are contained in the upper
+prefixes at time $T$. For fixed positions condition on their terminal
+values, with no condition on the stopping rule or the choice of $U$.
+Apply Lemma~\ref{reverse} and integrate over the original terminal laws,
+retaining only avoidance on $[n]\setminus U_0$. Sum over positions.
+For $i\notin U_0$ the geometric sum is at most
+$(g_i+\lambda_i-\xi)^{-1}$, which is at least one. We obtain
+\begin{equation}\label{record}
+ \Prob(U=U_0)
+ \le Z([n]\setminus U_0) K^{|U_0|}
+       \prod_{i=1}^n(g_i+\lambda_i-\xi)^{-1}.
+\end{equation}
+There are at most $\exp(nH(\rho))$ possible sets of size at most
+$\rho n$ by the binomial bound. Thus some such $U_0$ satisfies
+\begin{equation}\label{omission}
+ \frac{\log Z([n]\setminus U_0)}n
+ \ge \frac1n\sum_i\log(g_i+\lambda_i-\xi)
+       -H(\rho)-\rho\log K-\frac{\log2}n .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{partial}]
+For $c<1/2$ the mean of $\log g_i$ is at least $\log h$ by
+Lemma~\ref{fixed}. Dropping $\lambda_i$ and subtracting $\xi$ costs at
+most $2\xi/s$ per part. Choose $\rho<\varepsilon$ and $\xi$ sufficiently
+small in \eqref{omission}, then take $n$ large.
+
+For $c=1/2$ suppose $0<\varepsilon<1$ and retain any
+$m=\lfloor(1-\varepsilon/4)n\rfloor$ parts. Their budget is at most
+$c'/m$ for the fixed $c'=(1-\varepsilon/4)/2<1/2$. Omit at most
+$\varepsilon m/2$ more parts by the preceding result. For large $n$
+the total omitted is at most $\varepsilon n$ and the probability on
+the rest is at least $h(c')^m\exp(-\varepsilon m/2)\ge 2^{-n}\exp(-\varepsilon n)$.
+\end{proof}
+
+\section{Extending a partial transversal}\label{extension}
+Say a system has recovery ratio at least $\alpha\in(0,1]$ if
+\begin{equation}\label{recovery}
+ Z(S)\ge\alpha Z(S-i)\qquad
+      (\varnothing\ne S\subseteq[n],\ i\in S).
+\end{equation}
+For fixed $c$, a sequence of systems with a common $\alpha>0$ and $0<c<1/2$
+satisfies $\liminf Z^{1/n}\ge h$. Indeed, restore the omitted parts
+of Theorem~\ref{partial} one at a time, losing at most a factor
+$\alpha^{-|U|}$ in the lower bound, then let $\varepsilon\downarrow0$.
+This assertion alone concerns only that sequence.
+
+\begin{lemma}\label{half}
+For $0<c\le1/4$, every system satisfying \eqref{budget} has recovery
+ratio at least $1/2$.
+\end{lemma}
+\begin{proof}
+Induct on $|S|$, starting with a singleton. When adding part $i$,
+a failure requires a conflict with some $j\in S-i$. Keep only avoidance
+outside the two endpoints, which is independent of this conflict.
+The induction hypothesis on $S-i$ gives
+\[
+ Z(S)\ge Z(S-i)-\frac cn\sum_{j\in S-i} Z(S-i-j)
+ \ge (1-2c)Z(S-i)\ge \tfrac12 Z(S-i).
+\]
+This is the elementary extension argument underlying the average-degree
+bound in \cite[Corollary 10]{WW}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{partial} and Lemma~\ref{half} give
+$F_n(c)\ge h\exp(-\varepsilon)2^{-\varepsilon}$ for all sufficiently
+large $n$, uniformly over all systems. Let $\varepsilon\downarrow0$.
+The symmetric construction in Proposition~\ref{rates} supplies the
+matching upper bound, since $1/4<c_*$.
+\end{proof}
+
+\subsection{Where uniformity over systems enters}
+For a fixed $0<c<1/2$ we will use the following hypothesis only when
+explicitly stated.
+\begin{quote}
+\textbf{Hypothesis $\mathcal R(c)$.}
+There are $\alpha=\alpha(c)>0$ and $n_0=n_0(c)$ such that for every
+$n\ge n_0$, every system satisfying \eqref{budget}, every nonempty
+$S\subseteq[n]$ and every $i\in S$, inequality \eqref{recovery} holds
+with this same $\alpha$.
+\end{quote}
+Lemma~\ref{half} establishes this hypothesis on the range of
+Theorems~\ref{main} and~\ref{stability}. Below we give the structural
+argument under $\mathcal R(c)$ so that its dependencies are explicit.
+We may decrease $\alpha$ to be at most one.
+
+\begin{lemma}[Comparison]\label{comparison}
+Assume $\mathcal R(c)$ and $n\ge n_0$. For two systems on the same
+spaces, both satisfying \eqref{budget},
+\[
+ \left|\frac{\log Z_E-\log Z_{E'}}n\right|
+       \le\alpha^{-2}d(E,E').
+\]
+\end{lemma}
+\begin{proof}
+Deleting one forbidden pair of values of product mass $p$ between
+$i,j$ increases $Z$ by at most $pZ([n]-i-j)\le p\alpha^{-2} Z$,
+where both probabilities on the right precede the deletion.
+Use $\log(1+x)\le x$ and delete from each system to their
+intersection. Every intermediate system still satisfies \eqref{budget}.
+The two sums of deleted masses add to $nd(E,E')$.
+\end{proof}
+
+\section{From repeated hits to the structure of conflicts}\label{structure}
+We prove a one-sided bound, including the uniformity needed later.
+\begin{proposition}\label{necessary}
+Fix $0<c<1/2$ and assume $\mathcal R(c)$. There are $k>0$ and a sequence $\epsilon_n\to0$ such that for every
+sufficiently large $n$ and every system satisfying \eqref{budget},
+\[
+             k d_n^3\le z-\log h+\epsilon_n,\qquad
+             z=n^{-1}\log Z .
+\]
+The constants may depend on $c$ and the chosen recovery bound.
+\end{proposition}
+
+\subsection{A uniform error and a fixed scale}
+First use \eqref{recovery} to restore the omitted parts in
+\eqref{omission}. For fixed parameters and all large $n$ we get
+\[
+ z\ge \frac1n\sum_i\log(g_i+\lambda_i-\xi)
+       -H(\rho)-\rho\log(K/\alpha)-\frac{\log2}n .
+\]
+Since $g_i+\lambda_i-\xi\le1$ and $g_i\ge s$, we have
+$\log(g_i+\lambda_i)-\log g_i\ge\lambda_i/(1+\xi)\ge\lambda_i/2$,
+and subtracting $\xi$ costs at most $2\xi/s$.
+
+For integer $m\ge1$ choose $\rho_m\downarrow0$, $K_m\ge2$ with
+$(1-s)^{K_m-1}<\rho_m/9$ and
+$H(\rho_m)+\rho_m\log(K_m/\alpha)<1/(3m)$.
+This is possible by the logarithmic bound on $K$.
+Choose $0<\xi_m<s/2$ with $2\xi_m/s<1/(3m)$ and take $T_m,M_m$
+so that \eqref{choice} holds. The estimates for fixed parameters
+depend only on these parameters, $c$ and $n$. Thus choose strictly
+increasing integers $n_m\ge n_0$ such that the preceding bounds,
+including the validity of the thresholds and the probability estimate
+for the exception set, hold for all $n\ge n_m$ and all systems, and
+$(\log2)/n<1/(3m)$. When $n_m\le n<n_{m+1}$ use these parameters and
+set $e_n=1/m$. Before imposing any extremality condition we have
+\begin{equation}\label{gain}
+ z\ge \frac1n\sum_i\log g_i+\frac1{2n}\sum_i\lambda_i-e_n .
+\end{equation}
+The parameters are chosen before seeing the system. The actual
+orientation and fixed point can depend on it.
+
+Set
+\[
+ \omega=n^{-1/3},\qquad \epsilon_n=e_n+\omega,\qquad
+ \Delta=z-\log h+\epsilon_n,\qquad R=\Delta^{1/3}.
+\]
+By \eqref{gain}, $\Delta\ge\omega$. Also $d_n\le c$ by the two budgets.
+For $\Delta>1$ this gives $d_n^3\le c^3\Delta$. Assume henceforth
+$\Delta\le1$. All implicit constants below depend only on $c,\alpha$.
+
+On $[1,1/s]$ the function $-\log x$ has second derivative at least
+$s^2$. With $A$ from \eqref{g}, we obtain
+\[
+ \frac1n\sum_i\log g_i\ge
+ -\log A+\frac{s^2}{2n}\sum_i(g_i^{-1}-A)^2,\qquad
+ 0\le-\log A-\log h\le\Delta .
+\]
+Thus $|A-1/h|=O(\Delta)$, and \eqref{gain} implies
+\begin{equation}\label{errors}
+ \frac1n\sum_i\lambda_i=O(\Delta),\qquad
+ \frac1n\sum_i\big(|g_i-h|+|g_i^{-1}-1/h|\big)=O(\sqrt\Delta).
+\end{equation}
+By \eqref{g} and $p_{ji}\le c/n$,
+$1-g_i=h^{-1}\sum_j p_{ji}+O(\sqrt\Delta)$ uniformly in $i$.
+The incoming masses therefore differ from $b$ by $O(\sqrt\Delta)$
+in mean absolute deviation. Their sum is within $O(n\sqrt\Delta)$
+of the full budget $b(n-1)$. This controls \emph{all} previously
+discarded mass, including that of conflicts incident to exceptional
+values. For every $i$ the sum of incoming and outgoing masses is at
+most $2b_n$, and the total of these deficits is $O(n\sqrt\Delta)$.
+The outgoing masses have the same mean deviation bound from $b$.
+
+\subsection{One source per label}
+For a fixed test value $x\in V_i$ define
+\[
+ q_{ji}(x)=\mu_j\{y:y\to x\},\quad
+ I_i(x)=\sum_j q_{ji}(x),\quad
+ J_i(x)=I_i(x)-\max_{j\ne i}q_{ji}(x).
+\]
+All arrows here refer to the retained relations before any further deletions.
+For functions $f_i$ on the parts put $\av f=n^{-1}\sum_i\int f_i\,\dd\mu_i$.
+The number of hits on $x$ from the first candidates is a sum of
+independent Bernoulli variables of parameters $q_{ji}(x)$.
+When $0<J=J_i(x)$, split the parameters into two groups each of sum
+at least $J/2$. Isolate a largest term if it is at least $J/2$.
+Otherwise accumulate until first reaching $J/2$. The last term is at
+most the largest, leaving at least $J/2$ in the complement.
+The probability of hits from both groups is at least
+$(1-\exp(-J/2))^2$. If $I=I_i(x)\le2$ this is at least $J^2/16$.
+If $I>2$, the expected excess beyond one hit is at least $I-1\ge I/2$.
+Consequently
+\[
+ \av\left[\frac{J^2}{16}\one_{\{I\le2\}}+
+                \frac I2\one_{\{I>2\}}\right]
+ \le\frac1n\sum_i\E L_i^0\le\frac1n\sum_i\lambda_i=O(\Delta).
+\]
+Cauchy--Schwarz and $J\le I$ give $\av J=O(\sqrt\Delta)$.
+
+A second source of excess comes from two candidates of the same part.
+For fixed $x$, the probability that the first two candidates of $j$
+are used by time one and both hit $x$ is
+\[
+ q_{ji}(x)\int_{y:\,y\to x}
+ \left(1-\prod_{a\ne j}(1-q_{aj}(y))\right)\dd\mu_j(y).
+\]
+Indeed, given the first value $y$ in $j$, entry to its second position
+requires a hit on $y$ by another first candidate. The second value
+itself is independent. We have placed no condition on the sampled
+value in $i$. If $m\ge1$ parts each hit twice, the excess is at least
+$2m-1\ge m$. With integration over directed pairs in the product
+measure this proves
+\begin{equation}\label{double}
+ \frac1n\sum_i\sum_{j\ne i}\int_{j\to i}
+ q_{ji}(x)\big(1-\exp(-I_j(y))\big)\,\dd\pi_{ji}(y,x)
+ \le\frac1n\sum_i\lambda_i=O(\Delta).
+\end{equation}
+
+At each receiving value keep incoming arrows from only one largest
+source, breaking ties arbitrarily. The cost divided by $n$ is $\av J$.
+Remove the remaining incoming arrows where the retained source has
+mass below $R$, at normalized cost at most $R$. Finally remove all
+outgoing arrows from values with original $I\ge R$. By \eqref{double}
+this costs at most $O(\Delta)/(R(1-\exp(-R)))=O(R)$ after normalization.
+All remaining arrows run from ordinary values ($I<R$) to labels
+($I\ge R$). Assign each label the unique source part as its target,
+or any other part if it has no incoming arrows. At this stage a label
+may be forbidden by only some ordinary values in its target.
+
+Denote the resulting system by $E^*$ and its probability by $Z^*$.
+Let $a_i$ be the ordinary mass in $i$ and $\ell_{ij}$ its label mass
+targeting $j$. Let $P_{ij}\le p_{ij}$ be the actual mass of arrows
+from ordinary values in $i$ to labels in $j$, so $P_{ij}\le a_i\ell_{ji}$.
+For $D_i^*=\sum_j P_{ij}$ we have
+\begin{equation}\label{trim}
+ \frac1n\sum_i|D_i^*-b|=O(R),\qquad
+ z\le n^{-1}\log Z^*\le z+O(R)\le\log h+O(R).
+\end{equation}
+Here the first bound includes the $O(nR)$ deletions, and the second
+uses Lemma~\ref{comparison}.
+
+\subsection{Recovering the ordinary masses}
+We now show $n^{-1}\sum_i|a_i-h|=O(R)$. We will favor configurations
+with a few more labels in parts where $a_i$ is too small. Set
+\[
+ t_i=(g_i-a_i)_+,\qquad \delta=b/2,\qquad v_i=1-\delta t_i,\qquad
+ G_i=\max\left\{a_i,\ g_i+\delta\sum_j t_j P_{ji}/g_j\right\}.
+\]
+Then $g_i\le G_i\le\max\{a_i,g_i+\delta(1-g_i)\}\le1$ by \eqref{g}.
+Independently in each part choose an ordinary value $x$ with probability
+$v_i\mu_i(x)/G_i$, or a vacancy with the remaining probability
+$\zeta_i=1-v_i a_i/G_i$. Let $T_i$ be the original mass of labels in
+$i$ compatible with all chosen ordinary values. It is independent of
+the choice in part $i$.
+
+For each target $j$ its lost label mass $W_{ij}$ is determined by
+the choice in $j$, lies in $[0,\ell_{ij}]$, and has mean
+$v_jP_{ji}/G_j$. The losses for distinct targets are independent
+and concern disjoint sets of labels. Thus
+\begin{align*}
+ \E T_i&=1-a_i-\sum_j v_jP_{ji}/G_j
+     \ge g_i-a_i+\delta\sum_j t_jP_{ji}/g_j,\\
+ \Var T_i&=\sum_j\Var W_{ij}
+       \le\sum_j\ell_{ij}\E W_{ij}
+       \le\sum_j\ell_{ij}P_{ji}/s\le c/(ns).
+\end{align*}
+The first inequality uses $G_j\ge g_j$, $P_{ji}\le p_{ji}$, and \eqref{g}.
+The last uses $\sum_j\ell_{ij}\le1$. If $t_i>0$ then $G_i>a_i$.
+If $t_i=0$ then $v_i=1$. In particular $\zeta_i>0$ implies $G_i>a_i$,
+so the second entry of the maximum gives $\E T_i\ge G_i-a_i>0$.
+When $\zeta_i=0$ the part never needs filling.
+
+Add one fully compatible label of weight $\omega=n^{-1/3}$ to each
+part, without renormalizing. Denote the resulting total avoidance
+weight by $Z^*_\omega$. Expanding by the set of special labels and
+using \eqref{recovery} for $E^*$ gives
+\[
+ Z^*_\omega=\sum_{S\subseteq[n]}\omega^{|S|}Z^*([n]\setminus S)
+                \le Z^*(1+\omega/\alpha)^n.
+\]
+Conversely, sample the ordinary values and vacancies as above.
+For each pattern the sum over fillings factors, since no two labels
+conflict. The ratio of the weight to the sampling probability gives
+$G_i/v_i$ for an ordinary choice and $(T_i+\omega)/\zeta_i$ for a
+vacancy. Taking expectation retains every pattern of positive sampling
+probability and may discard nonnegative terms. Jensen's inequality gives
+\[
+ \log Z^*_\omega\ge\sum_i\left[
+ (1-\zeta_i)\log(G_i/v_i)+
+ \zeta_i\big(\E\log(T_i+\omega)-\log\zeta_i\big)\right],
+\]
+omitting the second term when $\zeta_i=0$. For $\zeta_i>0$, Taylor's
+inequality with second derivative bounded below by $-\omega^{-2}$
+gives
+\[
+ \E\log(T_i+\omega)\ge\log(G_i-a_i)-\Var T_i/(2\omega^2).
+\]
+The average cost of this replacement and the added weights is $O(\omega)$.
+
+Write $Q_i=a_i/G_i$. As $1-\zeta_i=v_i Q_i$, the two terms after
+replacement sum to $\log G_i$ minus the binary relative entropy
+\[
+ \KL(\Ber(v_iQ_i)\Vert\Ber(Q_i))=
+ v_iQ_i\log v_i+(1-v_iQ_i)\log\frac{1-v_iQ_i}{1-Q_i}.
+\]
+Use zero divergence for identical degenerate distributions. If $t_i=0$
+the cost vanishes. Otherwise $1-Q_i\ge t_i$ and $\log x\le x-1$ bounds
+the cost by $\delta^2 t_i^2 Q_i/(1-Q_i)\le\delta^2 t_i$. Hence
+\[
+ n^{-1}\log Z^*\ge n^{-1}\sum_i\log G_i
+                 -\delta^2 n^{-1}\sum_i t_i-O(\omega).
+\]
+Since $G_i\le1$, the gain in logarithms satisfies
+\[
+ \sum_i(\log G_i-\log g_i)\ge \sum_i(G_i-g_i)
+ \ge\delta\sum_j t_j D_j^*
+ \ge\delta b\sum_j t_j-O(nR).
+\]
+Using \eqref{trim}, the product bound $\sum_i\log g_i\ge n\log h$ and $\omega\le R$,
+we obtain $(\delta b-\delta^2)\sum_i t_i=O(nR)$.
+The coefficient is $b^2/4>0$. Substitution gives
+$\sum_i(a_i-g_i)_+\le\sum_i(\log G_i-\log g_i)=O(nR)$.
+Together with \eqref{errors} this proves
+\begin{equation}\label{ordinary}
+                       \sum_i |a_i-h|=O(nR).
+\end{equation}
+
+\subsection{Completing rectangles and balancing the directions}
+Let $m_i=\sum_j\ell_{ji}$ be the total mass of labels targeting $i$.
+We have $D_i^*\le a_i m_i$ and
+\[
+ h(1-h-m_i)_+\le |b-D_i^*|+(1-h)|a_i-h|.
+\]
+For $m_i<1-h$ this follows by inserting $D_i^*$ into $b-hm_i$.
+Because $\sum_i m_i=\sum_i(1-a_i)$, \eqref{trim} and \eqref{ordinary}
+imply $\sum_i|m_i-(1-h)|=O(nR)$, controlling the positive deviations
+as well. Using $m_i\le1-h+|m_i-(1-h)|$ and $h_n-h=O_c(1/n)$ gives
+$\sum_i m_i|a_i-h_n|=O(nR)$. Completing every partially forbidden
+rectangle therefore costs
+$\sum_i(a_i m_i-D_i^*)=O(nR)$ by comparison with $nb$.
+In particular,
+\begin{equation}\label{rectangle}
+ \sum_{i\ne j}|h_n\ell_{ji}-P_{ij}|
+ \le\sum_i m_i|a_i-h_n|+\sum_i(a_i m_i-D_i^*)=O(nR).
+\end{equation}
+Completed rectangles serve only to compare distances. Their masses
+may exceed the pair budgets. For balancing we start from $P$ itself.
+
+\begin{lemma}\label{flow}
+Suppose $w$ is nonnegative with zero diagonal and $w_{ij}+w_{ji}=c/n$
+for $i\ne j$. Write $D_i=\sum_jw_{ij}$. There is a matrix satisfying
+\eqref{balanced} that differs from $w$ by at most
+$2\sum_i|D_i-b_n|$ in the sum of absolute entrywise differences.
+\end{lemma}
+\begin{proof}
+Choose $D_i>b_n>D_j$. A transfer of $x$ along $u\to v$ decreases
+$w_{uv}$ by $x$ and increases $w_{vu}$ by $x$. The direct path and
+all two-step paths from $i$ to $j$ use disjoint unordered pairs. Their
+joint capacity is at least
+\[
+ w_{ij}+\sum_{k\ne i,j}\min(w_{ik},w_{kj})
+ \ge w_{ij}+\sum_{k\ne i,j}(w_{ik}-w_{jk})
+ =D_i-D_j+w_{ji}.
+\]
+Indeed $w_{kj}=c/n-w_{jk}$ and $w_{ik}\le c/n$.
+Send $\min(D_i-b_n,b_n-D_j)$ units along these paths. Each intermediate
+row sum stays fixed, and at least one endpoint becomes balanced. No
+balanced row is used again as an endpoint. The total sent equals half
+the original sum of absolute deviations and each unit costs at most
+four in entrywise distance. The pair sums then force the column sums.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{necessary}]
+Divide each unused budget $c/n-P_{ij}-P_{ji}$ equally between the
+two directions. The total addition is $b(n-1)-\sum_i D_i^*=O(nR)$.
+By \eqref{trim} the new sum of absolute row deviations from $b_n$ is
+$O(nR)$. Lemma~\ref{flow} gives balanced $w$ with
+$\sum_{i\ne j}|P_{ij}-w_{ij}|=O(nR)$. By \eqref{rectangle},
+\[
+ \sum_{i\ne j}|\ell_{ji}-w_{ij}/h_n|+\sum_i|a_i-h_n|=O(nR).
+\]
+Within each part retain the common mass in each category and split
+atoms as needed to move the remaining mass from surplus categories to
+deficient ones. The total mass changing category is $O(nR)$. First
+compare the label sets while holding the old ordinary sets fixed.
+The rectangle difference is at most the total symmetric difference
+of the label sets. Next update the ordinary sets. Each unit of
+ordinary mass changed costs at most the new incoming label mass
+$b_n/h_n=1-h_n$. These intermediate set comparisons need no density
+assumptions. Including all previous deletions and completions gives
+$d_n\le C R$ for some $C=C(c,\alpha)>0$ when $\Delta\le1$.
+The other case was handled at the start. Taking
+$k=\min\{c^{-3},C^{-3}\}$ proves $k d_n^3\le\Delta$ in both cases.
+\end{proof}
+
+\section{Stability and the boundary of the construction}
+\begin{proof}[Proof of Theorem~\ref{stability}]
+Use Lemma~\ref{half} and Proposition~\ref{necessary} with $\alpha=1/2$.
+For the upper bound, split atoms and compare with any balanced system
+by Lemma~\ref{comparison}. Proposition~\ref{rates} bounds its probability
+by $(n+1)h_n^n$. Take the infimum over distances to get
+\[
+ z-\log h\le4d_n+\log(h_n/h)+n^{-1}\log(n+1).
+\]
+For $n\ge n_1$ in the uniform choice of parameters, take
+$r_n=\max\{e_n+n^{-1/3},\,\log(h_n/h)+n^{-1}\log(n+1)\}$ and $k_c=k$.
+For $2\le n<n_1$, take $r_n=k_cc^3+\log2+|\log h|$, since
+$2^{-n}\le Z\le1$. This proves \eqref{power}. Its two directions
+give the characterization.
+\end{proof}
+
+\begin{remark}[Conditional consequences assuming uniform recovery for all systems and subsets]
+Fix $1/4<c<1/2$ and \emph{assume} $\mathcal R(c)$ from
+Section~\ref{extension}. For $c\le c_*$ the proof of
+Theorem~\ref{main} with $\alpha$ in place of $1/2$ and
+Proposition~\ref{rates} give $\lim F_n(c)=h$. The stability proof
+also applies, with $\alpha^{-2}$ in the upper estimate for sufficiently
+large $n$.
+
+For $c_*<c<1/2$ the same hypothesis implies
+$\liminf_n F_n(c)>h$. Indeed the lower bound $\liminf F_n(c)\ge h$
+follows by restoring omitted parts. If equality held, choose a
+subsequence and systems within $1/n$ of the infimum in the $n$th-root
+scale. Proposition~\ref{necessary} gives $d_n\to0$. Choose balanced
+systems within $1/n$ of this distance. Lemma~\ref{comparison} forces
+the two normalized logarithms to differ by $o(1)$, contradicting the
+strictly larger balanced rate in Proposition~\ref{rates}.
+The hypothesis is used also after deletions, in particular for the
+intersection of the two relations. The estimate for a single sequence
+of systems in Section~\ref{extension} does not supply that control.
+\end{remark}
+
+The transition at $c_*$ concerns the balanced family. Determining the
+unrestricted minimum beyond the self-contained range of this paper,
+and deciding the best power of the distance in \eqref{power}, remain
+separate questions. The partial result at $c=1/2$ leaves open the
+threshold for a full transversal.
+
+\appendix
+\section{The matching polynomial benchmark}\label{matching}
+With $p=c/n$, write $M_j$ for the sum over matchings in $K_j$ giving
+each edge weight $-p$. Partitioning by the last vertex gives
+\[
+ M_0=M_1=1,\qquad M_j=M_{j-1}-(j-1)pM_{j-2}.
+\]
+For $0<c\le1/4$ put $r(x)=(1+\sqrt{1-4cx})/2$ and $R_j=M_j/M_{j-1}$.
+By induction $1\ge R_j\ge r((j-1)/n)\ge1/2$, using
+$R_j=1-c(j-1)/(n R_{j-1})$ and monotonicity of $r$.
+This holds for smaller common weights as well. To apply the uniform
+bound to unequal pair masses, enlarge each event to probability $p$
+with its own independent coin, preserving the dependency graph.
+Avoidance of the enlarged events implies avoidance of the original ones.
+The dependency graph on pairs is the line graph of $K_n$.
+Its independent sets are matchings, so the positivity criterion
+in \cite{SS,CN} gives $Z\ge M_n$.
+
+For fixed $\varepsilon>0$ and $0\le x\le1-\varepsilon$, the map
+$y\mapsto1-cx/y$ has derivative at most $(1-r(x))/r(x)<1$ on
+$y\ge r(x)$, uniformly away from one. The change of $r$ over one
+step there is $O_\varepsilon(1/n)$. Summing the resulting geometric
+error bound gives $R_j=r((j-1)/n)+O_\varepsilon(1/n)$ on this interval.
+On the remaining interval $|\log R_j|\le\log 2$. Taking first $n$
+large and then $\varepsilon$ small proves
+\[
+ \lim_n\frac1n\log M_n=\int_0^1\log r(x)\,\dd x
+ =\log r(1)+\frac{(1-r(1))^2}{2c}=\log B(c).
+\]
+The integral follows by parts using $cx=r(x)(1-r(x))$.
+For $0<c<1/4$, abbreviate $r=r(1)$. Then
+\[
+ (\log h-\log B)'=\frac1{2r^2}-\frac1{2hs}>0,\qquad
+ hs-r^2=\frac{\sqrt{1-2c}-\sqrt{1-4c}}2>0.
+\]
+Both bases equal one at zero. Continuity gives the comparison also
+at $1/4$, where $B(1/4)=\sqrt{\ee}/2$.
+
+\section{Scope of the argument and finite checks}
+\paragraph{External extensions.}
+No external recovery theorem is used in Theorems~\ref{main}--\ref{partial}.
+For comparison, two earlier project notes state bounds that would
+extend the range of the main limit if used as additional inputs.
+At the fixed repository snapshot, the
+\href{https://github.com/gwr0-0/squarefree-covering-multiplicity/blob/4c00e7ec2013bb6625a70084f0709b45ed67b85861ad6836386b3ea52ffd0c15/research/overlap_02815_followup/revision/PROOF.md}{first note, Theorem 1},
+gives a recovery bound of $0.437$ up to $c=0.2815$ for $n\ge2$.
+The
+\href{https://github.com/gwr0-0/squarefree-covering-multiplicity/blob/4c00e7ec2013bb6625a70084f0709b45ed67b85861ad6836386b3ea52ffd0c15/research/blocker_tails/APPLICATION.md}{second note, Theorem 3},
+states a bound of $0.433$ up to $c=0.2835$ for $n\ge23\,000$.
+Both are statements on all subsets in the original system.
+Both budgets are below $c_*$. The notes are separate research drafts,
+outside the proof and review of the present results.
+
+\paragraph{Supplementary checks.}
+The accompanying Python programs use exact integer or rational comparisons
+on finite inputs. The proof does not rely on these computations.
+\begin{itemize}
+\item The stack checks examine 48,704 reverse assignments and 5,888
+forward assignments. They include instances in which deleting a part
+changes a hit through a directed cycle.
+\item The rate checks compare subset sums for 36 balanced systems,
+including 24 asymmetric ones. They also count 3,326,940 positive-weight
+assignments in seven-part examples.
+\item The stability checks test the change of measure on 30 systems
+with partial conflicts, including 10,530 ordinary-value and vacancy
+patterns. They also test a separate balancing procedure from an earlier
+proof of qualitative stability.
+\item The power checks test 60,108 matrices for the transfer argument
+of Lemma~\ref{flow}, as well as 7,776 initial collision bounds and
+880 relative entropy estimates.
+\end{itemize}
+The source files and expected outputs are included for reproducibility.
+These checks have no bearing on the uniformity of the asymptotic errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{CD} X. S. Cai and L. Devroye.
+The graph structure of a deterministic automaton chosen at random, full version.
+\arc{1504.06238}.
+
+\bibitem{CHKW} W. Cames van Batenburg, P. Haxell, R. J. Kang and R. Wdowinski.
+Supersaturation and reconfiguration diameter of independent transversals.
+\arc{2611.21966}.
+
+\bibitem{CN} P. Csikv\'ari and Z. L. Nagy. The density Tur\'an problem.
+\emph{Combin. Probab. Comput.} 21 (2012), 531--553. \arc{1407.7873}.
+
+\bibitem{HS} D. G. Harris and A. Srinivasan.
+Algorithmic and enumerative aspects of the Moser--Tardos distribution.
+\arc{1507.02674}.
+
+\bibitem{HMZ} P. Haxell, A. Mittal and Y. Zhao.
+Partial independent transversals in multipartite graphs. \arc{2506.09515}.
+
+\bibitem{HW} P. Haxell and R. Wdowinski.
+Degree criteria and stability for independent transversals. \arc{2305.10595}.
+
+\bibitem{KKT} D. Kempe, J. Kleinberg and \'E. Tardos.
+Maximizing the spread of influence through a social network.
+\emph{Theory Comput.} 11 (2015), 105--147.
+\href{https://theoryofcomputing.org/articles/v011a004/}{Article 4}.
+
+\bibitem{Marty} M. Marty. Counting successor-closed subsets of functional digraphs.
+\arc{2608.27145v2}.
+
+\bibitem{MT} R. A. Moser and G. Tardos.
+A constructive proof of the general Lov\'asz local lemma.
+\arc{0903.0544}.
+
+\bibitem{Nagy} Z. L. Nagy. A multipartite version of the Tur\'an problem ---
+density conditions and eigenvalues. \emph{Electron. J. Combin.} 18 (2011), P46.
+\href{https://doi.org/10.37236/533}{doi:10.37236/533}.
+
+\bibitem{RWW} J. Ruotolo, K. Wang and F. Wei.
+An asymptotically sharp bound on the maximum number of independent transversals.
+\emph{Electron. J. Combin.} 31 (2024), P1.68. \arc{2211.06722}.
+
+\bibitem{SS} A. D. Scott and A. D. Sokal.
+The repulsive lattice gas, the independent-set polynomial, and the Lov\'asz local lemma.
+\arc{cond-mat/0309352}.
+
+\bibitem{load} Sinity. Avoiding conflicts up to load one half.
+Public manuscript, December 2026. \sinpaper{local-lemma}{2612.06371}.
+
+\bibitem{average} Sinity. Counting independent transversals at twice the maximum degree.
+Public manuscript, December 2026. \sinpaper{independent-transversals}{2612.05701}.
+
+\bibitem{soft} Sinity. Independent transversals with soft conflicts:
+the ring bound for weak conflicts. Public manuscript, December 2026.
+\sinpaper{soft-conflicts}{2612.06847}.
+
+\bibitem{two} Sinity. Two inequalities for counting independent transversals.
+Public manuscript, December 2026. \sinpaper{two-inequalities}{2612.07419}.
+
+\bibitem{TZ} Y. Tang and Y. Zhao.
+Number of independent transversals in multipartite graphs. \arc{2504.03950v2}.
+
+\bibitem{WW} I. M. Wanless and D. R. Wood.
+A general framework for hypergraph colouring. \arc{2008.00775}.
+\end{thebibliography}
+\end{document}

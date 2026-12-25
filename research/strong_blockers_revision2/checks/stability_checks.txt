@@ -1,0 +1,12 @@
+full_assignments 10143
+matrices 180
+nonzero_mixture 172
+partially_reset 148
+positive_star 94
+strict_amgm 15927
+subsets 17856
+tilt_systems 30
+tilted_patterns 10530
+tilted_rows 70
+zero_star 56
+STABILITY CHECKS PASS

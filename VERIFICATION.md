@@ -64,8 +64,10 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 
 If a new session needs to rely on these again from scratch, run those scripts in an isolated copy and compare their exact Fraction output to the logs, or write an independent verifier. Do not present this curated check as a full rerun of the analytic-tail proofs.
 
-## Research archive, 2026-12-25
+## Research archive, 2026-12-26
 
-The root manifest covers the research archive. The core verifier checks the archived bytes. Run `python3 -B scripts/verify_research.py` for the five programs in the revised 0.2815 package. Run `python3 -B scripts/verify_research.py --all` for all 18 packages, including the fixed original, independent certificate replay, subsequent drafts and the three literature supplements. The replay uses Python 3.11+ with assertions enabled and the standard library. It runs the independent counting verifier with `--verify independent_certificate.json` and never regenerates that certificate.
+The root manifest covers the research archive. The core verifier checks the archived bytes. Run `python3 -B scripts/verify_research.py` for the five programs in the revised 0.2815 package. Run `python3 -B scripts/verify_research.py --all` for all 21 packages, including both English counting manuscripts and the independent checks for Revision 2. The replay uses Python 3.11+ with assertions enabled and the standard library. It runs the independent counting verifier with `--verify independent_certificate.json` and never regenerates that certificate.
+
+For the new paper alone run `python3 -B research/strong_blockers_revision3/verify.py` from the repository root. Replace `revision3` with `revision2` to check the reviewed text. Each command verifies 13 file digests and compares four program outputs byte for byte. The full replay also runs the two [review programs](research/strong_blockers_revision2_referee/README.md) in temporary directories. Some of their auxiliary comparisons involve floating-point logarithms, so inspect any platform differences before interpreting a mismatch.
 
 See [scope and review history](research/INDEX.md). The replay does not rebuild external Lean projects, rerun literature searches or establish general mathematical arguments. Original search tables preserve tab-separated empty fields. Historical research reports may refer to local files outside the archive.

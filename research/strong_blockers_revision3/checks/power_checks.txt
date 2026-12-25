@@ -1,0 +1,10 @@
+collision_bounds 7776
+collision_large 5403
+collision_positive_J 2347
+collision_small 2373
+failures_if_factor_25_dropped 2037
+instances 60108
+sharp_examples 512
+tilt_bounds 880
+via_intermediate 22547
+POWER CHECKS PASS

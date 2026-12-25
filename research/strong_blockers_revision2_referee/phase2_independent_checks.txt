@@ -1,0 +1,36 @@
+{
+  "change_of_measure_section_7_3": {
+    "G": [
+      "6292867241/6624000000",
+      "44160647/48000000",
+      "331205613/368000000"
+    ],
+    "c": "19/200",
+    "exp_Zomega": "3326349/1000000",
+    "jensen_lower": 0.15770955070976708,
+    "jensen_ok": true,
+    "kl_ok": true,
+    "log_Zomega": 1.2018753061137448,
+    "patterns": 8,
+    "special_expansion_equals_Zomega": true,
+    "variance_ok": true,
+    "zeta": [
+      "338346641/6292867241",
+      "1960775/44160647",
+      "6259021/110401871"
+    ]
+  },
+  "reverse_nonuniform": {
+    "arrow_systems": 256,
+    "checks": 1115136,
+    "events": 50176,
+    "negative_control": {
+      "checks": 1115136,
+      "counterexamples_to_wrong_bound": 76864,
+      "mutation": "replace each u_i^(kappa_i-1) by u_i^(kappa_i-1+1)",
+      "violation_detected": true
+    },
+    "violations": 0
+  }
+}
+phase2 independent finite checks: PASS

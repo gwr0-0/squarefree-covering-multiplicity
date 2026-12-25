@@ -1,17 +1,24 @@
 """Replay archived research checks, separately from the squarefree checkpoint.
 
-Python 3.11+, standard library. Run from any directory. No network or file writes.
+Python 3.11+, standard library. Run from any directory. No network or archive writes.
 """
 import argparse
 import hashlib
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1] / "research"
 CURRENT = "overlap_02815_followup/revision"
+COUNTING = "checks/power_checks checks/rate_checks checks/stability_checks checks/stack_checks"
+REFEREE = "strong_blockers_revision2_referee"
 PACKAGES = {
     CURRENT: "constants counting crosscheck finite old_limit",
+    "strong_blockers_revision3": COUNTING,
+    "strong_blockers_revision2": COUNTING,
+    REFEREE: "phase1_checks phase2_independent_checks",
     "overlap_02815_followup": (
         "independent_theorem1 independent_counting independent_finite_enumeration "
         "independent_old_limit check_slack"
@@ -51,7 +58,13 @@ def replay(name):
         if stem == "independent_counting":
             # The referee's generator is separate. Replay only the fixed certificate.
             command.extend(["--verify", "independent_certificate.json"])
-        output = subprocess.check_output(command, cwd=folder)
+        if name == REFEREE:
+            # These scripts write a JSON file beside their source. Run copies.
+            with tempfile.TemporaryDirectory() as tmp:
+                copy = shutil.copyfile(script, Path(tmp) / script.name)
+                output = subprocess.check_output([sys.executable, "-I", "-B", str(copy)], cwd=tmp)
+        else:
+            output = subprocess.check_output(command, cwd=folder)
         if name in ("theorem_d_revision1", "horizon/review"):
             if not output.rstrip().splitlines()[-1].startswith(b"PASS"):
                 raise SystemExit(f"Missing PASS in {name}/{stem}")
@@ -72,7 +85,7 @@ def main():
     if not __debug__ or sys.flags.optimize:
         raise SystemExit("Assertions required")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="include earlier research packages")
+    parser.add_argument("--all", action="store_true", help="include all archived research checks")
     args = parser.parse_args()
     for name in PACKAGES if args.all else [CURRENT]:
         replay(name)

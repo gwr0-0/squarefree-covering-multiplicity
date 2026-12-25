@@ -2,7 +2,7 @@
 
 Read this file first, then [STATUS.md](STATUS.md), [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), and [RETRACTIONS.md](RETRACTIONS.md). Do not start by reading every historical report.
 
-For the 2026-12-25 research handoff see the [research index](research/INDEX.md). The fixed 0.2815 transversal draft has a [review and corrections](research/overlap_02815_followup/REVIEW.md). For later, unreviewed results start with the [counting and literature overview](research/INDEX.md#counting).
+For the 2026-12-26 research handoff see the [research index](research/INDEX.md). For independent transversal counts start with [Revision 3](research/strong_blockers_revision3/README.md), the [review of Revision 2](research/strong_blockers_revision2_referee/README.md) and the [response](research/strong_blockers_revision3/RESPONSE.md). The [0.2815 recovery bound](research/overlap_02815_followup/REVIEW.md) is separate from the paper's self-contained proof.
 
 ## Checkpoint in one paragraph
 

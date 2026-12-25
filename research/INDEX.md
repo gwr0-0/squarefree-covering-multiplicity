@@ -1,4 +1,4 @@
-# 研究交接总览 · 2026-12-25
+# 研究交接总览 · 2026-12-26
 
 仓库主问题的已接受结论以 [STATUS.md](../STATUS.md) 为准。这里区分已接受的平方自由覆盖结果、相关问题的研究稿和独立会话的审查记录。会话审稿不等同于期刊评审。各稿中的时间、优先权检索和“待审”状态仅对应当时版本。
 
@@ -7,29 +7,43 @@
 
 每部按给定的有限分布独立取一个值，两部之间的禁配质量至多为 \(c/n\)。记 \(Z\) 为没有冲突的概率，\(F_n(c)=\inf Z^{1/n}\)。**存在性**问何时必有 \(Z>0\)，**计数**问这个概率最低能有多大。两者与平方自由覆盖里的高元禁盒分开研究。
 
-### 复核状态
+### 最小计数与稳定性
+
+先读 [*Minimum counts and stability for independent transversals under pairwise density bounds* 第三稿 PDF](strong_blockers_revision3/output/pdf/transversals.pdf) · [源码](strong_blockers_revision3/transversals.tex) · [复现方法](strong_blockers_revision3/README.md)。[独立会话审稿](strong_blockers_revision2_referee/README.md)针对[英文第二稿](strong_blockers_revision2/README.md)，建议小修。第三稿按[逐项回复](strong_blockers_revision3/RESPONSE.md)补出证明细节和相关文献，尚未单独复审。
+
+设 \(h(c)=(1+\sqrt{1-2c})/2\)，\(c_*=2e/(1+e)^2\)。下列结论均针对固定 \(c\)。
+
+| 结果 | 适用范围与边界 |
+|---|---|
+| 定理 1、2 [proved] | \(0<c\le1/4\) 时，一般系统有 \(F_n(c)\to h(c)\)。拆分原子后到平衡标签族的归一化禁配对称差距离趋零，当且仅当该列系统达到此指数率。三次幂下界的最优性和一致误差的有效速率仍为 [open]。 |
+| 定理 3 [proved] | \(0<c\le1/2\) 时，存在依系统选取的 \(o(n)\) 个例外部，其余部的避让概率至少为 \(h(c)^n\exp(-o(n))\)。这只保证部分横截集。 |
+| 命题 4 [proved] | 平衡构造族在 \(0<c<1/2\) 上具有共同指数率，且在 \(c_*\) 发生转变。一般系统在该点是否发生相同转变仍为 [open]。 |
+| 命题 11 与第 8 节 [proved]，附加假设见第 6.1 节 | 固定 \(1/4<c<1/2\)，若存在正恢复比下界统一适用于所有充分大的规模、全部合规系统及全部子集，则到 \(c_*\) 为止可得精确极限与稳定性。超过 \(c_*\) 只推出 \(\liminf F_n(c)>h(c)\)。 |
+
+### 另行研究的存在性与恢复比
 
 - **已审原稿**　[.2815 原件](overlap_02815/PROOF.md)与[固定清单](overlap_02815/SHA256SUMS)保留不动。先读[审稿报告](overlap_02815_referee/REFEREE_REPORT.md)和[复核勘误](overlap_02815_followup/REVIEW.md)。[小修副本](overlap_02815_followup/revision/PROOF.md)说明了先截断再用凸性，以及退化方向的处理。对全部 \(n\ge2\) 有 \(d_{\rm crit}(K_n)\le1-.2815/n\)。书面证明 [proved]，计数末段有理数比较 [verified]。在 \(c=.272,.280,.2815\) 下原稿分别保证计数底数至少为 \(.827,.818,.816\)。
 - **后续未审稿**　[联合余量](joint_slack/PROOF.md)将全规模存在性系数推进到 \(17/60\)，[计数](joint_slack/COUNTING.md)在这一预算下给出 .815。[三重阻挡](blocker_tails/APPLICATION.md)处理 \(n\ge23000\) 的 .2835，未把 .815 推到这个预算。另见[余量恒等式](overlap_02815_followup/revision/SLACK.md)和[阻挡次数](blocker_tails/STRUCTURE.md)。后续稿的证据标签对应作者书面推导及有限核算，未获独立审查。
 
-### 固定预算的计数问题
+### 固定预算的早期工作与受限模型
 
-下表比较 \(c=1/4\) 的研究稿，均待独立审查。后三行的下界只适用于相应子类。
+下表回顾 \(c=1/4\) 的早期路径。新稿直接处理一般系统。后三行的下界仍只适用于相应子类。
 
 | 适用范围 | 结论与来源 |
 |---|---|
-| 一般系统 | [计数工作稿](joint_slack/COUNTING.md)给出 \(F_n(1/4)\ge .8475\)。[对称构造](exclusive_stability/CONSTRUCTION.md)给出 \(\limsup F_n(1/4)\le (2+\sqrt2)/4\approx.853553\)。下界能否提高到构造值仍为 [open]。 |
+| 一般系统 | [早期计数稿](joint_slack/COUNTING.md)给出有限规模的 \(F_n(1/4)\ge .8475\)。[对称构造](exclusive_stability/CONSTRUCTION.md)给出渐近上界。第三稿定理 1 确定极限为 \((2+\sqrt2)/4\approx.853553\)。 |
 | 只允许普通值与标签冲突，每部按原始质量加权的标签目标数一致有界 | [标签模型](literature_counts/LABEL_FULL.md)第 7 节给出该类极小底数的极限 \((2+\sqrt2)/4\)。一般公式在 \(0<c\le2e/(1+e)^2\) 内为 \(h(c)=(1+\sqrt{1-2c})/2\)。 |
 | 每个取值对任一其他部的最大冲突概率一致趋零 | [外部定理的换算](literature_github/DIFFUSE.md)给出该类尖锐底数 \(64/(27e)\approx.872011\)，依赖 Sinity 定理 7.2。 |
 | 对每部全部取值，涉及的目标部数的期望至多为正整数 \(D=o(\sqrt n)\) | [目标数附注](literature_github/TARGETS.md)给出底数趋于 1。此处普通值也受限。 |
 
-一般系统的下一步是检验强阻挡值和普通值能否分开，同时控制对数计数的损失。[小预算稳定性](exclusive_stability/SMALL_C.md)及其[删除估计](exclusive_stability/PROOF.md)处理的是 \(c\downarrow0,\ nc\to\infty\)。该极限中的二阶展开不能直接用于固定 \(c=1/4\)。另一条存在性路线见[极小无横截集的树优化](literature_wide/TREE.md)，需要恰有 \(n-1\) 个非平凡完全二部连通分量。
+第三稿第 7 节从重复阻挡损失推出近极值系统的普通值与标签划分。[小预算稳定性](exclusive_stability/SMALL_C.md)及其[删除估计](exclusive_stability/PROOF.md)处理的是 \(c\downarrow0,\ nc\to\infty\)。该极限中的二阶展开不能直接用于固定 \(c=1/4\)。另一条存在性路线见[极小无横截集的树优化](literature_wide/TREE.md)，需要恰有 \(n-1\) 个非平凡完全二部连通分量。
 
 ### 查新与归属
 
 1. [论文与引用检索](literature_counts/REPORT.md)和[匹配多项式基线](literature_counts/BASELINES.md)区分总概率、每部底数和计数的上下界。后者第 3 节更正早期审稿比较。
 2. [扩展查新](literature_wide/REPORT.md)及[模型换算](literature_wide/BRIDGES.md)涉及单冲突着色、团密度与协作着色。
 3. [GitHub 和未评审材料](literature_github/REPORT.md)列出[固定来源](literature_github/SOURCES.tsv)和证明核查边界。平均负载底数 \(\sqrt e/2\) 已有明确出处。[软冲突比较](literature_github/SOFT.md)说明了根式和二阶系数的重合及假设差异。检索结论为 [searched]，优先权 [open]，未独立构建外部 Lean 工程。
+4. [英文第二稿审查时的查新](strong_blockers_revision2_referee/LITERATURE_REVIEW.md)另核对了 Sinity 的《Clear rows》等公开手稿。其逐值负载条件与本文的逐对禁配质量约束不同。
 
 ## 平方自由覆盖与单个例外模数
 
@@ -71,10 +85,11 @@
 
 ~~~sh
 python3 scripts/verify_core.py
+python3 -B research/strong_blockers_revision3/verify.py
 python3 -B scripts/verify_research.py
 python3 -B scripts/verify_research.py --all
 ~~~
 
-第二条复跑 .2815 小修副本的五个程序。第三条覆盖十八组材料，包含第二条和原版、独立审稿的四个程序及新增余量检查。独立计数证书只以 --verify 模式读取。输出核对依赖本机的浮点打印和确定种子随机流，跨平台差异需逐项分析。有限程序无法证明全部渐近推导或优先权。
+第二条单独复跑计数第三稿。第三条复跑 .2815 小修副本的五个程序。第四条覆盖二十一组材料，包括两份英文计数稿及第二稿的两份审稿程序。独立计数证书只以 --verify 模式读取。输出核对依赖本机的浮点打印和确定种子随机流，跨平台差异需逐项分析。有限程序无法证明全部渐近推导或优先权。
 
 仓库保留可读的稿件、精选审稿报告、勘误、短输出及版本清单。历史报告中提及的完整日志、审稿过程副本、外部源码和网页快照仅存于原机器的 .work/ 下。部分报告归档时替换本机绝对路径、更新链接或去除行尾空白，改动过的归档副本在文件头列出原摘要。三轮查新保留原始索引的空字段。历史文档中 .work/joint_slack/review/ 对应本目录的 joint_slack/，其余本轮归档研究包沿用各自目录名。旧补丁的上下文空格按原件保留。当前仓库不解决官方 Erdős–Selfridge / Erdős #7 问题。

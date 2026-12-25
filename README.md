@@ -4,7 +4,7 @@ Research checkpoint, 2026-12-24. Public repository: <https://github.com/gwr0-0/s
 
 This is **not** a solution of the official Erdős–Selfridge / Erdős #7 odd-covering problem. It studies a different, explicitly defined squarefree box-covering problem. Some conclusions use a cited scalar-comparison theorem; others are exact finite certificates or solver-assisted statements. See [STATUS.md](STATUS.md) for the exact support of every claim.
 
-The [research index](research/INDEX.md) links the rough-covering manuscripts, transversal results, checks and review corrections. For the separate pairwise model see the [reviewed version and corrections](research/overlap_02815_followup/REVIEW.md) and the [comparison with public preprints and code](research/literature_github/REPORT.md).
+The [research index](research/INDEX.md) links the related projects. In a separate pairwise model, [*Minimum counts and stability for independent transversals under pairwise density bounds*](research/strong_blockers_revision3/output/pdf/transversals.pdf) determines the limiting minimum avoidance probability on the exponential scale and characterizes near-minimizers for fixed \(0<c\le1/4\). See the [source and finite checks](research/strong_blockers_revision3/README.md) and the [AI-assisted review of Revision 2](research/strong_blockers_revision2_referee/README.md). Revision 3 incorporates minor revisions and has not been independently reviewed.
 
 ## Mathematical object
 
@@ -86,6 +86,7 @@ artifacts/                   small witnesses, verifiers, exact certificates
 docs/originals/              selected contemporaneous reports, verbatim
 research/                    related drafts, reviews, literature and selected solver code
 scripts/verify_core.py       one-command checkpoint verifier
+scripts/verify_research.py   separate replay of archived research checks
 MANIFEST.sha256              hashes for the curated files
 ```
 

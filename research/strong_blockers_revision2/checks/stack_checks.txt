@@ -1,0 +1,16 @@
+actual_replacements 6008
+cycle_exception_needed 1612
+cyclic_root_visits 4776
+double_identities 37
+forward_systems 12
+full_stack_assignments 5888
+multi_round_peelable 396
+nonpeelable_upper_root_visits 243
+off_stack_difference 168
+peelable 527
+positive_bounds 6905
+positive_double_terms 22
+positive_equalities 429
+reverse_stack_assignments 48704
+within_budget 10
+STACK CHECKS PASS

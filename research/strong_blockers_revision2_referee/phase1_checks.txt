@@ -1,0 +1,61 @@
+{
+  "balanced_instances": [
+    {
+      "Z_over_h_n": "(98+-112sqrt(3/4))",
+      "float": 1.0051547761428736,
+      "h": "(1/2+1/2sqrt(3/4))",
+      "n": 2
+    },
+    {
+      "Z_over_h_n": "(2091/4+-639sqrt(2/3))",
+      "float": 1.0086847871830287,
+      "h": "(1/2+1/2sqrt(2/3))",
+      "n": 3
+    },
+    {
+      "Z_over_h_n": "(2236088/729+-2827520/729sqrt(5/8))",
+      "float": 1.0112038136844603,
+      "h": "(1/2+1/2sqrt(5/8))",
+      "n": 4
+    },
+    {
+      "Z_over_h_n": "(4733045/256+-381875/16sqrt(3/5))",
+      "float": 1.0130895880320168,
+      "h": "(1/2+1/2sqrt(3/5))",
+      "n": 5
+    },
+    {
+      "Z_over_h_n": "(1100677911096/9765625+-1441112697216/9765625sqrt(7/12))",
+      "float": 1.0145556770730764,
+      "h": "(1/2+1/2sqrt(7/12))",
+      "n": 6
+    },
+    {
+      "Z_over_h_n": "(581083087266/1953125+-3558380642688/9765625sqrt(2/3))",
+      "asymmetric_tag_identity": true,
+      "n": 6
+    }
+  ],
+  "circular_odd_n": [
+    3,
+    5,
+    7
+  ],
+  "flow_lemma_n4": {
+    "balanced_count": 15,
+    "tested": 729,
+    "violations": 0
+  },
+  "kl_grid": {
+    "checked": 570,
+    "max_lhs_minus_rhs1": 0.0,
+    "violations": 0
+  },
+  "numeric_identities": "checked symbolic h(1-h)=c/2 on a finite rational grid",
+  "reverse_exposure_small": {
+    "arrow_systems": 256,
+    "checks": 25600,
+    "violations": 0
+  }
+}
+phase1 independent finite checks: PASS
