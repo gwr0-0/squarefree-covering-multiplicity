@@ -1,0 +1,38 @@
+uniform good at actual max delta 361 good under c/3 premise 1
+mild_nonuniform good at actual max delta 261 good under c/3 premise 2
+extreme_nonuniform good at actual max delta 512 good under c/3 premise 512
+three_asymmetric good at actual max delta 512 good under c/3 premise 96
+targeted star good True delta 1/2
+targeted double_star good False delta None
+targeted complete_bipartite_pair good False delta None
+targeted two_sided_concentrated_atom good False delta None
+targeted shared_endpoint_triangle good False delta None
+STATS
+assertions 241524
+core_inequality_checks 2679
+directional_partition_checks 2679
+false_negative_reweight 0
+false_positive_reweight 0
+good_and_theorem_premise 611
+good_ratio_failures 13031
+good_system_instances 2679
+graphs_considered 16384
+graphs_meeting_delta_le_c_over_n 611
+n4_random_good 421
+n4_random_graphs_tested 720
+nonconstant_measure_change_instances 2556
+nonzero_overlap_instances 2096
+positive_Z_failures 2010
+positive_core_expression_instances 2571
+theorem_premise_graph_evaluations_with_fixed_delta 611
+varying_restored_mass 2556
+weighted_loss_accounting_checks 2679
+MIN MARGINS (decimals diagnostic; signs exact)
+aF(M) <= E+carry = 0  exact form  0 + 2 *sqrt( 0 )
+cauchy A>0 or B>0 = 7.749358925578773487274560850172692697686142486821435750263383732929470E-10  exact form  127422651855018510916281250/164429926499373937204808218717724787 + 0 *sqrt( 0 )
+cauchy A^2 <= B(A+Q) = 0  exact form  0 + 0 *sqrt( 0 )
+core M-A+aB <= E+carry = 0  exact form  0 + 2 *sqrt( 0 )
+core delta>0 = 0.0002555934909066897928723811175549275214823967680089875639021596357405617  exact form  3903698/15618750625 + 2 *sqrt( 1/125000000000 )
+core lhs>0 = 0.0002555934909066897928723811175549275214823967680089875639021596357405617  exact form  3903698/15618750625 + 2 *sqrt( 1/125000000000 )
+loss - weighted charged = 0  exact form  0 + 0 *sqrt( 0 )
+PASS: independent exact local checks

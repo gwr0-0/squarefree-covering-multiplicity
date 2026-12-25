@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdftitle={Pair densities and independent transversals of complete graphs}]{hyperref}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{d_{\mathrm{crit}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\itshape Pair densities and independent transversals\hfill\normalfont\small Research draft\quad\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\title{\bfseries Pair densities and independent transversals\\of complete graphs}
+\author{Research draft for independent review}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $x=0.543689\ldots$ be the positive root of $x+x^2+x^3=1$.
+Given $n$ independent random variables on finite sets, prescribe a forbidden
+relation of probability at most $x/(2n)$ for each pair. We prove that the
+probability of avoiding all the relations is at least $2^{-n}$. This
+improves the asymptotic missing density coefficient $1/4$ from the
+matching polynomial bound for the density Tur\'an problem on $K_n$.
+The proof sums extension counts over all single deletions. A weight
+depending on the probability of blocking a value lets us combine both
+directions of a pair with an error quadratic in its forbidden mass.
+\end{abstract}
+
+\section{The density condition}
+For $i\in[n]$ let $(V_i,\mu_i)$ be a finite probability space. Discard
+atoms of mass zero. Let $E_{ij}\subseteq V_i\times V_j$ be the forbidden
+pairs, with $E_{ji}=E_{ij}^{\mathrm T}$. Write $\pi_{ij}=\mu_i\otimes\mu_j$.
+A choice of one point in each part avoiding all forbidden pairs is an
+independent transversal. In the graph of allowed pairs it is a transversal
+copy of $K_n$. Write $Z(S)$ for the probability of avoiding all pairs
+internal to $S\subseteq[n]$ under independent sampling, with $Z(\varnothing)=1$.
+
+\begin{theorem}\label{main}
+Let $n\ge2$, $x+x^2+x^3=1$ with $x>0$, and $c=x/2$.
+If $\pi_{ij}(E_{ij})\le c/n$ for every pair, then
+\[
+                 Z(S)\ge 2^{-|S|}\qquad(S\subseteq[n]).
+\]
+In particular, if every part has $t$ equally likely points, at least
+$(t/2)^n$ independent transversals exist.
+\end{theorem}
+
+The critical density $\dc(K_n)$ is the supremum of the minimum allowed
+density over systems with no transversal. Rational approximation of
+positive weights and replication of points give the same supremum for
+uniform measures. Theorem~\ref{main} implies
+\[
+ \dc(K_n)\le 1-\frac{c}{n},\qquad
+ c=0.2718445063\ldots .
+\]
+The theorem includes equality in the hypothesis. We give the argument
+for all $n$, although the improvement over the matching polynomial bound
+is asymptotic. Section~\ref{comparison} compares the estimates.
+
+\paragraph{Idea of the proof.}
+We prove that the harmonic mean of the extension ratios over the parts
+of any nonempty set is at least $1/2$. This allows some parts to have smaller ratios.
+When a point blocks many extensions, we compare its availability
+before and after deleting one other part.
+
+\newpage
+\section{Two inequalities for insertion probabilities}
+Write $s_+=\max(s,0)$. For $0<a,r<1$ define
+\[
+ k=ar(2-r),\qquad g(t)=1-(k-at)_+\quad(0\le t\le1).
+\]
+We will use $t$ for the chance that a particular value is blocked.
+The weight $g(t)$ is close to one when blocking is likely. The
+cost of reducing the weight on the other values can be bounded in terms
+of the probability of successful insertion.
+
+\begin{lemma}\label{weight}
+For $0\le t\le1$ we have $0\le g(t)\le1$ and
+\begin{equation}\label{linear}
+             t g(t)\ge t-ar^2(1-t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $0<k<1$. When $at<k$, subtracting $t(k-at)$ from
+$ar^2(1-t)$ gives $a(t-r)^2$. When $at\ge k$, $g(t)=1$.
+\end{proof}
+
+The next inequality pairs two insertion probabilities. In its application
+$u$ and $v$ are the success probabilities when the other part is absent,
+and $d,e$ are the two endpoint degrees in the forbidden relation.
+
+\begin{lemma}\label{pair}
+Suppose $t,s,u,v\in[0,1]$, $d,e\ge0$, and
+\[
+                at\le 1-u+d,\qquad as\le 1-v+e .
+\]
+Then
+\begin{equation}\label{pairineq}
+              g(t)v+g(s)u\le 2-k+\frac{de}{k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $U=1-u$, $V=1-v$, $A=1-g(t)$, $B=1-g(s)$.
+Then
+\[
+ U+A\ge p:=(k-d)_+,\qquad V+B\ge q:=(k-e)_+.
+\]
+The difference between $2$ and the left side of \eqref{pairineq} is
+\[
+       U+V+(1-V)A+(1-U)B.
+\]
+It is nondecreasing in each of the four variables on the unit cube.
+We may decrease the variables until $U+A=p$ and $V+B=q$.
+The resulting value is $p+q-VA-UB\ge p+q-pq$.
+Writing $d'=\min(d,k)$ and $e'=\min(e,k)$ gives
+\[
+ p+q-pq=k-\frac{d'e'}k+\frac{1-k}{k}pq\ge k-\frac{de}{k}.
+\]
+This proves the claim.
+\end{proof}
+
+For an edge $(z,y)\in E_{ij}$ put
+$d_{ij}(z)=\mu_j\{y':(z,y')\in E_{ij}\}$ and define $d_{ji}(y)$
+by transposition. These functions are defined on the full parts.
+With $\delta_{ij}=\pi_{ij}(E_{ij})$, the product error satisfies
+\begin{equation}\label{product}
+ \int_{E_{ij}}d_{ij}(z)d_{ji}(y)\,\dd\pi_{ij}
+ \le\int_{V_i\times V_j}d_{ij}(z)d_{ji}(y)\,\dd\pi_{ij}
+ =\delta_{ij}^2 .
+\end{equation}
+This step uses the original product measure. The conditional distributions
+used below need no independence.
+
+\newpage
+\section{Summing over deletions}
+Use $S-i$ for $S\setminus\{i\}$. For $Z(T)>0$, let $P_T$ be independent
+sampling on $T$ conditioned on avoidance there. For $i\in T$ write
+$R_i(T)=Z(T)/Z(T-i)$ when the denominator is positive. This is the
+mean mass of the values that can be inserted at $i$ under $P_{T-i}$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $\delta=c/n$, $a=1-x$, $r=x/(1+x)$ and use $k,g$ from Section~2.
+We prove simultaneously for $m=|S|>0$ that
+\begin{equation}\label{induct}
+ R_i(S)\ge a\quad(i\in S),\qquad
+ W(S):=\sum_{i\in S} Z(S-i)\le 2m Z(S).
+\end{equation}
+The second inequality implies $Z(S)\ge2^{-m}$ by induction. Both
+inequalities hold for singletons. Suppose $m\ge2$ and they hold on
+every nonempty proper subset of $S$. All the conditioning events on
+proper subsets have positive probability.
+
+\paragraph{A first bound.}
+For fixed $i$, the mass of assignments avoiding all pairs on $S-i$
+but failing upon insertion of $i$ is at most
+$\sum_{j\ne i}\delta Z(S-i-j)$. Indeed, for a failure at $ij$ we can
+discard all other restrictions involving $i$ or $j$. Hence
+\[
+ R_i(S)\ge 1-\delta\frac{W(S-i)}{Z(S-i)}
+ \ge 1-2(m-1)\delta\ge a .
+\]
+In particular $Z(S)>0$. From here on all indices lie in $S$.
+
+\paragraph{Blocking a fixed value.}
+For $z\in V_i$ let $t_i(z)$ be the probability under $P_{S-i}$ that
+$z$ cannot be inserted. For distinct $i,j$ put $K=S-i-j$ and let
+$u_i^{\,j}(z)$ be the probability under $P_K$ that $z$ can be inserted
+with $j$ still absent. We claim that
+\begin{equation}\label{restore}
+ a t_i(z)\le R_j(S-i)t_i(z)\le 1-u_i^{\,j}(z)+d_{ij}(z).
+\end{equation}
+Sample an assignment on $K$ from $P_K$ and independently draw $y$
+from $\mu_j$. The probability that $y$ can be inserted and that $z$
+is then blocked equals $R_j(S-i)t_i(z)$. In this event either $z$
+was already blocked on $K$ or $(z,y)\in E_{ij}$. The union bound gives
+the second inequality. The first follows from induction on $S-i$.
+
+\paragraph{Two directions with a common factor.}
+Write $g_i(z)=g(t_i(z))$ and consider
+\[
+       T=\sum_i Z(S-i)\int g_i(z)t_i(z)\,\dd\mu_i(z).
+\]
+Since $\int(1-t_i)\,\dd\mu_i=R_i(S)$, Lemma~\ref{weight} gives
+\begin{equation}\label{lower}
+       T\ge W(S)-m(1+ar^2)Z(S).
+\end{equation}
+We next bound $T$ from above by summing over the parts that block $z$.
+
+\newpage
+For fixed $z$ the contribution from a particular blocking part $j$,
+before multiplication by $g_i(z)$, is exactly
+\[
+ Z(S-i)\,P_{S-i}\big((z,X_j)\in E_{ij}\big)
+ =Z(K)\int \mathrm{1}_{E_{ij}}(z,y)u_j^{\,i}(y)\,\dd\mu_j(y).
+\]
+Indeed $y$ must extend the avoiding assignment on $K$. The union bound
+over $j$, followed by grouping the opposite directions, now gives
+\begin{align*}
+ T&\le\sum_{i<j}Z(S-i-j)\int_{E_{ij}}
+ \big[g_i(z)u_j^{\,i}(y)+g_j(y)u_i^{\,j}(z)\big]\,\dd\pi_{ij}(z,y)\\
+ &\le \left((2-k)\delta+\frac{\delta^2}{k}\right)
+             \sum_{i<j}Z(S-i-j).
+\end{align*}
+For the last step use \eqref{restore} in both directions, then
+Lemma~\ref{pair} and \eqref{product}. A value with several blockers
+may be counted several times in the upper bound. Both terms for a
+single pair carry the same factor $Z(S-i-j)$.
+
+\paragraph{Closing the induction.}
+By \eqref{induct} on each $S-i$,
+\[
+ 2\sum_{i<j}Z(S-i-j)=\sum_i W(S-i)\le 2(m-1)W(S).
+\]
+Consequently \eqref{lower} gives
+\begin{equation}\label{end}
+ \left[1-(m-1)\left((2-k)\delta+\frac{\delta^2}{k}\right)\right] W(S)
+       \le m(1+ar^2)Z(S).
+\end{equation}
+The root lies between $1/2$ and $11/20$ by substitution, so
+$a>9/20$, $r>1/3$, $k>1/4$ and $c<k(2-k)$.
+Thus
+\[
+ (m-1)\left((2-k)\delta+\frac{\delta^2}{k}\right)
+ \le c(1-1/n)\left(2-k+\frac{c}{nk}\right)\le c(2-k).
+\]
+Finally, substituting $r=x/(1+x)$ and $a=1-x$ yields
+\[
+ ar^2+2c(2-k)-1
+ = 2x-1-\frac{(1-x)x^2}{1+x}
+ = \frac{x^3+x^2+x-1}{1+x}=0 .
+\]
+The bracket in \eqref{end} is at least $(1+ar^2)/2$, proving
+\eqref{induct} and the theorem.
+\end{proof}
+
+\paragraph{Where the improvement enters.}
+Using the first bound alone to keep every ratio above $b$ would require
+$(n-1)\delta\le b(1-b)\le1/4$. Here the weaker individual bound $a$
+allows the comparison \eqref{restore}, and the sum of the deletion
+masses controls the next step. The saving $k$ in \eqref{pairineq}
+persists after summation because the product error in \eqref{product}
+is quadratic. To see the choice of $r$, the term to minimize in
+the last comparison is
+\[
+ ar^2+x(2-k)=2x+a\big((1+x)r^2-2xr\big).
+\]
+Its minimum over $0<r<1$ occurs at $r=x/(1+x)$.
+
+\newpage
+\section{Comparison with known bounds}\label{comparison}
+Write $C_n=n(1-\dc(K_n))$. For the matching polynomial of $K_n$ let
+$\tau_n$ denote its largest zero. Csikv\'ari and Nagy
+\cite[Corollary~4.5]{cn} give $C_n\ge n/\tau_n^2$. The matching
+polynomials satisfy $P_0=1$, $P_1=X$ and
+$P_n=XP_{n-1}-(n-1)P_{n-2}$ by considering the last vertex.
+Thus $P_n$ is the characteristic polynomial of the symmetric tridiagonal
+matrix with zero diagonal and off-diagonal entries
+$\sqrt1,\ldots,\sqrt{n-1}$. Row sums give $\tau_n\le2\sqrt n$.
+The indicator of the last $h=\lfloor\sqrt n\rfloor$ entries gives a
+Rayleigh quotient at least $2(1-1/h)\sqrt{n-h}$. Hence
+$n/\tau_n^2\to1/4$.
+
+\paragraph{The construction in the other direction.}
+In Nagy's recursive construction \cite[Construction~5.1]{nagy} let
+$\eta_2=1$ and take $\eta_n\in(0,1)$ satisfying
+$\eta_n=\eta_{n-1}(1-\eta_n)^2$ for $n\ge3$.
+Add a singleton part. In every old part put mass $\eta_n$ on a new point
+forbidden with the singleton, and scale all old masses by $1-\eta_n$.
+Retain the old forbidden pairs and add no others. Every pair of parts
+has forbidden mass $\eta_n$ and no transversal exists, starting from
+two incompatible singletons. Thus $C_n\le n\eta_n$.
+The identity
+\[
+ \eta_n^{-1}-\eta_{n-1}^{-1}=2-\eta_n
+\]
+first gives $\eta_n=O(1/n)$, then $\eta_n^{-1}=2n+O(\log n)$.
+Inverting and summing again gives
+$\sum_{j=3}^n\eta_j=\tfrac12\log n+O(1)$, whence
+\[
+ n\eta_n=\frac12+\frac{\log n}{8n}+O(1/n).
+\]
+Combining this construction with Theorem~\ref{main} yields
+\[
+ \frac{x}{2}\le\liminf_{n\to\infty} C_n\le
+ \limsup_{n\to\infty} C_n\le\frac12 .
+\]
+Convergence and the optimality conjectured in \cite[Conjecture~5.2]{nagy}
+remain open here.
+
+\paragraph{Other hypotheses.}
+Wanless and Wood \cite[Corollary~10]{ww} give a counting result under a
+block average degree bound of $t/4$ for parts of size at least $t$.
+Groenland et al.\ \cite[Theorem~3]{gktw} show sharpness for that
+hypothesis. With equal parts of size $t$, our pairwise bound allows block
+average degree up to $(n-1)ct/n$ and limits each pair separately.
+Wang \cite[Theorems~1 and~2]{wang} determines the threshold for
+$K_{m,n}$ and disproves uniform star optimality in general. The complete
+graph case is a separate question.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{cn} P. Csikv\'ari and Z. L. Nagy. The density Tur\'an problem.
+\emph{Combin. Probab. Comput.} 21 (2012), 531--553. \arc{1407.7873}.
+\bibitem{gktw} C. Groenland, T. Kaiser, O. Treffers and M. Wales.
+Graphs of low average degree without independent transversals. \arc{2106.15175}.
+\bibitem{nagy} Z. L. Nagy. A multipartite version of the Tur\'an problem ---
+density conditions and eigenvalues. \emph{Electron. J. Combin.} 18 (2011), P46.
+\href{https://doi.org/10.37236/533}{doi:10.37236/533}.
+\bibitem{wang} Y. Wang. The density Tur\'an problem for complete bipartite graphs
+and a counterexample to uniform star decomposition. Preprint, \arc{2612.23464}.
+\bibitem{ww} I. M. Wanless and D. R. Wood. A general framework for hypergraph
+colouring. \arc{2008.00775}.
+\end{thebibliography}
+\end{document}

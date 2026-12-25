@@ -1,0 +1,13 @@
+single-position sample {'assignments': 1648, 'blocked': 1374, 'clashes': 0, 'comparisons': 4618, 'decodings': 614, 'survive': 614, 'unary_hits': 0}
+multi 2 unary False {'assignments': 900, 'blocked': 463, 'clashes': 64, 'comparisons': 2700, 'decodings': 980, 'survive': 486, 'unary_hits': 0}
+multi 2 unary True {'assignments': 900, 'blocked': 220, 'clashes': 32, 'comparisons': 2700, 'decodings': 620, 'survive': 278, 'unary_hits': 450}
+multi 3 unary False {'assignments': 13500, 'blocked': 4439, 'clashes': 2298, 'comparisons': 40500, 'decodings': 30825, 'survive': 9312, 'unary_hits': 0}
+multi 3 unary True {'assignments': 13500, 'blocked': 2110, 'clashes': 1098, 'comparisons': 40500, 'decodings': 18675, 'survive': 4902, 'unary_hits': 6750}
+distinct (p,r,prefix) cases 168 orders 1386
+fixed denominator-six tests 434112
+p 101 additional primes [] threshold 79 D (numerical) -0.524064 absolute error 0.10128
+p 1009 additional primes [2003, 2011, 2017] threshold 800 D (numerical) -0.501242 absolute error 0.078457
+p 10007 additional primes [20011] threshold 8205 D (numerical) -0.561734 absolute error 0.13895
+p 100003 additional primes [200003] threshold 83803 D (numerical) -0.57843 absolute error 0.155646
+p 1000003 additional primes [2000003] threshold 852236 D (numerical) -0.584321 absolute error 0.161537
+PASS: finite checks only

@@ -1,0 +1,11 @@
+Nine weight sets. Legal systems, nonempty subsets, systems with edges: [1801, 12607, 1792]
+9 strips 511 nonempty subsets
+9 small blocks 511 nonempty subsets
+9 mixed 511 nonempty subsets
+10 strips 1023 nonempty subsets
+10 small blocks 1023 nonempty subsets
+10 mixed 1023 nonempty subsets
+11 strips 2047 nonempty subsets
+11 small blocks 2047 nonempty subsets
+11 mixed 2047 nonempty subsets
+PASS. Finite diagnostics only.

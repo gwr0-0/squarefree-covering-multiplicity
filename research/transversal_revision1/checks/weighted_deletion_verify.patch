@@ -1,0 +1,46 @@
+--- ../transversal_referee/independent_checks/weighted_deletion_verify.py	2026-12-24 21:36:56
++++ tmp/weighted_deletion_verify.py	2026-12-24 23:23:12
+@@ -463,6 +463,7 @@
+     # Upper bound for Bstar:
+     R0 = eps * W * W + C_const * F + Eterm
+     Bsurd = kappa * W * W / 2
++    assert le_surd(Bstar - R0, -Bsurd, t)
+     check(le_surd(lhs - R0, -Bsurd, t), "Lemma 4 exact conclusion")
+     remember("Lemma4 conclusion RHS-LHS", dec_surd(R0 - lhs, Bsurd, t))
+     if H0 > 0:
+@@ -485,28 +486,13 @@
+             vals = set()
+             for row, pnorm in law[Kset]:
+                 x = dict(zip(Kset, row))
+-                ext = Q(0)
+-                for yy in dom[y]:
+-                    yval = yy
+-                    # fixing z? Here A_y is extension measure for adding y;
+-                    # it is a function of the K assignment only.
+-                    x_y = yy
+-                    ok = True
+-                    for supp, spec in all_boxes:
+-                        if not supp <= frozenset(set(Kset) | {y}):
+-                            continue
+-                        # K assignment already avoids K-only boxes.
+-                        if y in supp and x_y not in spec[y]:
+-                            ok = False
+-                            break
+-                        for j in supp:
+-                            if j in Kset and x[j] not in spec[j]:
+-                                ok = False
+-                                break
+-                        if not ok:
+-                            break
+-                    if ok:
+-                        ext += mu[y][yy]
++                ext = sum((mu[y][yy] for yy in dom[y]
++                           if avoid({**x, y: yy}, all_boxes, Kset + (y,))), Q(0))
++                # Independent check via marginalisation.
++                Smyz = tuple(j for j in S if j != z)
++                marginal = sum((mass for full, mass in law[Smyz]
++                                if all(full[Smyz.index(j)] == x[j] for j in Kset)), Q(0))
++                assert marginal * Z[Smyz] == pnorm * ext * Z[Kset]
+                 vals.add(ext)
+             if len(vals) > 1:
+                 nontrivial = True

@@ -1,0 +1,11 @@
+change of measure 7104
+deletions 6444
+good graphs 361
+good mixed instances 66
+graphs 4096
+mixed instances 90
+nonconstant reweighting 2793
+positive overlap 1187
+positive retained mass 420
+two-way deletions 62
+PASS: finite identities on good sets only

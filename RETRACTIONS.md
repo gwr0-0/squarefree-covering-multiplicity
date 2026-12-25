@@ -107,3 +107,7 @@ inequalities loses all 994 certified margins. See the
 [exact comparison](artifacts/slice_n12/BUDGET.md#4-a-separate-issue-at-dimension-13)
 for the hypotheses. The result does not exclude new weights or a
 different joint analysis.
+
+## 17. Limits of the earlier pairwise relaxation and review corrections
+
+The [old relaxation note](research/overlap_02815/OLD_LIMIT.md) constructs feasible aggregate variables for the specified inequalities at fixed admissible parameters with c at least 0.275. This pending-review argument concerns those inequalities alone. It supplies no actual graph or covering. The earlier 0.272 proof remains separate. Its [review corrections](research/pair_0272_followup/REVIEW.md) distinguish errors in the independent reconstruction and counters from the manuscript itself. For the earlier rough-covering audit, use the [corrected findings](research/referee_audit/ERRATA_AND_REVISED_FINDINGS.md) in place of the withdrawn history-wise estimate.

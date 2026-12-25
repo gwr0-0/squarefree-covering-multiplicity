@@ -1,0 +1,4 @@
+stats: {'systems': 150, 'good': 143, 'G_nonempty': 143, 'pairs': 1472, 'L_nonempty': 500, 'eq10': 1472, 'eq12': 1170, 'eq14_cond': 976, 'eq14': 976, 'eq13': 1472, 'final': 828}
+Distinct (trial,z) satisfying the Eq. 14 filter: 331
+violations: 0
+PASS: no finite counterexample in this exact search; tested identities hold

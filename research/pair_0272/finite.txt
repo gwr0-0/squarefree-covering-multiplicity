@@ -1,0 +1,8 @@
+actual forbidden points 2190
+arbitrary H 2784
+scalar checks 18066
+subsets 2880
+systems 96
+would fail with old weight 58
+would fail without de 2046
+FINITE TESTS PASS

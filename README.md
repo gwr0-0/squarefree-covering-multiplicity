@@ -4,6 +4,8 @@ Research checkpoint, 2026-12-24. Public repository: <https://github.com/gwr0-0/s
 
 This is **not** a solution of the official Erdős–Selfridge / Erdős #7 odd-covering problem. It studies a different, explicitly defined squarefree box-covering problem. Some conclusions use a cited scalar-comparison theorem; others are exact finite certificates or solver-assisted statements. See [STATUS.md](STATUS.md) for the exact support of every claim.
 
+The [research index](research/INDEX.md) links the rough-covering manuscripts, transversal results, checks and review corrections. The [latest review brief](research/overlap_02815/REFEREE_TASK.md) concerns a separate pairwise model.
+
 ## Mathematical object
 
 For consecutive primes \(p_1<p_2<\cdots\) with \(p_1=p\), put

@@ -1,0 +1,3 @@
+c=0.253 left > 198025/1493144 right < 78715539/625000000
+c=0.26 fixed substitution left <= 361201/2313750 right >= 4/25
+PASS

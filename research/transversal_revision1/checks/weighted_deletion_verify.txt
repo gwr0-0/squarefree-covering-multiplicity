@@ -1,0 +1,24 @@
+generated candidates attempted 206
+structured candidate calls 500
+STATS
+assertions 61887
+candidate_systems 706
+full_lemma_instances 640
+good_candidates 640
+good_with_coordinates_outside_G 155
+good_with_high_order_boxes 553
+nontrivial_reweight_systems 590
+nonzero_overlap_systems 555
+positive_H0_systems 23
+positive_lower_bound_systems 23
+positive_sqrt_term_systems 640
+rejected_min_ratio_too_small 29
+rejected_positive_Z 37
+MIN DECIMAL MARGINS (diagnostic)
+Aprime-H0 2.597381514760432139349518266897184276101655019033936412853791771170689E-8
+Bstar-lower 0
+Lemma4 conclusion RHS-LHS 7.220094283944202229401985937792979163741578040765932883474966184267162E-7
+budget slack q-a+eps-T 0
+deficit e - (sum D + E O) 0
+positive H0 0.000008740188797168854148911128968109025089082069139049196029253009309989367
+PASS: independent exact weighted-box Lemma 4 tests

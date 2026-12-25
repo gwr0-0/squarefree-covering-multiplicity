@@ -1,0 +1,8 @@
+directed incidences 7052
+inside band 208
+low sets 507
+orientation active 505
+overlap positive 627
+strictly positive truncated X 13
+systems 146
+PASS. Finite diagnostics with variable widths for the low sets.

@@ -2,6 +2,8 @@
 
 Read this file first, then [STATUS.md](STATUS.md), [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), and [RETRACTIONS.md](RETRACTIONS.md). Do not start by reading every historical report.
 
+For the 2026-12-25 research handoff see the [research index](research/INDEX.md). For an independent review of the latest transversal manuscript follow the [fixed-version brief](research/overlap_02815/REFEREE_TASK.md) after the required reading. Its review is pending.
+
 ## Checkpoint in one paragraph
 
 The object is \(r^*_\infty(p)\), the limiting minimum direction multiplicity for squarefree box covers supported on consecutive primes starting at \(p\). We know \(r^*_\infty(5)=3\) (explicit cover plus all-n no-2 theorem) and \(4\le r^*_\infty(7)\le5\). Moreover \(r^*_\infty(p)\ge5\) for \(p\ge11\), and the sharper certified staircase reaches \(r^*_\infty(p)\ge46\) for \(p\ge167\), conditional on the scalar comparison. The key unresolved question is whether \(r^*_\infty(7)\) is 4 or 5. Forgoing-tree exclusions are solver-assisted and cover only a subclass.

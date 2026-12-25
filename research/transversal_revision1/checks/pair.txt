@@ -1,0 +1,21 @@
+Exact bracket for x: 13592225317301909/25000000000000000 54368901269207637/100000000000000000
+Scalar corner cases: 10000
+aggregate_step 3107
+binary.positive 9588
+binary.premise 611
+binary.tested 16384
+edge_checks 51309
+edges_needing_error 5940
+error_at_premise 500
+larger.positive 478
+larger.premise 17
+larger.tested 500
+positive_lower 9434
+positive_lower_at_premise 35
+rectangles.positive 5
+rectangles.premise 3
+rectangles.tested 5
+stars.positive 5
+stars.premise 5
+stars.tested 5
+PASS. Finite diagnostics only. The general proof is in the manuscript.

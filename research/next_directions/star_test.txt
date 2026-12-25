@@ -1,0 +1,3 @@
+1/4 PASS for n=2..8, every tuple
+5437/20000 PASS for n=2..8, every tuple
+49/100 PASS for n=2..8, every tuple

@@ -1,0 +1,61 @@
+--- original/check_finite_identities.py
++++ corrected/check_finite_identities.py
+@@ -103,6 +103,7 @@
+ def count_tests(n_trials=400):
+     stats={k:0 for k in ['systems','good','G_nonempty','pairs','L_nonempty','eq10','eq12','eq14_cond','eq14','eq13','final']}
+     violations=[]
++    distinct14=set()
+     for trial in range(n_trials):
+         if trial % 2:
+             sys=make_skewed_system(20261224+trial, n=4)
+@@ -135,7 +136,7 @@
+                 sm=sum(F(w)*fvals[j][v] for v,w in zip(sys.domains[j],sys.weights[j]))
+                 prodmu*=sm; proddiv*=sm/a[j]
+             rhs1=sys.Z(K-T)/sys.Z(K)*prodmu if T else F(1)
+-            if lhs>rhs1 or rhs1>proddiv+F(1,10**9) and T:
++            if lhs>rhs1 or rhs1>proddiv:
+                 # rhs1<=proddiv is exact; allow no tolerance
+                 if lhs>rhs1 or rhs1>proddiv+F(0):
+                     violations.append(('dom',trial,K,T,lhs,rhs1,proddiv)); allok=False
+@@ -175,10 +176,12 @@
+                         if all(ass[j] in bx.cell(j) for j in bx.support-{z}):
+                             tot += sys.mu(z,bx.cell(z))
+                 # union candidates
+-                unc=[c for c in sys.domains[z] if any(
++                blocked=[c for c in sys.domains[z] if any(
+                     z in bx.support and bx.support<=S and c in bx.cell(z) and
+                     all(ass[j] in bx.cell(j) for j in bx.support-{z}) for bx in sys.boxes)]
+-                return tot-(sys.q(z)-sys.mu(z,unc))
++                overlap = tot - sys.mu(z,blocked)
++                assert overlap>=0
++                return overlap
+             return sys.E_under(K,O)
+ 
+         for z in G:
+@@ -257,14 +260,15 @@
+                                     nz += sys.mu(u,[b])/a[u]
+                     hz=sys.h(z,c,S-{z})
+                     lhs14 += max(F(0), nz-(1-hz))*sys.mu(z,[c])
+-                cond=sum(D[(z,u)] for u in G if u!=z)+EO_z(z)<=efun(z)+F(1,10**12)
++                cond=sum(D[(z,u)] for u in G if u!=z)+EO_z(z)<=efun(z)
+                 if cond:
++                    distinct14.add((trial,z))
+                     stats['eq14_cond']+=1
+-                    if lhs14>efun(z)+F(1,10**12):
++                    if lhs14>efun(z):
+                         violations.append(('eq14-cond',trial,z,lhs14,efun(z),D,EO_z(z)))
+                     else:
+                         stats['eq14']+=1
+-                elif lhs14>efun(z)+F(1,10**12):
++                elif lhs14>efun(z):
+                     # useful diagnostic: the finite instance violates the unconditional
+                     # numerical form only because deficit (8) fails.
+                     pass
+@@ -302,6 +306,7 @@
+                             violations.append(('cauchy-point',trial,z,c,qv,n+hz))
+                     stats['final']+=1
+     print('stats:',stats)
++    print('Distinct (trial,z) satisfying the Eq. 14 filter:',len(distinct14))
+     print('violations:',len(violations))
+     for v in violations[:10]: print('VIOLATION',v)
+     return violations,stats

@@ -62,3 +62,7 @@ The official problem allows distinct odd moduli with prime powers and includes a
 - Formal verification of the free-box normalization and finite DP in Lean or another proof assistant.
 - A fully independent replay of the solver-assisted forgoing arguments (solver status alone is not a certificate).
 - A minimal, version-pinned container for the heavy certificate scripts.
+
+## 7. Related research
+
+Independently audit the [overlap manuscript](research/overlap_02815/REFEREE_TASK.md), especially the shared unique-blocker probability, the pointwise estimate and the finite-size induction. The limit of the extremal counting base and optimality of the recursive star are [open]. In rough coverings the centered saving may still depend on the model. See the [handoff](research/INDEX.md).

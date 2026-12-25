@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Multiplicity in covering systems with large prime factors}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Rall}{R_{\mathrm{all}}}
+\newcommand{\Rsf}{R_{\mathrm{sf}}}
+\newcommand{\Rpair}{R_{\mathrm{pair}}}
+\newcommand{\Rgr}{R_{\mathrm{greedy}}}
+\newcommand{\Rord}{R_{\mathrm{ord}}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\itshape Multiplicity in covering systems with large prime factors\hfill\normalfont\small Research draft\quad\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}
+\title{\bfseries Multiplicity in covering systems\\with large prime factors}
+\author{Research draft for independent review}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $R(p)$ be the least possible maximum multiplicity of a modulus in a
+finite covering of $\Z$ in which every prime factor of every modulus
+is at least $p$. We obtain
+\[
+ R(p)=p-\frac{p\log\log p}{\log p}+O\!\left(\frac p{\log p}\right).
+\]
+The estimate holds even if the construction is restricted to primes and
+products of two distinct primes in $[p,2p]$. The obstruction allows
+arbitrary prime powers and an unbounded number of distinct prime factors.
+For the construction we process primes in descending order and evaluate
+the resulting integer recurrence. Even optimizing the processing order
+does not change its first two savings terms. For the obstruction we assign several
+candidate values to each large prime and count assignments avoiding
+simultaneous failures. We account for integer effects in both arguments,
+bounding the centered second-order term between $\gamma-1$ and $\gamma$
+in the limit inferior and superior, respectively.
+\end{abstract}
+
+\section{Statement and scope}
+
+A covering system is a finite family of residue classes $a\bmod d$, $d>1$,
+whose union is $\Z$. Classes may overlap. Its multiplicity is the maximum,
+over $d$, of the number of classes with modulus $d$. Fix a prime $p$.
+We always require that the least prime factor of each $d$ be at least $p$.
+Write $\Rall(p)$ for the minimum multiplicity, $\Rsf(p)$ for the minimum
+with squarefree moduli, and $\Rpair(p)$ for the minimum with all moduli
+of the form $u$ or $uv$, for distinct primes $u,v\in[p,2p]$.
+Using all residues modulo $p$ gives
+\[
+  \Rall(p)\le\Rsf(p)\le\Rpair(p)\le p .
+\]
+By the Chinese remainder theorem, $\Rsf(p)$ equals the limiting minimum
+direction multiplicity $r^*_\infty(p)$ on products of consecutive primes
+starting at $p$. Any finite selection fits in such a product by adjoining
+unused coordinates. A nonincreasing integer sequence bounded below attains
+its infimum.
+
+All logarithms are natural. As $p$ tends to infinity through primes set
+\[
+ \ell=\log p,\qquad L=\log\ell,\qquad \lambda=p/\ell,\qquad
+ D_R(p)=\frac{p-R(p)}{\lambda}-L .
+\]
+Let $\gamma$ denote Euler's constant.
+
+\begin{theorem}\label{th:main}
+For $R\in\{\Rpair,\Rsf,\Rall\}$ we have
+\[
+ \gamma-1\ \le\ \liminf_{p\to\infty}D_R(p)
+ \ \le\ \limsup_{p\to\infty}D_R(p)\ \le\ \gamma .
+\]
+Consequently $p-R(p)\sim p\log\log p/\log p$ in all three settings.
+\end{theorem}
+
+The proof gives the limit $\gamma-1$ for the descending algorithm and
+for its optimization over orders. Whether $D_R$ has a limit for the unrestricted
+optimization problems remains unsettled by the argument. Proposition~\ref{prop:barrier}
+shows a limitation of the method at the upper endpoint.
+The theorem is asymptotic and gives no decision at $p=7$.
+
+\paragraph{Related work.}
+Filaseta, Ford, Konyagin, Pomerance and Yu \cite[Theorem 5]{ff} constructed
+squarefree exact covers with a prescribed lower bound on the least modulus
+and bounded multiplicity. Klein, Koukoulopoulos and Lemieux
+\cite[Theorem 3]{kkl} bound the least modulus in terms of multiplicity.
+We impose a common lower bound on every prime divisor,
+a restriction considered for distinct moduli by Hopper \cite{hop}. Hough and Nielsen
+\cite[Theorems 1 and 4]{hn} studied restricted divisibility and gave a
+local lemma criterion with multiple residues per modulus. Under the
+substitution $1+x_u=|\Omega_u|/\beta_u$, the local inequalities below
+have the same form as their criterion for congruence events. The counting
+proof is a variable-size version of Wanless and Wood
+\cite[Theorem 3 and Lemma 4]{ww}. The extra step is to apply the
+criterion to simultaneous failures among candidate values. In graph
+language the pair problem asks for an independent transversal with
+unequal part sizes and up to $r$ arbitrary edges per pair of parts.
+For equal-size parts, local degree assumptions and variants imposing
+matchings between parts, see Glock and Sudakov \cite{gs}. Our construction
+allows many edges with a common endpoint. In the complementary graph
+of allowed pairs this is the density Tur\'an problem for a complete
+graph with prescribed unequal cluster sizes and a common integer budget of missing
+pairs per edge. The construction is a discrete version of the star
+decomposition in Csikv\'ari and Nagy \cite[Section 5]{cn}. The integer
+loss is visible at the scale $p/\log p$. We do not assume optimality of
+star decompositions for general placements. Wang \cite[Theorem 2]{wang}
+reports counterexamples to uniform star optimality on other graphs.
+
+Balister and Walker Mackay \cite[Theorem 1.4]{bm} maximize the minimum
+pointwise coverage at fixed modulus multiplicity for a fixed ring of
+$S$-integers. In our setting the excluded set of primes grows with $p$.
+Their Lemma 3.4 packs full fibres to trade one coordinate for a larger
+multiplicity budget. Here we use only pairs to shrink residual lists
+and track their changing sizes.
+The odd distinct-modulus problem imposes different conditions.
+
+\paragraph{Prime estimates.}
+We use the classical prime number theorem (PNT) in the form
+$\pi(x)=\Li(x)+O_A(x/\log^A x)$ for each fixed $A$, and
+$\sum_{u\le x,\ u\ {\rm prime}}1/u=\log\log x+B_0+O(1/\log x)$,
+which also follows by partial summation. If $w$ is nonnegative and
+decreasing on $[a,b]\subset[p,2p]$, then
+\begin{equation}\label{eq:pnt}
+ \sum_{a<u\le b,\ u\ {\rm prime}} w(u)
+ =\int_a^b\frac{w(t)}{\log t}\,\dd t
+  + O_A\!\left(w(a)p/\ell^A\right).
+\end{equation}
+Indeed the endpoint terms and the total variation error have this bound.
+For each fixed $M>1$, primes $u$ on the scale $u/p\in[1,M]$, each
+with mass $1/\lambda$, converge in sums against bounded Riemann
+integrable functions to Lebesgue measure on $[1,M]$. This follows first
+for intervals by the PNT and then by step functions.
+
+\section{A construction with descending primes}
+
+List $p=v_0<v_1<\cdots<v_N\le 2p$, including every prime in the interval.
+For an integer $1\le r<p$ write $g=p-r$. Start by using $r$ residues
+modulo each $v_j$. In descending order, compute
+\begin{equation}\label{eq:rec}
+ a_j=v_j-r-\sum_{h>j}b_h,\qquad b_j=\lfloor r/a_j\rfloor
+ \quad\text{if }a_j>0.
+\end{equation}
+Stop successfully as soon as some $a_j\le0$. If all $a_j$ stay positive,
+the algorithm fails.
+
+At step $j$, partition as many of the $v_j-r$ remaining values as
+possible into disjoint groups indexed by $h>j$, of sizes at most $b_h$.
+For each value in group $h$ use all pairs of this value with the $a_h$
+values on the retained list at $v_h$. Each pair is a single residue
+class modulo $v_jv_h$. This modulus is used only at this step and costs
+at most $b_ha_h\le r$ classes. Retain the ungrouped values at $v_j$.
+Inductively, any point still uncovered must belong to every retained
+list at the coordinates processed so far. The new list has size
+$\max(0,a_j)$, so an empty list proves coverage.
+
+Let $\Rgr(p)$ be the least successful budget, including $p$ as a trivial
+success. Success is monotone in $r$ by descending induction in
+\eqref{eq:rec}. Define $\Rord(p)$ by allowing any permutation of the
+same primes. Equivalently, start with credit $S=0$. On processing $v$,
+stop successfully if $v-r-S\le0$, and otherwise add
+$\lfloor r/(v-r-S)\rfloor$ to $S$. The same list construction works
+in this order, with groups indexed by previously processed primes.
+The same induction gives monotonicity for each fixed order.
+Thus $\Rpair(p)\le\Rord(p)\le\Rgr(p)$.
+
+\begin{proposition}\label{prop:greedy}
+Both $D_{\Rgr}(p)$ and $D_{\Rord}(p)$ tend to $\gamma-1$.
+\end{proposition}
+\begin{proof}
+It suffices to analyze $g=\lambda(L+c)+O(1)$ for fixed real $c$.
+We first dominate all orders by a second descending recurrence. An
+exchange applied directly to integer credits can fail. For instance,
+at $p=13$ and $r=10$ the order $19,13,17,23$ earns cumulative credits
+$1,6,16$ and exhausts the last list. Descending order earns $0,1,2,12$
+and fails, since its last increment comes too late.
+
+\paragraph{An upper comparison for all orders.}
+Call a prime far if $v-p>p/L$, and near otherwise. In the comparison
+use \eqref{eq:rec} in descending order with the same stopping rule but
+with credits
+\begin{equation}\label{eq:relax}
+ b_j=\begin{cases}
+ \lfloor r/(v_j-p)\rfloor,&v_j\text{ far},\\
+ r/a_j,&v_j\text{ near}.
+ \end{cases}
+\end{equation}
+If an integer order succeeds, it must first attain credit $S\ge g$.
+Up to and including this first crossing, every far increment is at
+most its value in \eqref{eq:relax}, since the incoming credit is below
+$g$. We may prepay all these upper bounds. For the near primes relax
+the increments to real values, interpreting a nonpositive denominator
+as sending the credit to infinity. Each update is nondecreasing in the
+incoming credit, so the relaxed run on the near primes in their original
+order ends with credit at least $g$.
+
+Among these real updates, descending order maximizes the final credit.
+For two successive primes with residuals $0<X\le Y$ at the start of
+the pair, if $XY\le r$ both orders send the credit to infinity. If
+$XY>r$, the larger-first order gains over the smaller-first order by
+\[
+ \frac rY+\frac{rY}{XY-r}-\frac rX-\frac{rX}{XY-r}
+ =\frac{r^2(Y-X)}{XY(XY-r)}\ge0 .
+\]
+If a residual starts nonpositive both orders again give infinity.
+Adjacent exchanges and monotonicity prove the assertion. Hence if the
+comparison ends with total credit strictly below $g$, no integer
+order can succeed. In this statement the credit of the last prime
+$p$ is also included, even though it cannot help a later prime.
+
+\paragraph{Analysis of the two descending runs.}
+Apply the following calculation to both \eqref{eq:rec} and
+\eqref{eq:relax}. Write $\theta_j=r/a_j-b_j$ at positive entries.
+In the integer run $\theta_j=\{r/a_j\}$, where braces denote fractional
+part. In the comparison run all far entries are positive, since their
+total prepaid credit is $O(\lambda L)=o(p/L)$ by the PNT and
+$b_j\le L$. There $a_j=v_j-p+O(\lambda L)$, so
+\[
+ \theta_j=\{r/(v_j-p)\}+O(L^3/\ell)
+\]
+by subtracting the two real quotients. On near entries $\theta_j=0$
+in the comparison run. In particular $|\theta_j|\le2$ in both runs
+for large $p$.
+
+Put $\Delta_j=v_j-v_{j-1}$. For any positive segment
+$a_i,\ldots,a_N$ reached by the recurrence,
+\[
+ a_j-a_{j-1}=\Delta_j+b_j\quad(j>i),\qquad
+ a_j\ge a_i+v_j-v_i.
+\]
+We claim uniformly for such segments that
+\begin{equation}\label{eq:potential}
+ \sum_{j>i} b_j
+ =\lambda\log\frac{\lambda+a_N}{\lambda+a_i}
+   -\sum_{j>i}\frac{a_j}{\lambda+a_j}\theta_j+o(\lambda).
+\end{equation}
+
+Write $w_j=(\lambda+a_j)^{-1}$. For $j>i$ the exact identity is
+\[
+ b_j=\lambda w_j(a_j-a_{j-1})
+       +w_j(r-\lambda\Delta_j)-w_j a_j\theta_j.
+\]
+The maximum prime gap on this interval, including the gap to $2p$,
+is $O(p/\ell^4)$ by the PNT with $A=6$, applied to intervals of
+length $p/\ell^4$. Also $b_j\le\sqrt r$ for $j>i$ since $b_j\le a_j$
+and $b_ja_j\le r$ in the integer and near cases, while prepaid
+increments are at most $L$. The first sum divided by $\lambda$ is a right Riemann
+sum for $\int_{a_i}^{a_N}(\lambda+x)^{-1}\dd x$. Its error is at most
+$\max_{j>i}(\Delta_j+b_j)/\lambda=o(1)$ by monotonicity.
+
+For the middle sum, uniformly for $i<m\le N$, the PNT gives
+\[
+ \left|\sum_{j=i+1}^m(r-\lambda\Delta_j)\right|
+ \ll \frac{L}{\ell}\lambda(v_m-v_i)+p^2/\ell^6 .
+\]
+Indeed $r/\log t=\lambda(1+O(L/\ell))$ on $[p,2p]$.
+Abel summation with decreasing $w_j$ bounds the absolute value of the weighted sum by
+\[
+ O\!\left(\frac{L}{\ell}\lambda\sum_{j>i}w_j\Delta_j
+        +\frac{p^2}{\lambda\ell^6}\right)=o(\lambda).
+\]
+Here $\sum_{j>i}w_j\Delta_j\le\log(1+p/\lambda)$ by comparison with
+the integral of $1/(\lambda+t-v_i)$. This proves \eqref{eq:potential}.
+
+We now use \eqref{eq:potential} for segments with $a_i=O(\lambda L)$.
+It implies $\sum_{j>i} b_j=O(\lambda L)$, and hence
+$v_i-p=a_i-g+\sum_{j>i}b_j=O(\lambda L)$ and
+$a_j=v_j-p+O(\lambda L)$ uniformly for $j\ge i$.
+Consequently
+\begin{equation}\label{eq:floor}
+ \frac1\lambda\sum_{j>i}\frac{a_j}{\lambda+a_j}\theta_j
+ \ \longrightarrow\ \int_0^1\{1/x\}\,\dd x=1-\gamma .
+\end{equation}
+For clarity, first restrict $x=(v_j-p)/p$ to $[\eta,1]$ with fixed
+$\eta>0$ and remove small neighborhoods of the finitely many discontinuities
+of $\{1/x\}$ there. Every prime on the remainder is eventually far and
+$j>i$. In both runs the summand converges uniformly there to $\{1/x\}$.
+The absolute discarded contribution is bounded by twice the total lengths
+of the removed intervals plus $2\eta+o(1)$. Then let the
+lengths and $\eta$ tend to zero. The integral over $(1/(n+1),1/n]$
+is $\log(1+1/n)-1/(n+1)$, giving the stated value by summation.
+
+Since $a_N=v_N-r\sim p$, equations \eqref{eq:rec}--\eqref{eq:floor}
+give, with $z=a_i/\lambda$,
+\begin{equation}\label{eq:end}
+ c=\gamma-1+z-\log(1+z)-\frac{v_i-p}{\lambda}+o(1).
+\end{equation}
+If the descending integer algorithm fails, take $i=0$. Then $0<a_0\le g$ and
+$z-\log(1+z)\ge0$. Thus for fixed $c<\gamma-1$ failure is impossible
+for large $p$.
+
+Conversely fix $c>\gamma-1$ and choose $\eta>0$ so small that
+$\eta-\log(1+\eta)<c-(\gamma-1)$. In the comparison run consider a
+possible crossing of $\eta\lambda$ by the residuals. At a step from a
+value above this threshold the drop is at most
+$\max_j\Delta_j+L+r/(\eta\lambda)=o(\lambda)$.
+Since $a_N\sim p$, the first value at or below the threshold would be positive
+and equal to $(\eta+o(1))\lambda$. Taking this index as $i$ in
+\eqref{eq:end} yields $c\le\gamma-1+\eta-\log(1+\eta)+o(1)$,
+a contradiction. Hence $a_0>\eta\lambda$ and even after including
+$b_0=r/a_0=o(\lambda)$ the comparison ends with $g-a_0+b_0<g$.
+No integer order succeeds. Rounding $g$ to integers on both sides
+and using monotonicity proves the claim.
+\end{proof}
+
+\section{Counting assignments with several candidates per prime}
+
+We next prove the upper bound on $D_{\Rall}$. The number of prime
+coordinates is finite but arbitrary. Every estimate below will be uniform
+in that number.
+
+\begin{lemma}[Counting extensions]\label{lem:count}
+Let $\Omega_i$ be finite sets indexed by a finite set $I$. A forbidden
+box $F$ specifies nonempty subsets $F_i\subseteq\Omega_i$ on a nonempty
+support $S_F\subseteq I$. It occurs if all these subset tests hold.
+For positive reals $\beta_i$ put
+\[
+ w(F)=\prod_{i\in S_F}\frac{|F_i|}{\beta_i}.
+\]
+If, for each $i\in I$,
+\begin{equation}\label{eq:count}
+ \beta_i+\beta_i\sum_{F:\,i\in S_F}w(F)\le|\Omega_i|,
+\end{equation}
+some assignment avoids every forbidden box.
+\end{lemma}
+\begin{proof}
+Let $N(J)$ count assignments on $J$ avoiding boxes supported entirely
+in $J$, with $N(\varnothing)=1$. Induct on $|J|$ to show
+$N(J)\ge\beta_iN(J\setminus\{i\})$ for every $i\in J$.
+Of the $|\Omega_i|N(J\setminus\{i\})$ extensions, at most
+$N(J\setminus S_F)\prod_{j\in S_F}|F_j|$ fail due to a particular
+$F$ with $i\in S_F\subseteq J$. By applying the induction hypothesis
+successively on subsets of $J\setminus\{i\}$ this is at most
+$\beta_i w(F)N(J\setminus\{i\})$. Subtraction and \eqref{eq:count}
+prove the induction, including the case $|J|=1$.
+\end{proof}
+
+\subsection{From residue classes to forbidden boxes}
+
+Fix $\eps>0$. Consider any finite system of multiplicity at most an
+integer $r$ satisfying
+\begin{equation}\label{eq:gap}
+ r\le p-\lambda(L+\gamma+\eps).
+\end{equation}
+Write $\mathcal P$ for its set of prime factors, and $A_u$ for the
+largest exponent of $u\in\mathcal P$. The coordinate for $u$ is a
+residue modulo $u^{A_u}$. Put $M_u=u^{A_u-1}$.
+Remove all values covered by classes whose modulus is a power of $u$
+alone, including the first power. Denote the remaining set by $\Omega_u$.
+For $p$ sufficiently large,
+\begin{equation}\label{eq:residual}
+ |\Omega_u|/M_u\ge u-r\sum_{e\ge1}u^{1-e}
+   =u-r-\frac r{u-1}\ge u-r-1.
+\end{equation}
+On $\Omega_u$ a specified residue modulo $u^e$, $1\le e\le A_u$,
+occupies at most $M_u u^{1-e}$ values. Discard empty classes.
+Every remaining class involves at least two distinct primes.
+
+Fix integers $m,k\ge2$ and put $B=(1+1/m)p$. Call primes in $[p,B]$
+early and those above $B$ late. We will choose $m$ first and then $k$,
+both in terms of $\eps$ only.
+Give each prime $u$ a list of $m_u$ candidates, allowing repetitions,
+where
+\[
+ m_u=1\quad (u\le B),\qquad m_u=k\quad(u>B).
+\]
+Each position $(u,h)$ in a list is a separate variable with domain
+$\Omega_u$. A candidate at $v$ is blocked if a class with largest prime
+factor $v$ matches that candidate and, at each of its smaller primes,
+matches at least one candidate on the corresponding list.
+
+For each $v$ forbid the simultaneous blocking of all $m_v$ candidates.
+To express this as boxes, choose one witnessing class per position at $v$
+in order, with repeated classes allowed. For each smaller prime tested
+by each witness choose a matching list position. Intersect all tests
+placed at the same position, omitting incompatible intersections.
+Each nonempty intersection gives a box. We may count boxes with repetitions.
+Their union is precisely the simultaneous failure event.
+
+If all these boxes are avoided, choose one unblocked candidate per prime.
+Any class matching the resulting tuple would block its candidate at its
+largest prime. Thus no class matches, and the Chinese remainder theorem
+provides an uncovered integer. In particular, this implication needs no
+independence assumption between candidates after avoidance.
+
+\subsection{Weights and the cost of early primes}
+
+Set $\delta=k^{-2}$ and define
+\[
+ s_u=\begin{cases}
+ u-p+\lambda,&p\le u\le B,\\
+ (1-\delta)(u-p),&u>B.
+ \end{cases}
+ \qquad \beta_{(u,h)}=s_u M_u,\qquad b(u)=\frac{u}{u-1}.
+\]
+In computing $w(F)$, a test of exponent $e$ at a position of $u$
+therefore costs at most $u^{1-e}/s_u$.
+We call $s_u\sum_{F:\,(u,h)\in S_F}w(F)$ the load at this position.
+By \eqref{eq:residual} and Lemma~\ref{lem:count} it suffices to keep
+each load at most $u-r-1-s_u$.
+
+We make one modification to the boxes. For each early $u$ and late $v$,
+let $d_y$ count classes of modulus \emph{exactly} $uv$ whose residue at
+$u$ is $y\bmod u$. Thus $\sum_y d_y\le r$. If $d_y\ge s_v$, forbid
+$y\bmod u$ at the unique position of $u$, and drop those $d_y$ classes
+before forming witness boxes. This unary box has load at most one at $u$
+and zero elsewhere. Empty boxes are ignored. Avoiding the modified family
+still suffices, since every dropped class violates a unary restriction.
+We charge each new box to the corresponding late prime $v$, allowing
+duplicates. We keep the domains and weights unchanged.
+
+Consider first boxes generated by early primes. At the unique position
+of $u\le B$ their total load is at most
+\begin{equation}\label{eq:early}
+ r b(u)\left(\prod_{\substack{p\le w\le B\\w\ne u,\ w\ {\rm prime}}}
+      (1+b(w)/s_w)-1\right).
+\end{equation}
+Indeed one complete modulus admits at most $r$ residues. Summing over
+positive exponents at a prime contributes $b(w)$, and at least one
+other prime is required. Enlarging the set of primes here is harmless.
+By \eqref{eq:pnt} with $w(t)=1/(t-p+\lambda)$,
+\begin{align*}
+ \sum_{p\le w\le B,\ w\ {\rm prime}}\frac{b(w)}{s_w}
+ &= \frac{\log(1+\ell/m)}{\ell}
+     +O\!\left(\frac{1+L}{\ell^2}+\frac1\lambda\right)
+ =\frac{L-\log m+o_m(1)}{\ell}.
+\end{align*}
+Here $b(w)=1+O(1/p)$ uniformly. Since $L^2/\ell=o(1)$,
+expanding the exponential shows that \eqref{eq:early} is at most
+$\lambda(L-\log m+o_m(1))$. The available load at $u$ is
+\begin{equation}\label{eq:slack}
+ u-r-1-s_u=p-r-\lambda-1\ge\lambda(L+\gamma-1+\eps)-1.
+\end{equation}
+
+\section{Bounding the contribution of the larger primes}
+
+Fix $v>B$ in $\mathcal P$. For a complete ordered tuple of $k$ moduli
+there are at most $r^k$ ordered choices of witnessing classes. Summing
+the costs at the $k$ positions of $v$ over the positive exponents gives
+the combined factor
+\[
+ T_v=\left(\frac{r b(v)}{s_v}\right)^k .
+\]
+We use the factor $r^k$ once for the entire tuple of moduli.
+For each $u<v$ in $\mathcal P$ let
+\[
+ c_j(u)=\sum_{a\ge1}\big(a^j-(a-1)^j\big)u^{1-a}
+       =1+O_k(1/u)\qquad(1\le j\le k).
+\]
+This estimate follows by bounding the terms with $a\ge2$ by
+$u^{-1}\sum_{a\ge2}a^k2^{2-a}$. If $j$ witnesses use a given
+position of $u$, each has positive exponent there. The number of
+these exponent vectors with maximum $a$ is $a^j-(a-1)^j$.
+Compatible tests intersect in a single class modulo $u^a$, so the sum
+of the costs for this position is at most $c_j(u)/s_u$.
+This maximum-exponent count is related to the moment expansion
+in \cite[Lemma 3.3]{kkl}.
+
+Each of the $k$ witnesses either omits $u$ or chooses one of its
+$m_u\le k$ positions. For a given map from the witnesses to these
+options, multiply the preceding bounds over occupied positions.
+There are at most $(k+1)^k$ maps, one empty. Thus the sum for all
+nonempty maps is at most $C_k/s_u$ for a constant $C_k$ independent of
+the system and $p$. This also bounds the sum for maps using any particular
+position. Put
+\[
+ P_v=\prod_{\substack{u\in\mathcal P\\ u<v}}(1+C_k/s_u).
+\]
+Products here upper bound sums of nonnegative contributions after
+incompatible choices and exponent limits have been relaxed. No
+factorization of the actual placements is assumed.
+
+Define the continuous nondecreasing function
+\[
+ f_k(z)=\lfloor z\rfloor+\{z\}^k\quad(z\ge0).
+\]
+For nonnegative $z_i$ with $\sum_i z_i\le z$ we have
+\begin{equation}\label{eq:round}
+ \sum_i\min(1,z_i^k)\le f_k(z).
+\end{equation}
+Indeed, truncate each $z_i$ to one. Keeping the truncated sum fixed,
+convexity permits moving mass between any two fractional entries until
+one hits an endpoint, without decreasing the sum of powers. At most one
+fractional entry remains, which proves \eqref{eq:round} by monotonicity.
+
+\begin{lemma}\label{lem:charges}
+For the boxes charged to a late prime $v$ (its witness boxes and the
+unary boxes introduced on its behalf) the following bounds hold.
+\begin{enumerate}
+\item At any of the $k$ positions of $v$ the load is at most
+$s_vT_v(P_v-1)$.
+\item At any position of a late $u<v$ the load is at most $C_kT_vP_v$.
+\item At the unique position of an early $u$ the load is at most
+\[
+ f_k(r/s_v)+T_v\big(O_k(1/p)+C_k(P_v-1)\big).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first bound, at least one earlier prime must be used, so the
+all-empty map is excluded. For the second bound the factor $C_k/s_u$
+cancels the multiplier $s_u$ in the load. For the third bound separate
+maps using another earlier prime besides $u$, which contribute at most
+$C_kT_v(P_v-1)$. In the remaining witness boxes the only earlier prime
+is $u$. Since pure powers have been removed, \emph{each} witness must
+use $u$, and it has just one position there.
+
+If some exponent exceeds one, the load for these tuples is at most
+\[
+ (r/s_v)^k\big(b(v)^k c_k(u)-1\big)=O_k(T_v/p).
+\]
+Indeed the all-exponents-one vector has coefficient one in the
+majorant before multiplying by $(r/s_v)^k$ and is omitted from this
+sum. For tuples entirely of modulus $uv$ the $k$ residues modulo $u$
+must agree. For a fixed common residue $y$ with $d_y<s_v$, there are
+at most $d_y^k$ ordered choices, costing at most $(d_y/s_v)^k$ in
+load. For $d_y\ge s_v$ there is only the unary charge. Summing over
+$y$ and applying \eqref{eq:round} proves the bound.
+\end{proof}
+
+\subsection{Uniform summation}
+
+For fixed $m,k$ and any fixed $M>2$,
+\begin{align}
+ \sup_{B<v\le Mp}(P_v-1)&=o_{m,k,M}(1),\label{eq:bounded}\\
+ P_v&\ll_{m,k} (\log v/\ell)^{A_{m,k}}\quad(v>B)\label{eq:global}
+\end{align}
+for a constant $A_{m,k}$. Indeed the early primes contribute
+$O_{m,k}(L/\ell)$ to $\log P_v$ by the sum used in \eqref{eq:early}.
+For $w>B$ we have $s_w\ge 3w/(4(m+1))$, so the rest follows from the
+prime reciprocal sum. We may enlarge the products to include all primes
+from $p$ to just below $v$.
+
+Set $t_v=(p/(v-p))^k$ for $v>B$. Uniformly in the original finite system,
+with sums and suprema over primes $v>B$,
+\begin{align}
+ \sum_v t_v &=O_{m,k}(\lambda),\qquad
+ \sum_v t_v(P_v-1)=o_{m,k}(\lambda),\qquad
+ \sup_v t_v(P_v-1)=o_{m,k}(1),\label{eq:err}\\
+ \sum_v f_k(p/s_v)&=\lambda\big(I_{m,k}+o_{m,k}(1)\big),\quad
+ I_{m,k}=\int_{1/m}^\infty f_k\!\left(\frac1{(1-k^{-2})x}\right)\dd x .
+ \label{eq:sum}
+\end{align}
+On $(B,2p]$ all summands are bounded for fixed $m,k$. On
+$2^jp<v\le2^{j+1}p$, $j\ge1$, the number of primes is $O(2^j\lambda)$,
+$t_v\le2^k2^{-jk}$, and $P_v\ll_{m,k}(1+j)^{A_{m,k}}$. Also
+$f_k(p/s_v)\le(p/s_v)^k\ll_k t_v$, using $f_k(z)\le z$ for $z\ge1$.
+The normalized sums over the blocks are dominated by a constant times
+$2^{-j(k-1)}(1+j)^{A_{m,k}}$, summable for fixed $k\ge2$.
+On each fixed block \eqref{eq:bounded} gives vanishing error and
+the PNT gives the corresponding integral in $x=(v-p)/p$.
+The supremum follows from the same argument without the prime count.
+
+For fixed $m$, dominated convergence gives
+\begin{equation}\label{eq:harmonic}
+ \lim_{k\to\infty}I_{m,k}
+ =\int_{1/m}^1\lfloor 1/x\rfloor\,\dd x
+ =\sum_{j=1}^m(1/j-1/m)=H_m-1 .
+\end{equation}
+Indeed the integrand tends to $\lfloor1/x\rfloor$ almost everywhere.
+It is at most $4/(3x)$ on $[1/m,2]$ and $(4/(3x))^2$ on $[2,\infty)$.
+The equality with the harmonic sum counts the intervals $x\le1/j$.
+
+\subsection{Checking all positions}
+
+Since $r\le p$ and $b(v)=1+O(1/p)$, we have $T_v\ll_k t_v$.
+At any position of a late prime $u$, Lemma~\ref{lem:charges}(1) and
+\eqref{eq:err} give $o_{m,k}(s_u)$ from boxes charged to $u$.
+Part (2) and \eqref{eq:err} give $O_{m,k}(\lambda)$ from all larger primes.
+Together these are $o_{m,k}(u-p)$ uniformly since $u-p>p/m$,
+less than the available $u-r-1-s_u\ge\delta(u-p)-1$ for large $p$.
+
+At each early $u$, part (3), monotonicity of $f_k$ and
+\eqref{eq:err}--\eqref{eq:sum} bound the load from all late primes by
+$\lambda(I_{m,k}+o_{m,k}(1))$. Including \eqref{eq:early}, the total is
+at most
+\[
+ \lambda\big(L-\log m+I_{m,k}+o_{m,k}(1)\big).
+\]
+Choose $m$ so large that $H_m-\log m<\gamma+\eps/4$.
+Then choose $k$ so large that $I_{m,k}<H_m-1+\eps/4$ by
+\eqref{eq:harmonic}. With both fixed, take $p$ sufficiently large.
+The total stays within \eqref{eq:slack}. Thus Lemma~\ref{lem:count}
+applies to every position, proving noncoverage under \eqref{eq:gap}.
+This proves $\limsup D_{\Rall}\le\gamma$.
+Proposition~\ref{prop:greedy} and the ordering of the thresholds give
+Theorem~\ref{th:main}.
+
+\section{A limitation of the counting criterion}
+
+The interval for the centered saving has width one. In particular,
+\[
+ 0\le\Rpair(p)-\Rall(p)\le (1+o(1))\,p/\log p .
+\]
+It is natural to ask whether optimizing the weights individually in
+Lemma~\ref{lem:count} could close this gap. The following example shows
+an obstruction within the precise reduction of Sections 3 and 4.
+
+\begin{proposition}\label{prop:barrier}
+Fix $c<\gamma$ and $m,k\ge2$. Set $r=p-\lambda(L+c)+O(1)$ with integer
+rounding. For all sufficiently large $p$ there is a noncovering family
+of multiplicity $r$ in the pair model for which the boxes of
+Sections 3 and 4 admit no positive weights satisfying \eqref{eq:count}.
+The cutoff $B$ and the rule for creating unary boxes are kept fixed
+as in those sections, but the counting weights may be chosen freely.
+\end{proposition}
+\begin{proof}
+Take all primes in $[p,2p]$ and use $r$ nonzero residues at each prime.
+At every early prime $u$ allocate disjoint groups of nonzero remaining
+values, one group of size $\lfloor r/(v-r)\rfloor$ for each late prime
+$v\le2p$. Pair every value of that group with all $v-r$ remaining
+values at $v$. This uses at most $r$ residues modulo $uv$. The total
+group size at $u$ is
+\[
+ D=\sum_{B<v\le2p,\ v\ {\rm prime}}\lfloor r/(v-r)\rfloor
+   =\lambda(H_m-1+o_m(1)).
+\]
+Indeed the summands converge away from the finitely many jumps to
+$\lfloor1/x\rfloor$ for $x=(v-p)/p\in[1/m,1]$ and are bounded by $m$.
+Apply the PNT as in \eqref{eq:floor} and use \eqref{eq:harmonic}.
+In particular the groups fit since $p-r\sim\lambda L$. For each pair
+of early primes use $r$ distinct pairs of nonzero, unallocated remaining
+values. There are enough since $(p-r-D-1)^2/r\to\infty$. Zero is uncovered.
+
+Every group value is forbidden by a unary box since $v-r\ge s_v$.
+No late witness boxes remain. Each early pair contributes $r$ boxes
+on its two positions. Thus with $G=p-r-D$ the counting inequalities
+for arbitrary positive early weights $h_u$ require
+\[
+ h_u+\sum_{\substack{p\le w\le B\\w\ne u,\ w\ {\rm prime}}}r/h_w
+       \le u-p+G \qquad(p\le u\le B,\ u\ {\rm prime}).
+\]
+Let $T$ be the sum of all $r/h_w$ except a largest term. Then
+$h_u\le u-p+A$ for every $u$, with $A=G-T>0$ by taking $u=p$.
+Dropping the largest term in the decreasing lower bounds
+$r/(w-p+A)$ gives
+\[
+ T\ge\sum_{p<w\le B,\ w\ {\rm prime}}\frac r{w-p+A+\lambda/\ell}
+ \ge \lambda\log\left(1+\frac{p/m}{A+\lambda/\ell}\right)-o_m(\lambda).
+\]
+For the last step, \eqref{eq:pnt} with exponent $6$ has error
+$O(p/\ell^4)$ since the weight is at most $\ell^2$.
+Replacing $r/\log t$ by $\lambda$ costs $O_m(\lambda L^2/\ell)$
+uniformly in $A$, using the added $\lambda/\ell$ in the denominator.
+Putting $a=A/\lambda$ gives
+\[
+ G/\lambda\ge L-\log m+a-\log(a+1/\ell)-o_m(1)
+ \ge L-\log m+1-o_m(1).
+\]
+Here $z-\log z\ge1$ for $z>0$. Adding $D$ forces
+$c\ge H_m-\log m-o_m(1)$, impossible since $H_m-\log m>\gamma$.
+\end{proof}
+
+This example concerns only the stated boxes and criterion. For instance,
+the pairs were deliberately placed away from zero, information lost by
+the inequalities. It gives no obstruction to using placements, changing
+the reduction or improving the construction. Whether the optimal
+centered saving converges, even in the pair model, remains open here.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{bm} P. Balister and T. Walker Mackay.
+\emph{Multiple coverings of the integers by arithmetic progressions}.
+\arc{2611.36338}.
+\bibitem{cn} P. Csikv\'ari and Z. L. Nagy.
+\emph{The density Tur\'an problem}. \arc{1407.7873}.
+\bibitem{ff} M. Filaseta, K. Ford, S. Konyagin, C. Pomerance and G. Yu.
+\emph{Sieving by large integers and covering systems of congruences}.
+\arc{math/0507374}.
+\bibitem{gs} S. Glock and B. Sudakov.
+\emph{An average degree condition for independent transversals}.
+\arc{2003.01683}.
+\bibitem{hop} J. Hopper. \emph{On covering systems of integers}. \arc{1705.04372}.
+\bibitem{hn} R. D. Hough and P. P. Nielsen.
+\emph{Covering systems with restricted divisibility}.
+\arc{1703.02133}.
+\bibitem{kkl} J. Klein, D. Koukoulopoulos and S. Lemieux.
+\emph{On the $j$-th smallest modulus of a covering system with distinct moduli}.
+\arc{2212.01299}.
+\bibitem{wang} Y. Wang.
+\emph{The density Tur\'an problem for complete bipartite graphs and
+a counterexample to uniform star decomposition}. \arc{2612.23464}.
+\bibitem{ww} I. M. Wanless and D. R. Wood.
+\emph{A general framework for hypergraph colouring}.
+\arc{2008.00775}.
+\end{thebibliography}
+\end{document}

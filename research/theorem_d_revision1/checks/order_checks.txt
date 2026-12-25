@@ -1,0 +1,16 @@
+order: (19, 13, 17, 23) budget: 10 classes: 94 period: 96577 holes: 0
+order: (23, 19, 17, 13) budget: 10 classes: 64 period: 96577 holes: 702
+order: (17, 23, 29, 19, 31) budget: 13 classes: 171 period: 6678671 holes: 0
+order: (31, 29, 23, 19, 17) budget: 13 classes: 95 period: 6678671 holes: 14400
+p = 2 number of primes = 2 minimum over orders = 2
+p = 3 number of primes = 2 minimum over orders = 3
+p = 5 number of primes = 2 minimum over orders = 4
+p = 7 number of primes = 3 minimum over orders = 6
+p = 11 number of primes = 4 minimum over orders = 9
+p = 13 number of primes = 4 minimum over orders = 10
+p = 17 number of primes = 5 minimum over orders = 13
+p = 19 number of primes = 5 minimum over orders = 15
+p = 23 number of primes = 6 minimum over orders = 18
+p = 29 number of primes = 7 minimum over orders = 22
+integer permutations: 161618 real comparisons: 190773 implications at successful budgets and cutoffs: 144
+PASS: finite checks only

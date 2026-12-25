@@ -1,0 +1,84 @@
+OddCover.Cuts.evaluated uses 1 named native evaluations
+OddCover.Cuts.priceEvaluated uses 1 named native evaluations
+OddCover.Search.checkedFirst uses 1 named native evaluations
+OddCover.Search.checkedSecond uses 1 named native evaluations
+OddCover.Search.checkedThird uses 1 named native evaluations
+OddCover.Search.checkedFourth uses 1 named native evaluations
+OddCover.Wide.checked uses 1 named native evaluations
+OddCover.Wide.smallEvaluated uses 1 named native evaluations
+OddCover.six_attained uses 0 named native evaluations
+OddCover.Search.lower_of_checks uses 0 named native evaluations
+OddCover.Wide.uniform_of_check uses 0 named native evaluations
+SignedCover.tau_spec uses 0 named native evaluations
+SignedCover.realized_iff uses 0 named native evaluations
+SignedCover.six_suffice uses 0 named native evaluations
+SignedCover.seven_of_checks uses 0 named native evaluations
+SignedCover.uniform_of_check uses 0 named native evaluations
+OddCover.Cuts.tables uses 1 named native evaluations
+OddCover.Cuts.books uses 2 named native evaluations
+OddCover.grid_checks uses 4 named native evaluations
+OddCover.no_five_or_fewer uses 6 named native evaluations
+OddCover.seven_lower uses 6 named native evaluations
+OddCover.tau_seven uses 6 named native evaluations
+SignedCover.no_five_or_fewer uses 6 named native evaluations
+SignedCover.tau_seven uses 6 named native evaluations
+OddCover.uniform_lower uses 1 named native evaluations
+OddCover.all_odd_primes uses 1 named native evaluations
+OddCover.five_lower uses 1 named native evaluations
+SignedCover.uniform_lower uses 1 named native evaluations
+SignedCover.uniform_add uses 1 named native evaluations
+OddCover.eleven_lower uses 1 named native evaluations
+OddCover.thirteen_to_twenty_three uses 1 named native evaluations
+OddCover.headline uses 7 named native evaluations
+SignedCover.headline uses 7 named native evaluations
+OddCover.paper_bounds uses 8 named native evaluations
+SignedCover.paper_bounds uses 8 named native evaluations
+All dependency sets matched.
+SignedCover.headline :
+  SignedCover.Realized 7 6 ∧
+    (∀ (C : SignedCover.System),
+        SignedCover.Valid 7 C → SignedCover.Covers C → SignedCover.multiplicity 7 C ≤ 5 → False) ∧
+      SignedCover.tau 7 = 6 ∧ ∀ (p : Nat), SignedCover.OddPrime p → p - 4 ≤ SignedCover.tau p
+SignedCover.paper_bounds :
+  4 ≤ SignedCover.tau 5 ∧
+    SignedCover.tau 7 = 6 ∧
+      9 ≤ SignedCover.tau 11 ∧
+        (∀ (p : Nat), SignedCover.OddPrime p → 13 ≤ p → p ≤ 23 → p - 3 ≤ SignedCover.tau p) ∧
+          ∀ (p : Nat), SignedCover.OddPrime p → p - 4 ≤ SignedCover.tau p
+'SignedCover.six_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedCover.no_five_or_fewer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OddCover.Cuts.evaluated._native.native_decide.ax_1_1,
+ OddCover.Cuts.priceEvaluated._native.native_decide.ax_1_1,
+ OddCover.Search.checkedFirst._native.native_decide.ax_1_1,
+ OddCover.Search.checkedFourth._native.native_decide.ax_1_1,
+ OddCover.Search.checkedSecond._native.native_decide.ax_1_1,
+ OddCover.Search.checkedThird._native.native_decide.ax_1_1]
+'SignedCover.tau_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OddCover.Cuts.evaluated._native.native_decide.ax_1_1,
+ OddCover.Cuts.priceEvaluated._native.native_decide.ax_1_1,
+ OddCover.Search.checkedFirst._native.native_decide.ax_1_1,
+ OddCover.Search.checkedFourth._native.native_decide.ax_1_1,
+ OddCover.Search.checkedSecond._native.native_decide.ax_1_1,
+ OddCover.Search.checkedThird._native.native_decide.ax_1_1]
+'SignedCover.uniform_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OddCover.Wide.checked._native.native_decide.ax_1_1]
+'SignedCover.paper_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ OddCover.Cuts.evaluated._native.native_decide.ax_1_1,
+ OddCover.Cuts.priceEvaluated._native.native_decide.ax_1_1,
+ OddCover.Search.checkedFirst._native.native_decide.ax_1_1,
+ OddCover.Search.checkedFourth._native.native_decide.ax_1_1,
+ OddCover.Search.checkedSecond._native.native_decide.ax_1_1,
+ OddCover.Search.checkedThird._native.native_decide.ax_1_1,
+ OddCover.Wide.checked._native.native_decide.ax_1_1,
+ OddCover.Wide.smallEvaluated._native.native_decide.ax_1_1]
+real 15.65
+user 5.45
+sys 1.08

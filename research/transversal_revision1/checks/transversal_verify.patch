@@ -1,0 +1,28 @@
+--- ../transversal_referee/independent_checks/transversal_verify.py	2026-12-24 21:43:13
++++ tmp/transversal_verify.py	2026-12-24 23:22:54
+@@ -311,6 +311,25 @@
+     if nonconstant:
+         STATS["nonconstant_measure_change_instances"] += 1
+ 
++    varies = False
++    for i in S:
++        for j in S:
++            if i == j:
++                continue
++            K = tuple(k for k in S if k != i and k != j)
++            masses = set()
++            avg = Q(0)
++            for row, pnorm in Zlaw[K]:
++                conf = dict(zip(K, row))
++                ext = sum((mu[j][y] for y in dom[j] if allowed({**conf, j: y})), Q(0))
++                masses.add(ext)
++                avg += pnorm * ext
++            assert avg * Z[K] == Z[tuple(k for k in S if k != i)]
++            varies |= len(masses) > 1
++    STATS['varying_restored_mass'] += varies
++    STATS['false_positive_reweight'] += nonconstant and not varies
++    STATS['false_negative_reweight'] += varies and not nonconstant
++
+     # Forward and reverse D charges partition D(E) exactly.
+     Dfwd = Q(0)
+     Drev = Q(0)

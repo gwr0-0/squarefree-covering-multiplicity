@@ -1,0 +1,19 @@
+exact full periods: p = 2 period = 6 all budgets checked, greedy minimum = 2
+exact full periods: p = 3 period = 15 all budgets checked, greedy minimum = 3
+exact full periods: p = 5 period = 35 all budgets checked, greedy minimum = 4
+exact full periods: p = 7 period = 1001 all budgets checked, greedy minimum = 6
+exact full periods: p = 11 period = 46189 all budgets checked, greedy minimum = 9
+exact full periods: p = 13 period = 96577 all budgets checked, greedy minimum = 11
+exact full periods: p = 17 period = 6678671 all budgets checked, greedy minimum = 14
+exact slots: (1, 1, 2) assignments = 300 decodable = 121
+exact slots: (1, 2, 2) assignments = 900 decodable = 431
+exact slots: (1, 1, 3) assignments = 1500 decodable = 695
+exact slots: (1, 3, 3) assignments = 13500 decodable = 7505
+exact local exponent sums: 27 cases
+PASS: finite checks only
+p = 101 r_greedy = 79 saving = 22 centered (numerical) = -0.524064
+p = 1009 r_greedy = 800 saving = 209 centered (numerical) = -0.501242
+p = 10007 r_greedy = 8205 saving = 1802 centered (numerical) = -0.561734
+p = 100003 r_greedy = 83803 saving = 16200 centered (numerical) = -0.57843
+p = 1000003 r_greedy = 852236 saving = 147767 centered (numerical) = -0.584321
+p = 10000019 r_greedy = 8644414 saving = 1355605 centered (numerical) = -0.59497

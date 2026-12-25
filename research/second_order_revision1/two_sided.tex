@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={A strict improvement for the centered saving in rough coverings}]{hyperref}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Rall}{R_{\mathrm{all}}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\vol}{\operatorname{vol}}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\itshape Two-sided estimates for rough coverings\hfill\normalfont\small Revision 1\quad\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}
+\title{\bfseries A strict improvement for the centered\\saving in rough coverings}
+\author{Research note\enspace$\cdot$\enspace Revision 1}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite cover of the integers by congruences with all prime factors
+of the moduli at least $p$, how far below $p$ can the maximum number of uses
+of a single modulus fall? We reduce the upper bound for the centered saving
+from $\gamma$ to $\gamma-0.003$. If the usual extension count nearly
+fails, many pairs of coordinates must be nearly extremal in both directions.
+Deleting a coordinate and restoring it compares the two directions.
+We control the resulting change of measure by truncating large degrees
+and using an exponential moment. The argument permits arbitrary overlaps
+and prime powers.
+\end{abstract}
+
+\section{Statement}
+
+All moduli are integers greater than one. Let $\Rall(p)$ be the least
+maximum multiplicity of a modulus in a finite covering of $\mathbb Z$
+by residue classes with every prime divisor at least $p$. Write
+\[
+ \ell=\log p,\quad L=\log\ell,\quad \lambda=p/\ell,\quad
+ t=p/\lambda^2=\ell/\lambda,\quad D_R(p)=(p-R(p))/\lambda-L.
+\]
+All limits in $p$ are through primes. Write $\gamma$ for Euler's constant.
+
+\begin{theorem}\label{th}
+We have $\limsup_{p\to\infty}D_{\Rall}(p)\le\gamma-3/1000$.
+The same upper bound holds under any further restriction on the moduli
+for which the threshold exists, since increasing $R$ decreases $D_R$.
+\end{theorem}
+
+Write $R_{\rm sf}$ for the squarefree threshold and $R_{\rm pair}$ for
+the threshold using primes in $[p,2p]$ and products of two distinct
+such primes. By the descending construction in the companion draft
+\emph{Multiplicity in covering systems with large prime factors},
+Revision~1, Proposition~2, each of the three thresholds satisfies
+\[
+ \gamma-1\le\liminf D_R\le\limsup D_R\le\gamma-0.003 .
+\]
+Indeed $\Rall\le R_{\rm sf}\le R_{\rm pair}$ reverses order for the
+centered savings. Hence $0\le R_{\rm pair}-\Rall\le(0.997+o(1))\lambda$,
+without assuming convergence. The proof of the upper endpoint below
+is independent of the construction. The sole
+prime distribution input is the classical prime number theorem
+$\pi(x)=\operatorname{Li}(x)+O_A(x/\log^A x)$ for each fixed $A$.
+
+Set $d=0.003$, $\ep=0.0031$, and
+\[
+ r=\lfloor p-\lambda(L+\gamma-d)\rfloor.
+\]
+It suffices to leave an integer uncovered in every system of multiplicity
+at most $r$ for all sufficiently large $p$. Indeed, $\Rall(p)>r$ implies
+$\Rall(p)>p-\lambda(L+\gamma-d)$ by integrality. All small errors below
+are uniform in the finite system, including its largest prime and exponents.
+Our estimates give no practical threshold for $p$.
+
+\paragraph{Proof strategy.}
+In a first failure of the extension bound, many coordinates in a short
+interval above $p$ must also have nearly tight bounds. This makes
+the endpoints of many forbidden pairs available with high probability
+when both coordinates are absent. Restoring one coordinate changes the
+law on the others. We control that change in Lemma~\ref{change}.
+For many pairs at least one end then remains highly available.
+This conflicts with the amount of blocking needed to make the original
+bounds nearly tight.
+
+\paragraph{Related work.}
+Klein, Koukoulopoulos and Lemieux \cite[Theorem~3]{kkl} bound the
+least modulus in terms of multiplicity. Here we constrain every prime
+factor. Balister and Walker Mackay \cite[Theorem~1.4]{bm} study
+pointwise coverage on a fixed ring, with an error depending on that
+ring. For the local counting method see Hough and Nielsen
+\cite[Theorem~4]{hn} and Wanless and Wood
+\cite[Theorem~3 and Lemma~4]{ww}. We retain the loss in the union
+bound and compare the two conditional distributions obtained by
+deleting one or both ends of a pair. Appendix~\ref{app:finite} gives a
+finite version for general weighted boxes.
+
+\section{Counting and the candidate positions}
+
+\paragraph{Counting with finite measures.}
+A position $i$ has a finite set $\Omega_i$ with a positive atomic
+measure $\mu_i$ of mass $q_i$. A forbidden box $F$ tests membership
+in $F_i$ on each position in a nonempty support $S_F$. Boxes may repeat.
+For a set $J$ of positions let $Z(J)$ be the product measure of assignments
+avoiding all boxes supported in $J$. Put $Z(\varnothing)=1$. When
+$Z(J)>0$ write $P_J$ for the normalized measure on those assignments.
+For $i\in J$ put
+\[
+ R_i(J)=Z(J)/Z(J-i)
+\]
+when defined, using $J-i$ for $J\setminus\{i\}$. This local ratio is
+distinct from the covering threshold. It equals the mean measure of the
+available choices at $i$ under $P_{J-i}$.
+
+Assign a number $a_i>0$ to each position. Call $K$ good if all its
+subsets have positive $Z$ and all their ratios are at least the
+corresponding $a_i$. For $K$ good, $T\subseteq K$ and nonnegative functions
+$g_j$, deletion of $T$ gives
+\begin{equation}\label{dom}
+ \E_{P_K}\prod_{j\in T} g_j(X_j)
+ \le \frac{Z(K\setminus T)}{Z(K)}\prod_{j\in T}\int g_j\,\dd\mu_j
+ \le \prod_{j\in T}\frac{\int g_j\,\dd\mu_j}{a_j}.
+\end{equation}
+The first bound drops restrictions meeting $T$. The second telescopes
+the ratios. In particular, when $J-i$ is good the expected measure of
+choices at $i$ forbidden by $F$ is at most
+\begin{equation}\label{charge}
+ b_i(F)=\mu_i(F_i)\prod_{j\in S_F\setminus\{i\}}\frac{\mu_j(F_j)}{a_j}
+ \qquad (i\in S_F\subseteq J).
+\end{equation}
+We call this the charge at $i$. The actual measure of the union may
+be smaller. We will retain this difference. We also use $K+i$ to
+denote $K\cup\{i\}$.
+
+\paragraph{Coordinates.}
+Fix $m=10^5$, $H=10^{12}$ and $k=10^6$ throughout. Put $B=(1+1/m)p$, $x_u=(u-p)/\lambda$.
+We take $\ell>mH=10^{17}$ so that the interval $H<x\le\ell/m$
+has positive length. Further estimates require $p$ sufficiently
+large in terms of all three fixed parameters.
+Include all primes from $p$ through $B$ (early), adjoining unused ones.
+The late primes are the prime divisors above $B$. For large $p$ the
+core $\C$ given by $0\le x_u\le7$ and the set $\W$ of early primes
+with $x_u>H$ are disjoint subsets of the early primes.
+
+Discard duplicate classes. For each prime $u$ under consideration,
+pad the classes of modulus \emph{exactly} $u$ to $r$ distinct residues.
+This is possible since the multiplicity bound applies to each complete
+modulus and $r<u$. Mixed moduli are unchanged. Avoiding the enlarged
+family suffices. If
+$l_u$ is the largest exponent used, put $M_u=u^{l_u-1}$. Remove from
+$\mathbb Z/u^{l_u}\mathbb Z$ the classes of pure power modulus $u^e$.
+On the remaining domain use measure $1/(\lambda M_u)$ per point.
+A test modulo $u^e$ has measure at most $u^{1-e}/\lambda$. Thus
+\begin{equation}\label{domain}
+ (u-r-1)/\lambda\le q_u\le(u-r)/\lambda,
+\end{equation}
+since $r\sum_{e\ge2}u^{1-e}=r/(u-1)\le1$. Discard empty classes.
+
+Use one position at every early prime and $k$ positions with the same
+domain at each late prime. Candidate values may repeat. Each position at
+$u$ has the same parameter $a_u$, with $s_u=\lambda a_u$ and
+\begin{equation}\label{weights}
+ a_u=\begin{cases}
+ 1+x_u & (u\ \text{early},\ x_u\le H),\\
+ 1+x_u-8\sqrt{x_u} & (u\in\W),\\
+ (1-k^{-2})x_u & (u>B).
+ \end{cases}
+\end{equation}
+
+\paragraph{Two replacements.}
+Make both replacements before forming witness boxes. A simple pair
+has modulus exactly $uv$ with $u,v$ distinct primes.
+\begin{enumerate}
+\item For early $u$ and late $v$, group simple pairs by the residue
+modulo $u$. If the group size $d_y$ at residue $y$ is at least
+$s_v$, forbid that residue at $u$ by a unary box and remove the group.
+\item For $i\in\C$, $w\in\W$, view the simple pairs as a relation
+on $\Omega_i\times\Omega_w$. For each $w$-value whose neighbourhood
+at $i$ has measure greater than $1/\sqrt{x_w}$, forbid that value at
+$w$ and delete its incident pairs for this relation. Neighbourhoods
+are constant on fibres modulo $w$, so whole residue classes can be
+removed. The original relation has measure at most $r/\lambda^2\le t$.
+The unary charge at $w$ is at most $t\sqrt{x_w}$ for this $i$.
+\end{enumerate}
+Each discarded pair violates a unary restriction. We keep the underlying
+domains unchanged. The second replacement will control the variation of
+the number of available choices at a core position.
+
+\paragraph{Witness boxes.}
+For every remaining class use its largest prime $v$. A candidate at $v$
+is blocked if it matches such a class and at every smaller prime tested
+by the class some candidate matches. Forbid blocking of all positions at
+$v$ simultaneously. Choose a witness class for each of its positions,
+allowing repeated choices. Test its $v$-residue there, and for each smaller prime
+factor of that witness choose a position to test. Intersect tests on a common position and
+discard inconsistent choices. The resulting union equals simultaneous
+blocking, since a blocked list supplies these very witnesses. If all
+boxes are avoided, choose one unblocked candidate at each prime.
+A matching retained class would block the chosen value at its largest
+prime. The unary restrictions handle discarded pairs and the domains
+handle pure powers. The Chinese remainder theorem gives an uncovered
+integer.
+
+Write $E_{ij}$ for the surviving simple pair relation between two early
+primes, in the order $(i,j)$. These boxes use just one position at
+each end. Their rectangles are disjoint and
+$\vol(E_{ij})=(\mu_i\otimes\mu_j)(E_{ij})\le t$.
+We treat $t/a_j$ as their budget at $i$ even if some pairs are absent.
+
+\section{Uniform bounds for the charges}
+
+For early $i$ let $T_i$ be the sum of the simple pair budgets
+$t/a_j$ over all other early $j$, plus the charges \eqref{charge}
+of all other boxes meeting $i$, including unary boxes.
+\newpage
+\begin{lemma}\label{analytic}
+For the fixed parameters above and all sufficiently large $p$,
+\begin{enumerate}
+\item $T_i\le q_i-a_i+\ep$ at every early $i$. At a late position
+the sum of charges is at most $q_i-a_i$.
+\item For distinct $z,y\in\C$ the charge at $z$ of all boxes using
+both $z,y$ is at most $2t$.
+\item Put $U=\sum_{w\in\W}t/a_w$ and
+$V=\sum_{w\in\W}t/(a_w\sqrt{x_w})$. Then $q_i-U\le48$ for $i\in\C$
+and $V\le2.1\cdot10^{-6}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On the early range $0\le x\le\ell/m$ the prime number theorem replaces
+$t\sum f(x_u)$ by $\int f(x)\,\dd x+o(1)$ for the piecewise decreasing
+bounded functions below. Indeed partial summation with exponent $6$
+costs $O(t p/\ell^6)$ per piece of bounded variation, and the
+factor $\ell/\log(p+\lambda x)=1+O(1/\ell)$ multiplies integrals
+of size $O(1+L)$. In particular
+\begin{equation}\label{core}
+ t|\C|\to7,\qquad
+ \sum_{i\in\C}t/a_i\to\log8,\qquad
+ \sum_{i\in\C}t/a_i^2\to7/8 .
+\end{equation}
+For $x>H$, writing $a(x)=1+x-8\sqrt x$, we have
+\[
+ 0\le\frac1{a(x)}-\frac1{1+x}\le9x^{-3/2},
+ \qquad \frac1{a(x)\sqrt x}\le1.01x^{-3/2}.
+\]
+It follows that
+\begin{align}
+ \sum_{u\ {\rm early}}t/a_u
+ &\le L-\log m+18\cdot10^{-6}+o(1),\label{sum}\\
+ U&\ge L-\log m-\log(1+H)+o(1),\qquad
+ V\le 2.02\cdot10^{-6}+o(1).\nonumber
+\end{align}
+This gives part 3 by \eqref{domain}, since $7+\gamma+\log(m(1+H))<48$.
+
+\paragraph{Early boxes.}
+Put $b(u)=u/(u-1)$ and
+$S=\sum_{u\ {\rm early}}b(u)/s_u=O(L/\ell)$ by \eqref{sum}.
+For an early $i$, all boxes with only early primes other than the
+simple pair relations and the unary replacements cost $o(1)$ in total.
+Indeed the sum over positive exponents at $u$ supplies $b(u)$.
+There are at most $r$ classes per complete modulus. For supports of size
+at least three the bound is $(r/\lambda)b(i)(e^S-1-S)=O(L^2/\ell)$.
+For two primes and at least one higher power the bound is
+$\sum_{j\ne i,\ j\ {\rm early}}(t/a_j)(b(i)b(j)-1)=O(L/p)$.
+For a specified pair $z,y\in\C$, all ordinary early boxes containing
+both, including simple pairs, have charge at $z$ at most
+$(t/a_y)b(z)b(y)e^S\le(1+o(1))t$.
+The second unary replacement costs at most $t|\C|\sqrt{x_w}$
+at $w\in\W$, within the extra $8\sqrt{x_w}$ in \eqref{weights}.
+
+\paragraph{Late witnesses.}
+We give details to ensure uniformity in the number and sizes of the late
+primes. For late $v$ write
+\[
+ T'_v=(rb(v)/s_v)^k,\qquad
+ P_v=\prod_{p\le u<v,\ u\ {\rm prime}}(1+C_k/s_u).
+\]
+Here and below we may enlarge products to all primes with weights
+as in \eqref{weights}. In the product of normalized tests
+$\prod_{i\in S_F}\mu_i(F_i)/a_i$, an exponent $e$ at $u$ costs
+at most $u^{1-e}/s_u$. At $v$ the $k$ exponents sum independently.
+Together with at most $r^k$ choices of classes per ordered tuple of
+moduli this gives $T'_v$. If $j$ witnesses use one smaller position
+at $u$, the tests intersect at the largest exponent, so the sum at
+that position is at most $c_j(u)/s_u$ with
+\[
+ c_j(u)=\sum_{e\ge1}\big(e^j-(e-1)^j\big)u^{1-e}=1+O_k(1/u).
+\]
+The error follows by comparison with $u^{-1}\sum_{e\ge2}e^k2^{2-e}$.
+Each witness can omit $u$ or select one of at most $k$ positions.
+The nonempty maps thus cost at most $C_k/s_u$ in total, since
+$s_u\ge1$ and there are at most $(k+1)^k$ maps. These are upper
+sums of nonnegative terms and need no independence of placements.
+
+At a position of $v$ the charge for its own witnesses is at most
+$a_v T'_v(P_v-1)$, since a smaller prime must occur. At any given
+smaller late position the charge is at most $C_k T'_vP_v/\lambda$
+by requiring that prime. At $z\in\C$ the charge for witnesses
+also using $y\in\C\setminus\{z\}$ is at most
+$C_k^2 T'_vP_v/(\lambda s_y)$ by requiring both.
+
+At an early $u$, witnesses using $u$ and another smaller prime
+cost at most $C_k T'_v(P_v-1)/\lambda$. If $u$ is the only smaller
+prime, every witness must use it. After omitting the term where all
+exponents at both primes equal one, the remaining majorant is
+\[
+ \lambda^{-1}(r/s_v)^k\big(b(v)^k c_k(u)-1\big)=O_k(T'_v/(\lambda p)).
+\]
+For the omitted case all $k$ residues modulo $u$ must agree.
+Together with the first unary replacement the charge is bounded by
+\[
+ \lambda^{-1}\sum_y\min(1,(d_y/s_v)^k)
+ \le \lambda^{-1} f_k(p/s_v),\qquad
+ f_k(z)=\lfloor z\rfloor+\{z\}^k .
+\]
+To see this, truncate each input at one. At fixed sum, convexity
+allows moving mass between two fractional entries until one reaches
+an endpoint. This leaves at most one fractional entry after iteration.
+Use $\sum_y d_y\le r\le p$ and monotonicity of $f_k$.
+
+\paragraph{Summation.}
+For fixed $m,k$, the early product contributes $O_k(S)$ to $\log P_v$.
+For late $u$, $s_u\ge3u/(4(m+1))$. Partial summation of the prime
+number theorem gives $\sum_{p<u<v}1/u=\log(\log v/\ell)+O(1/\ell)$
+over primes. Thus $P_v-1=o(1)$ uniformly up to any fixed multiple
+of $p$, and $P_v\ll_{m,k}(\log v/\ell)^{A_{m,k}}$ throughout.
+Both $T'_v$ and $f_k(p/s_v)$ are $O_k((p/(v-p))^k)$ since
+$f_k(z)\le z^k$. On $2^j p<v\le2^{j+1}p$, $j\ge1$, there are
+$O(2^j\lambda)$ primes. The sums divided by $\lambda$, even with
+factor $P_v$, have summable bounds $O_{m,k}(2^{-j(k-1)}(1+j)^{A_{m,k}})$.
+The same domination works for suprema without the prime count.
+Hence, summing over all primes $v>B$,
+\begin{align*}
+ \sum_v T'_vP_v&=O_{m,k}(\lambda),&
+ \sum_v T'_v(P_v-1)&=o(\lambda),&
+ \sup_v T'_v(P_v-1)&=o(1).
+\end{align*}
+Here $T'_v$ is defined by its formula even at unused primes. In
+particular the two-core charge from late witnesses is $O_{m,k}(1/\lambda)
+=o(t)$, giving part 2. The charge at a late position of $u$ is
+$o(a_u)+O_{m,k}(1)$, within $q_u-a_u\ge k^{-2}x_u-o(1)$ since
+$x_u>\ell/m$.
+
+For the early charge the only remaining term, by the same summation
+and the prime number theorem in $x=(v-p)/p$, is
+\[
+ \lambda^{-1}\sum_{v>B} f_k(p/s_v)
+ =I_{m,k}+o(1),\qquad
+ I_{m,k}=\int_{1/m}^\infty f_k\big(1/((1-k^{-2})x)\big)\,\dd x.
+\]
+Set $\rho=(1-k^{-2})^{-1}$ and $H_m=\sum_{j=1}^m1/j$.
+Substitute $z=\rho/x$. The integral of $\lfloor z\rfloor/z^2$ up to $m$
+is $\sum_{j=1}^m(1/j-1/m)=H_m-1$. The fractional term up to $1$
+integrates to $1/(k-1)$, and on each $[j,j+1]$, $j\ge1$, it contributes
+at most $1/(j^2(k+1))$. Above $m$ use $f_k(z)\le z$. Thus
+\[
+ I_{m,k}=\rho\int_0^{m\rho}\frac{f_k(z)}{z^2}\,\dd z
+ \le\rho\left(H_m-1+\frac1{k-1}+\frac2{k+1}+\log\rho\right)
+ <H_m-1+10^{-5},
+\]
+where $H_m-1\le\log m$ and $\log\rho\le\rho-1$. Since
+$H_m-\log m\le\gamma+1/m$, the sum of \eqref{sum} and the late
+contribution is at most $L+\gamma-1+38\cdot10^{-6}+o(1)$.
+The three errors are $18\cdot10^{-6}$ from \eqref{sum}, $10^{-5}$
+from the integral, and $1/m=10^{-5}$ from the harmonic sum.
+Together with \eqref{domain} and the unary costs, this gives part 1,
+since $d+38\cdot10^{-6}=0.003038<0.0031=\ep$.
+\end{proof}
+
+\section{Deficits and a change of measure}
+
+Let $i\in J$ be early and $J-i$ good. Write
+\[
+ e_i(J)=R_i(J)-a_i+\ep.
+\]
+For every other early prime $j$ let $d_{ij}(b)$ be the measure at $i$
+of the neighbours of $b$ at $j$ in $E_{ij}$. Define
+\[
+ D_{ij}(J)=t/a_j-\E_{P_{J-i}}d_{ij}(X_j),
+\]
+with the expectation set to zero when $j\notin J$. By \eqref{dom},
+if $j\in J-i$,
+\begin{equation}\label{D}
+ D_{ij}(J)\ge \frac{t}{a_j}\left(1-\frac{a_j}{R_j(J-i)}\right),
+ \qquad
+ D_{ij}(J)\ge \frac{t-\vol(E_{ij})}{a_j}.
+\end{equation}
+Let $O_i$ be the random excess of the sum of forbidden measures over
+the measure of their union when inserting $i$ into $J-i$. Only boxes
+supported in $J$ that use $i$ are counted. At fixed $X_j$ the different
+simple pairs with $j$ have disjoint forbidden subsets at $i$. Therefore
+\begin{equation}\label{deficit}
+ \sum_{j\ne i,\ j\ {\rm early}}D_{ij}(J)+\E_{P_{J-i}}O_i
+ \le T_i-(q_i-R_i(J))\le e_i(J).
+\end{equation}
+The first inequality discards only nonnegative deficits of other boxes.
+In particular $e_i(J)\ge0$ even if the ratio is below $a_i$.
+
+\begin{lemma}[Restoring a coordinate]\label{change}
+In the system of Section~2 assume the estimates of
+Lemma~\ref{analytic}. Let $K$ be good and $i\in\C\setminus K$.
+Write $A_i$ for the measure of available extensions at $i$ of an
+assignment to $K$. For every event $D$ on assignments to $K$,
+\[
+ \E_{P_K}[\one_D A_i]\le48P_K(D)+0.003+e_i(K+i).
+\]
+\end{lemma}
+\begin{proof}
+For $J=K+i$ the hypothesis of \eqref{deficit} is exactly that $K$
+is good. Thus $e_i(K+i)\ge0$ even if $K+i$ fails to be good.
+Lemma~\ref{analytic}(3) gives $q_i-U\le48$ and $V\le2.1\cdot10^{-6}$.
+Use the sum $Y=\sum_{w\in K\cap\W}d_{iw}(X_w)$.
+Each summand is bounded by $x_w^{-1/2}\le10^{-6}$ after the second
+replacement. Also $\int d_{iw}\,\dd\mu_w\le t$. For $\theta=1000$,
+expand the exponential as a product of $1+(e^{\theta d_{iw}}-1)$.
+All terms in this expansion are nonnegative. Applying \eqref{dom}
+term by term and using $1+z\le e^z$ gives
+\begin{align*}
+ \E_{P_K}e^{\theta(Y-U)}
+ &\le \exp\left(-\theta U+
+  \sum_{w\in K\cap\W}\frac1{a_w}
+        \int (e^{\theta d_{iw}}-1)\,\dd\mu_w\right)\\
+ &\le \exp\left(\tfrac12\theta^2 e^{0.001}V\right)<3.
+\end{align*}
+The second line uses $e^z-1\le z+\tfrac12 z^2 e^{0.001}$ for
+$0\le z\le0.001$ and $d_{iw}^2\le d_{iw}/\sqrt{x_w}$.
+Indeed $\theta^2 e^{0.001}V/2\le 1.05 e^{0.001}
+\le 1.05/(1-0.001)<1.052$ and $e^{1.052}<3$.
+Since $(Y-U)_+\le e^{\theta(Y-U)}/\theta$, we have
+$\E(Y-U)_+\le0.003$. The full sum of forbidden measures includes
+$Y$, hence $A_i\le q_i-Y+O_i$. Consequently
+\begin{align*}
+ \E[\one_D A_i]
+ &\le (q_i-U)P_K(D)+\E(U-Y)_++\E O_i\\
+ &\le 48P_K(D)+0.003+(U-\E Y)+\E O_i .
+\end{align*}
+Now $U-\E Y=\sum_{w\in\W}D_{iw}(K+i)$ including missing coordinates,
+so \eqref{deficit} finishes the proof.
+\end{proof}
+
+\section{A first failing ratio}
+
+If the full set is good, its positive measure proves noncoverage.
+Otherwise choose an inclusion-minimal set $J$ which is not good.
+All proper subsets are good. Some ratio $R_b(J)<a_b$ even if $Z(J)=0$.
+It cannot be a late position by \eqref{charge} and Lemma~\ref{analytic}.
+Thus $b$ is early, $S=J-b$ is good and $e_b(J)<\ep$.
+
+Take the core indices $z\in S$ with $R_z(S)\le1.1a_z$ and call
+this set $G$. Abbreviate $R_z=R_z(S)$, $e_z=e_z(S)$,
+$D_{zy}=D_{zy}(S)$. Put
+\[
+ W=\sum_{z\in G}\frac{t}{a_z},\quad
+ E=\sum_{z\in G}\frac{t e_z}{a_z},\quad
+ F=\sum_{z\in G}\frac{t e_z}{a_z^2},\quad
+ Q=\sum_{z\in G}\frac{t R_z}{a_z}.
+\]
+For large $p$ we have
+\begin{equation}\label{constants}
+ 2.04<W<2.08,\qquad E<0.034,\qquad F<0.0062,\qquad Q<7.04.
+\end{equation}
+Indeed, each excluded core index other than $b$ has
+$D_{bz}(J)\ge t/(11a_z)$, also for missing indices.
+Thus $W\ge\log8-11\ep-o(1)$ by \eqref{core} and \eqref{deficit}.
+On $G$,
+\[
+ \sum_{z\in G}\frac{t(R_z-a_z)}{a_z^2}
+ \le1.1\sum_{z\in G}D_{bz}(J)\le1.1\ep .
+\]
+Since $a_z\le8$, this gives $E\le(8.8+W)\ep$,
+$F\le(1.1+7/8+o(1))\ep$ and $Q\le7+o(1)+E$.
+
+\section{The two directions of a pair}
+
+For distinct $z,y\in G$ and $c\in\Omega_z$, define $h_z(c)$ to be
+the probability under $P_{S-z}$ that $c$ can be inserted at $z$.
+Write $h_z^{-y}(c)$ for the corresponding probability under
+$P_{S-z-y}$ with $y$ absent. Thus $\int h_z\,\dd\mu_z=R_z$.
+Throughout this section sums over $z,y$ use ordered distinct indices
+in $G$. Write $\dd\pi_{zy}=\dd\mu_z\,\dd\mu_y$.
+
+\paragraph{Availability with one more coordinate omitted.}
+The marginal law of $X_z$ under $P_{S-y}$ has density
+$h_z^{-y}/R_z(S-y)$ with respect to $\mu_z$. Since $R_z(S-y)\ge a_z$,
+\begin{equation}\label{without}
+ \int_{E_{zy}}(1-h_z^{-y}(c))\,\dd\pi_{zy}(c,b')
+ \le a_z D_{yz}.
+\end{equation}
+In fact the expected charge at $y$ from $z$ is the integral
+of that density over $E_{zy}$. Its budget is $t/a_z$
+and $\vol(E_{zy})\le t$.
+
+\paragraph{Restoring the omitted coordinate.}
+Let
+\[
+ g_{zy}(c)=
+ \sum_{\substack{F:\ z,y\in S_F\subseteq S}}
+ \one_{F_z}(c)\prod_{j\in S_F\setminus\{z\}}\frac{\mu_j(F_j)}{a_j}.
+\]
+Under $P_{S-z}$ the probability of a new obstruction to $c$ involving
+$y$ is at most $g_{zy}(c)$ by \eqref{dom}. Its integral is at most
+$2t$ by Lemma~\ref{analytic}. Use only the portion
+\[
+ L_{zy}=\{(c,b')\in E_{zy}:g_{zy}(c)\le10^{-4}\}.
+\]
+For old obstructions the change of measure matters. With $K=S-z-y$,
+the law on $K$ obtained from $P_{S-z}$ has density
+$A_y/R_y(S-z)$ relative to $P_K$, by summing over admissible values
+at $y$. Apply Lemma~\ref{change} to the event that $c$ was already
+forbidden on $K$. On $L_{zy}$ this gives
+\begin{align}
+ 1-h_z(c)
+ &\le 10^{-4}+\frac{48(1-h_z^{-y}(c))+0.003+e_y(S-z)}
+                       {R_y(S-z)}\nonumber\\
+ &\le 0.0062+\frac{48}{a_y}(1-h_z^{-y}(c))
+            +1-\frac{a_y}{R_y(S-z)} .\label{restore}
+\end{align}
+Here $a_y\ge1$ and $0.0001+0.003+\ep=0.0062$.
+
+\paragraph{Total mass and loss.}
+Define
+\[
+ A=\sum_{z,y}\frac{t}{a_z a_y}\vol(L_{zy}),\qquad
+ B_*=\sum_{z,y}\frac{t}{a_z a_y}\int_{L_{zy}}(1-h_z(c))\,\dd\pi_{zy}.
+\]
+By \eqref{D} and \eqref{deficit}, the mass before passing to $L_{zy}$ satisfies
+\[
+ \sum_{z,y}\frac{t}{a_z a_y}\vol(E_{zy})
+ \ge W^2-\sum_{z\in G}\frac{t^2}{a_z^2}
+     -\sum_{z\in G}\frac{t}{a_z}\sum_{y\in G\setminus\{z\}}D_{zy}
+ \ge W^2-O(t)-E .
+\]
+For each unordered pair the edges lost from \emph{both} directions
+lie in a rectangle of measure at most $(2\cdot10^4 t)^2$ by Markov's
+inequality at each end. After summation with the symmetric weights
+the cost is $O(t)$ since $|G|=O(1/t)$. For an edge outside that
+rectangle at least one of the two directions qualifies. Dividing
+the original ordered mass by two therefore gives
+\begin{equation}\label{lowerA}
+ A\ge\tfrac12(W^2-E)-o(1)>2.05 .
+\end{equation}
+On the other hand \eqref{restore} and \eqref{without} give
+\begin{align}
+ B_* &\le 0.0062\,W^2+
+  48\sum_{y\in G}\frac{t}{a_y^2}\sum_{z\in G\setminus\{y\}}D_{yz}
+  +\sum_{z\in G}\frac{t}{a_z}\sum_{y\in G\setminus\{z\}}D_{zy}\nonumber\\
+ &\le 0.0062\,W^2+48 F+E<0.37 .\label{upperB}
+\end{align}
+Indeed $\vol(L_{zy})\le t$, so the last term of \eqref{restore}
+uses \eqref{D} in the opposite direction from \eqref{without}.
+
+\section{The contradiction}
+
+At a fixed $z\in G$ set
+\[
+ n_z(c)=\sum_{y\in G\setminus\{z\}}\frac1{a_y}
+     \int\one_{L_{zy}}(c,b')\,\dd\mu_y(b').
+\]
+We claim
+\begin{equation}\label{truncate}
+ \int (n_z-(1-h_z))_+\,\dd\mu_z\le e_z .
+\end{equation}
+To see this, first use the whole $E_{zy}$ in $n_z$. Replacing
+$\mu_y/a_y$ by the actual marginal under $P_{S-z}$ decreases the
+result pointwise by \eqref{dom}. The integrated decrease is at most
+$\sum_{y\in G\setminus\{z\}} D_{zy}$ since $\vol(E_{zy})\le t$. The resulting function
+is the expected count of these pair obstructions to $c$. Its excess
+over the probability of \emph{any} obstruction is bounded pointwise
+by the expected excess of the full count over its union indicator.
+That excess integrates to $\E O_z$. Now use \eqref{deficit} and
+decrease from $E_{zy}$ to $L_{zy}$.
+
+On the disjoint union of the $z$-domains use measure
+$\dd\nu=(t/a_z)\dd\mu_z$, and write $h=h_z$,
+$n=\min(n_z,1-h_z)$. Then
+\[
+ A'=\int n\,\dd\nu\ge A-E>2.01,\qquad
+ \int h\,\dd\nu=Q,\qquad B_*\ge\int n(1-h)\,\dd\nu.
+\]
+In particular $A'$ is positive. Since $0\le n\le1-h$, we have $n/(1-h)\le n+h$,
+with quotient zero at $h=1$. Cauchy--Schwarz yields
+\[
+ (A')^2\le\int n(1-h)\,\dd\nu\int\frac{n}{1-h}\,\dd\nu
+ \le B_*(A'+Q).
+\]
+Thus $B_*\ge (2.01)^2/(2.01+7.04)>0.44$, contradicting
+\eqref{upperB}. No first failing ratio exists. The full set is good
+and the decoding in Section~2 proves Theorem~\ref{th}.\hfill$\square$
+
+\paragraph{Scope.}
+The argument needs the actual incidences of the forbidden pairs and
+the distribution of extensions after a deletion. The obstruction to
+weight optimization for the fixed counting criterion in Proposition~5
+of the companion draft therefore does not apply. We have not obtained
+a limiting second-order constant or a decision at any specific small
+prime.
+
+\appendix
+\section{A finite inequality for weighted boxes}\label{app:finite}
+
+We isolate the comparison in Sections~6 and~7. Here we choose one
+direction for each forbidden pair by comparing the two endpoint costs.
+This avoids a cutoff. Theorem~\ref{th} does not use this appendix.
+
+Use the finite measures and boxes of Section~2 on a good set $S$.
+Fix a nonempty $G\subseteq S$ with $a_z\ge1$ on $G$. For every
+unordered pair in $G$ designate a collection of disjoint forbidden
+rectangles supported on that pair, with union $E_{zy}$ of volume at
+most $t>0$. The reverse relation is the transpose. Other boxes may
+have arbitrary supports in $S$. Define $D_{zy}$ as in Section~4,
+using these relations. For $z\in G$ use budget $t/a_y$ for the
+designated rectangles with each $y\in G-\{z\}$, and \eqref{charge}
+for all other boxes at $z$. Assume the sum is at most
+$q_z-a_z+\ep$ with $\ep\ge0$. Set $e_z(J)=R_z(J)-a_z+\ep$
+for $z\in J\subseteq S$. Then \eqref{D} and \eqref{deficit} hold
+with the pair sums restricted to $G$, by the same subtraction of
+the union measure.
+
+\begin{lemma}[Two-sided deletion]\label{finite}
+For each ordered pair of distinct $z,y\in G$, take $K=S-z-y$.
+Suppose there are constants $C,b,\kappa\ge0$ such that for each such
+pair and every event $D$ on $K$,
+\[
+ \E_{P_K}[\one_D A_y]\le C P_K(D)+b+e_y(K+y),
+ \qquad
+ \int g_{zy}\,\dd\mu_z\le\kappa t ,
+\]
+where $A_y$ is the measure of extensions from $K$ to $K+y$ and
+$g_{zy}$ counts all boxes as in Section~6. Define $W,E,F,Q$ by
+the sums in Section~5, and put
+\[
+ \Delta=\sum_{z\in G}(t/a_z)^2,\qquad
+ H_0=\tfrac12(W^2-\Delta-E)-E.
+\]
+Then
+\[
+ \frac{(H_0)_+^2}{(H_0)_++Q}
+ \le \left(\frac{\kappa\sqrt t}{2}+b+\ep\right)W^2+CF+E.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $(c,c')\in E_{zy}$ choose the direction $z$ to $y$ if
+$g_{zy}(c)$ is the smaller cost, and the other direction if
+$g_{yz}(c')$ is smaller. Resolve ties in a fixed order. Write
+$L_{zy}$ for the part assigned to the first direction, using the
+corresponding convention for the reversed pair. Define $A,B_*$ as
+in Section~6 with these sets. By symmetry of the weights and the
+mass estimate preceding \eqref{lowerA},
+$A\ge (W^2-\Delta-E)/2$.
+
+Equation~\eqref{without} is unchanged. The argument for
+\eqref{restore}, using the assumed estimate on $K$, gives
+\[
+ 1-h_z(c)\le g_{zy}(c)+b+\ep+
+ \frac{C}{a_y}(1-h_z^{-y}(c))+1-\frac{a_y}{R_y(S-z)} .
+\]
+To bound the new first term, use $\min(u,v)\le\sqrt{uv}$ and
+Cauchy--Schwarz on the product of the two original measures. For
+each unordered pair,
+\[
+ \int_{E_{zy}}\min(g_{zy}(c),g_{yz}(c'))\,\dd\pi_{zy}
+ \le \sqrt{t\int g_{zy}\,\dd\mu_z\int g_{yz}\,\dd\mu_y}
+ \le \kappa t^{3/2}.
+\]
+The sum of $t/(a_z a_y)$ over unordered pairs is at most
+$W^2/(2t)$. Thus the new first term costs at most
+$\kappa\sqrt t\,W^2/2$. The other terms contribute at most
+$(b+\ep)W^2+CF+E$ by the two directed estimates in
+\eqref{upperB}. Finally \eqref{truncate} applies to any subrelations
+$L_{zy}\subseteq E_{zy}$. It gives $A'\ge (H_0)_+$ after truncation,
+since $A'\ge0$. Section~7 gives $B_*\ge (A')^2/(A'+Q)$, and the
+right side increases with $A'\ge0$.
+\end{proof}
+
+For example, one can always take $b=0$ and
+$C=\max_{y\in G}q_y$ by the pointwise bound on $A_y$. The point
+of Lemma~\ref{change} in the arithmetic application is that $C$ can
+stay bounded even when the domain masses grow. There the hypotheses
+hold with $C=48$, $b=0.003$ and $\kappa=2$. Indeed, for early pairs
+outside the designated collection the actual charges are bounded by
+the corresponding pair budgets, and Lemma~\ref{analytic}(2) controls
+the integrals of $g_{zy}$.
+
+\paragraph{Graph interpretation.}
+When the only constraints are forbidden pairs, an avoiding assignment
+is an independent transversal. For the density formulation see
+Csikv\'ari and Nagy \cite[Theorem~4.4 and Section~5]{cn}. Wang
+\cite[Theorems~1 and~2]{wang} treats complete bipartite graphs and
+gives counterexamples to uniform star optimality on other graphs.
+The lemma above concerns weighted incidences and extension probabilities.
+It does not assert optimality of a particular construction.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{bm} P. Balister and T. Walker Mackay.
+\emph{Multiple coverings of the integers by arithmetic progressions}.
+\arc{2611.36338}.
+\bibitem{cn} P. Csikv\'ari and Z. L. Nagy.
+\emph{The density Tur\'an problem}. \arc{1407.7873}.
+\bibitem{hn} R. D. Hough and P. P. Nielsen.
+\emph{Covering systems with restricted divisibility}. \arc{1703.02133}.
+\bibitem{kkl} J. Klein, D. Koukoulopoulos and S. Lemieux.
+\emph{On the $j$-th smallest modulus of a covering system with distinct moduli}.
+\arc{2212.01299}.
+\bibitem{wang} Y. Wang.
+\emph{The density Tur\'an problem for complete bipartite graphs and
+a counterexample to uniform star decomposition}. \arc{2612.23464}.
+\bibitem{ww} I. M. Wanless and D. R. Wood.
+\emph{A general framework for hypergraph colouring}. \arc{2008.00775}.
+\end{thebibliography}
+\end{document}

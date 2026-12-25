@@ -63,3 +63,7 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 - shifted p>=11,r=4: repaired total upper \(0.7770965548313518905\ldots<1\).
 
 If a new session needs to rely on these again from scratch, run those scripts in an isolated copy and compare their exact Fraction output to the logs, or write an independent verifier. Do not present this curated check as a full rerun of the analytic-tail proofs.
+
+## Research archive, 2026-12-25
+
+The root manifest now also covers the research archive. The core verifier checks the archived bytes. For mathematical checks on the latest review draft run `python3 -B scripts/verify_research.py`. For all ten research packages run `python3 -B scripts/verify_research.py --all`. On Python 3.15.3 the full replay ended with `RESEARCH REPLAY: PASS`. See the [scope and review history](research/INDEX.md). The external Lean build, solver projects and independent reviewers' full workspaces are outside this replay.

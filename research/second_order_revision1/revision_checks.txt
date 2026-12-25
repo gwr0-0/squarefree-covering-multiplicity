@@ -1,0 +1,4 @@
+Exact exponential bounds and all three errors passed.
+Lemma 3 local assumptions, 8 events, R_i < a_i, max excess over 48 P(D): 1/15000000
+Lemma 4, 8 tie choices, positive H0: 280491/9380998
+64 asymmetric weighted relations passed.

@@ -1,0 +1,296 @@
+--- original/two_sided.tex
++++ revision1/two_sided.tex
+@@ -1,7 +1,8 @@
+ \documentclass[11pt,a4paper]{article}
+ \usepackage[margin=27mm,headheight=14pt]{geometry}
+ \usepackage{amsmath,amsthm,amssymb}
+-\usepackage[colorlinks=true,linkcolor=blue,pdftitle={A strict improvement for the centered saving in rough coverings}]{hyperref}
++\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={A strict improvement for the centered saving in rough coverings}]{hyperref}
++\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+ \newtheorem{theorem}{Theorem}
+ \newtheorem{lemma}[theorem]{Lemma}
+ \newcommand{\E}{\mathbb E}
+@@ -14,11 +15,11 @@
+ \newcommand{\vol}{\operatorname{vol}}
+ \setlength{\emergencystretch}{2em}
+ \makeatletter
+-\def\ps@draft{\def\@oddhead{\small\itshape Two-sided estimates for rough coverings\hfill\normalfont\small Research note\quad\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
++\def\ps@draft{\def\@oddhead{\small\itshape Two-sided estimates for rough coverings\hfill\normalfont\small Revision 1\quad\thepage}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+ \makeatother
+ \pagestyle{draft}
+ \title{\bfseries A strict improvement for the centered\\saving in rough coverings}
+-\author{Research note for independent review}
++\author{Research note\enspace$\cdot$\enspace Revision 1}
+ \date{24 December 2026}
+ \begin{document}
+ \maketitle
+@@ -51,12 +52,18 @@
+ for which the threshold exists, since increasing $R$ decreases $D_R$.
+ \end{theorem}
+ 
+-In particular this applies to the squarefree and pair models of the
+-companion draft \emph{Multiplicity in covering systems with large prime
+-factors}, Revision~1. Its descending construction gives the opposite
+-bound $\liminf D_R\ge\gamma-1$ for those three models. We use none
+-of that construction here. We give the details of the candidate reduction
+-and of the additional estimates needed for Theorem~\ref{th}. The sole
++Write $R_{\rm sf}$ for the squarefree threshold and $R_{\rm pair}$ for
++the threshold using primes in $[p,2p]$ and products of two distinct
++such primes. By the descending construction in the companion draft
++\emph{Multiplicity in covering systems with large prime factors},
++Revision~1, Proposition~2, each of the three thresholds satisfies
++\[
++ \gamma-1\le\liminf D_R\le\limsup D_R\le\gamma-0.003 .
++\]
++Indeed $\Rall\le R_{\rm sf}\le R_{\rm pair}$ reverses order for the
++centered savings. Hence $0\le R_{\rm pair}-\Rall\le(0.997+o(1))\lambda$,
++without assuming convergence. The proof of the upper endpoint below
++is independent of the construction. The sole
+ prime distribution input is the classical prime number theorem
+ $\pi(x)=\operatorname{Li}(x)+O_A(x/\log^A x)$ for each fixed $A$.
+ 
+@@ -65,9 +72,10 @@
+  r=\lfloor p-\lambda(L+\gamma-d)\rfloor.
+ \]
+ It suffices to leave an integer uncovered in every system of multiplicity
+-at most $r$ for all sufficiently large $p$. All small errors below are
+-uniform in the finite system, including its largest prime and exponents. The parameters below are
+-fixed for a limiting argument. They give no practical threshold for $p$.
++at most $r$ for all sufficiently large $p$. Indeed, $\Rall(p)>r$ implies
++$\Rall(p)>p-\lambda(L+\gamma-d)$ by integrality. All small errors below
++are uniform in the finite system, including its largest prime and exponents.
++Our estimates give no practical threshold for $p$.
+ 
+ \paragraph{Proof strategy.}
+ In a first failure of the extension bound, many coordinates in a short
+@@ -79,6 +87,18 @@
+ This conflicts with the amount of blocking needed to make the original
+ bounds nearly tight.
+ 
++\paragraph{Related work.}
++Klein, Koukoulopoulos and Lemieux \cite[Theorem~3]{kkl} bound the
++least modulus in terms of multiplicity. Here we constrain every prime
++factor. Balister and Walker Mackay \cite[Theorem~1.4]{bm} study
++pointwise coverage on a fixed ring, with an error depending on that
++ring. For the local counting method see Hough and Nielsen
++\cite[Theorem~4]{hn} and Wanless and Wood
++\cite[Theorem~3 and Lemma~4]{ww}. We retain the loss in the union
++bound and compare the two conditional distributions obtained by
++deleting one or both ends of a pair. Appendix~\ref{app:finite} gives a
++finite version for general weighted boxes.
++
+ \section{Counting and the candidate positions}
+ 
+ \paragraph{Counting with finite measures.}
+@@ -118,13 +138,19 @@
+ 
+ \paragraph{Coordinates.}
+ Fix $m=10^5$, $H=10^{12}$ and $k=10^6$ throughout. Put $B=(1+1/m)p$, $x_u=(u-p)/\lambda$.
++We take $\ell>mH=10^{17}$ so that the interval $H<x\le\ell/m$
++has positive length. Further estimates require $p$ sufficiently
++large in terms of all three fixed parameters.
+ Include all primes from $p$ through $B$ (early), adjoining unused ones.
+ The late primes are the prime divisors above $B$. For large $p$ the
+ core $\C$ given by $0\le x_u\le7$ and the set $\W$ of early primes
+ with $x_u>H$ are disjoint subsets of the early primes.
+ 
+-Discard duplicate classes and pad the classes modulo each prime $u$
+-to $r$ distinct residues. Avoiding the enlarged family suffices. If
++Discard duplicate classes. For each prime $u$ under consideration,
++pad the classes of modulus \emph{exactly} $u$ to $r$ distinct residues.
++This is possible since the multiplicity bound applies to each complete
++modulus and $r<u$. Mixed moduli are unchanged. Avoiding the enlarged
++family suffices. If
+ $l_u$ is the largest exponent used, put $M_u=u^{l_u-1}$. Remove from
+ $\mathbb Z/u^{l_u}\mathbb Z$ the classes of pure power modulus $u^e$.
+ On the remaining domain use measure $1/(\lambda M_u)$ per point.
+@@ -190,6 +216,7 @@
+ For early $i$ let $T_i$ be the sum of the simple pair budgets
+ $t/a_j$ over all other early $j$, plus the charges \eqref{charge}
+ of all other boxes meeting $i$, including unary boxes.
++\newpage
+ \begin{lemma}\label{analytic}
+ For the fixed parameters above and all sufficiently large $p$,
+ \begin{enumerate}
+@@ -338,8 +365,10 @@
+ where $H_m-1\le\log m$ and $\log\rho\le\rho-1$. Since
+ $H_m-\log m\le\gamma+1/m$, the sum of \eqref{sum} and the late
+ contribution is at most $L+\gamma-1+38\cdot10^{-6}+o(1)$.
++The three errors are $18\cdot10^{-6}$ from \eqref{sum}, $10^{-5}$
++from the integral, and $1/m=10^{-5}$ from the harmonic sum.
+ Together with \eqref{domain} and the unary costs, this gives part 1,
+-as $d+38\cdot10^{-6}<\ep$.
++since $d+38\cdot10^{-6}=0.003038<0.0031=\ep$.
+ \end{proof}
+ 
+ \section{Deficits and a change of measure}
+@@ -371,15 +400,19 @@
+ The first inequality discards only nonnegative deficits of other boxes.
+ In particular $e_i(J)\ge0$ even if the ratio is below $a_i$.
+ 
+-For a good $K$ and a core $i\notin K$, let $A_i$ be the measure of
+-available extensions at $i$ on an assignment to $K$.
+-\begin{lemma}\label{change}
+-For every event $D$ on assignments to $K$,
++\begin{lemma}[Restoring a coordinate]\label{change}
++In the system of Section~2 assume the estimates of
++Lemma~\ref{analytic}. Let $K$ be good and $i\in\C\setminus K$.
++Write $A_i$ for the measure of available extensions at $i$ of an
++assignment to $K$. For every event $D$ on assignments to $K$,
+ \[
+  \E_{P_K}[\one_D A_i]\le48P_K(D)+0.003+e_i(K+i).
+ \]
+ \end{lemma}
+ \begin{proof}
++For $J=K+i$ the hypothesis of \eqref{deficit} is exactly that $K$
++is good. Thus $e_i(K+i)\ge0$ even if $K+i$ fails to be good.
++Lemma~\ref{analytic}(3) gives $q_i-U\le48$ and $V\le2.1\cdot10^{-6}$.
+ Use the sum $Y=\sum_{w\in K\cap\W}d_{iw}(X_w)$.
+ Each summand is bounded by $x_w^{-1/2}\le10^{-6}$ after the second
+ replacement. Also $\int d_{iw}\,\dd\mu_w\le t$. For $\theta=1000$,
+@@ -395,6 +428,8 @@
+ \end{align*}
+ The second line uses $e^z-1\le z+\tfrac12 z^2 e^{0.001}$ for
+ $0\le z\le0.001$ and $d_{iw}^2\le d_{iw}/\sqrt{x_w}$.
++Indeed $\theta^2 e^{0.001}V/2\le 1.05 e^{0.001}
++\le 1.05/(1-0.001)<1.052$ and $e^{1.052}<3$.
+ Since $(Y-U)_+\le e^{\theta(Y-U)}/\theta$, we have
+ $\E(Y-U)_+\le0.003$. The full sum of forbidden measures includes
+ $Y$, hence $A_i\le q_i-Y+O_i$. Consequently
+@@ -492,8 +527,13 @@
+  A=\sum_{z,y}\frac{t}{a_z a_y}\vol(L_{zy}),\qquad
+  B_*=\sum_{z,y}\frac{t}{a_z a_y}\int_{L_{zy}}(1-h_z(c))\,\dd\pi_{zy}.
+ \]
+-The mass before passing to $L_{zy}$ is at least $W^2-E-o(1)$ by
+-\eqref{D} and \eqref{deficit}, the diagonal costing $O(t)$.
++By \eqref{D} and \eqref{deficit}, the mass before passing to $L_{zy}$ satisfies
++\[
++ \sum_{z,y}\frac{t}{a_z a_y}\vol(E_{zy})
++ \ge W^2-\sum_{z\in G}\frac{t^2}{a_z^2}
++     -\sum_{z\in G}\frac{t}{a_z}\sum_{y\in G\setminus\{z\}}D_{zy}
++ \ge W^2-O(t)-E .
++\]
+ For each unordered pair the edges lost from \emph{both} directions
+ lie in a rectangle of measure at most $(2\cdot10^4 t)^2$ by Markov's
+ inequality at each end. After summation with the symmetric weights
+@@ -558,4 +598,120 @@
+ of the companion draft therefore does not apply. We have not obtained
+ a limiting second-order constant or a decision at any specific small
+ prime.
++
++\appendix
++\section{A finite inequality for weighted boxes}\label{app:finite}
++
++We isolate the comparison in Sections~6 and~7. Here we choose one
++direction for each forbidden pair by comparing the two endpoint costs.
++This avoids a cutoff. Theorem~\ref{th} does not use this appendix.
++
++Use the finite measures and boxes of Section~2 on a good set $S$.
++Fix a nonempty $G\subseteq S$ with $a_z\ge1$ on $G$. For every
++unordered pair in $G$ designate a collection of disjoint forbidden
++rectangles supported on that pair, with union $E_{zy}$ of volume at
++most $t>0$. The reverse relation is the transpose. Other boxes may
++have arbitrary supports in $S$. Define $D_{zy}$ as in Section~4,
++using these relations. For $z\in G$ use budget $t/a_y$ for the
++designated rectangles with each $y\in G-\{z\}$, and \eqref{charge}
++for all other boxes at $z$. Assume the sum is at most
++$q_z-a_z+\ep$ with $\ep\ge0$. Set $e_z(J)=R_z(J)-a_z+\ep$
++for $z\in J\subseteq S$. Then \eqref{D} and \eqref{deficit} hold
++with the pair sums restricted to $G$, by the same subtraction of
++the union measure.
++
++\begin{lemma}[Two-sided deletion]\label{finite}
++For each ordered pair of distinct $z,y\in G$, take $K=S-z-y$.
++Suppose there are constants $C,b,\kappa\ge0$ such that for each such
++pair and every event $D$ on $K$,
++\[
++ \E_{P_K}[\one_D A_y]\le C P_K(D)+b+e_y(K+y),
++ \qquad
++ \int g_{zy}\,\dd\mu_z\le\kappa t ,
++\]
++where $A_y$ is the measure of extensions from $K$ to $K+y$ and
++$g_{zy}$ counts all boxes as in Section~6. Define $W,E,F,Q$ by
++the sums in Section~5, and put
++\[
++ \Delta=\sum_{z\in G}(t/a_z)^2,\qquad
++ H_0=\tfrac12(W^2-\Delta-E)-E.
++\]
++Then
++\[
++ \frac{(H_0)_+^2}{(H_0)_++Q}
++ \le \left(\frac{\kappa\sqrt t}{2}+b+\ep\right)W^2+CF+E.
++\]
++\end{lemma}
++
++\begin{proof}
++For each $(c,c')\in E_{zy}$ choose the direction $z$ to $y$ if
++$g_{zy}(c)$ is the smaller cost, and the other direction if
++$g_{yz}(c')$ is smaller. Resolve ties in a fixed order. Write
++$L_{zy}$ for the part assigned to the first direction, using the
++corresponding convention for the reversed pair. Define $A,B_*$ as
++in Section~6 with these sets. By symmetry of the weights and the
++mass estimate preceding \eqref{lowerA},
++$A\ge (W^2-\Delta-E)/2$.
++
++Equation~\eqref{without} is unchanged. The argument for
++\eqref{restore}, using the assumed estimate on $K$, gives
++\[
++ 1-h_z(c)\le g_{zy}(c)+b+\ep+
++ \frac{C}{a_y}(1-h_z^{-y}(c))+1-\frac{a_y}{R_y(S-z)} .
++\]
++To bound the new first term, use $\min(u,v)\le\sqrt{uv}$ and
++Cauchy--Schwarz on the product of the two original measures. For
++each unordered pair,
++\[
++ \int_{E_{zy}}\min(g_{zy}(c),g_{yz}(c'))\,\dd\pi_{zy}
++ \le \sqrt{t\int g_{zy}\,\dd\mu_z\int g_{yz}\,\dd\mu_y}
++ \le \kappa t^{3/2}.
++\]
++The sum of $t/(a_z a_y)$ over unordered pairs is at most
++$W^2/(2t)$. Thus the new first term costs at most
++$\kappa\sqrt t\,W^2/2$. The other terms contribute at most
++$(b+\ep)W^2+CF+E$ by the two directed estimates in
++\eqref{upperB}. Finally \eqref{truncate} applies to any subrelations
++$L_{zy}\subseteq E_{zy}$. It gives $A'\ge (H_0)_+$ after truncation,
++since $A'\ge0$. Section~7 gives $B_*\ge (A')^2/(A'+Q)$, and the
++right side increases with $A'\ge0$.
++\end{proof}
++
++For example, one can always take $b=0$ and
++$C=\max_{y\in G}q_y$ by the pointwise bound on $A_y$. The point
++of Lemma~\ref{change} in the arithmetic application is that $C$ can
++stay bounded even when the domain masses grow. There the hypotheses
++hold with $C=48$, $b=0.003$ and $\kappa=2$. Indeed, for early pairs
++outside the designated collection the actual charges are bounded by
++the corresponding pair budgets, and Lemma~\ref{analytic}(2) controls
++the integrals of $g_{zy}$.
++
++\paragraph{Graph interpretation.}
++When the only constraints are forbidden pairs, an avoiding assignment
++is an independent transversal. For the density formulation see
++Csikv\'ari and Nagy \cite[Theorem~4.4 and Section~5]{cn}. Wang
++\cite[Theorems~1 and~2]{wang} treats complete bipartite graphs and
++gives counterexamples to uniform star optimality on other graphs.
++The lemma above concerns weighted incidences and extension probabilities.
++It does not assert optimality of a particular construction.
++
++\begin{thebibliography}{9}
++\raggedright
++\setlength{\itemsep}{3pt}
++\bibitem{bm} P. Balister and T. Walker Mackay.
++\emph{Multiple coverings of the integers by arithmetic progressions}.
++\arc{2611.36338}.
++\bibitem{cn} P. Csikv\'ari and Z. L. Nagy.
++\emph{The density Tur\'an problem}. \arc{1407.7873}.
++\bibitem{hn} R. D. Hough and P. P. Nielsen.
++\emph{Covering systems with restricted divisibility}. \arc{1703.02133}.
++\bibitem{kkl} J. Klein, D. Koukoulopoulos and S. Lemieux.
++\emph{On the $j$-th smallest modulus of a covering system with distinct moduli}.
++\arc{2212.01299}.
++\bibitem{wang} Y. Wang.
++\emph{The density Tur\'an problem for complete bipartite graphs and
++a counterexample to uniform star decomposition}. \arc{2612.23464}.
++\bibitem{ww} I. M. Wanless and D. R. Wood.
++\emph{A general framework for hypergraph colouring}. \arc{2008.00775}.
++\end{thebibliography}
+ \end{document}

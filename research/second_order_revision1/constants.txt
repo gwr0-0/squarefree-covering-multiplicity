@@ -1,0 +1,5 @@
+Integral, unary costs and exponential moment: PASS
+Upper comparison: 560037/1562500
+Lower comparison: 40401/90500
+Gap: 6221607/70703125
+PASS: fixed rational inequalities only

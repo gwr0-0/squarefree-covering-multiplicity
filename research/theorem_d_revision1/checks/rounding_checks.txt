@@ -1,0 +1,4 @@
+degree partitions: 3546 equality: 123
+mixed-exponent tests: 12 ordered tuples: 162669 conflicts: 156528 compatible with higher powers: 6012
+weight tuples: 625 largest reciprocal away from first: 400
+PASS: finite checks only

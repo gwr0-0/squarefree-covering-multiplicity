@@ -1,5 +1,9 @@
 # Frontier research code
 
+See the [2026-12-25 handoff](INDEX.md) for the newer papers, audit trail and independent review task. The entries below describe the earlier computational work.
+
+## Original computational material
+
 These directories are selected from the original workspace's `.oma/scratch/n7-r1/` tree. They preserve the most recent lines of attack for a fresh session. They are **not** part of the one-command checkpoint verifier.
 
 ## Contents

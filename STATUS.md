@@ -304,6 +304,10 @@ These results do **not** prove \(r^*_\infty(7)\ge6\), do **not** prove no genera
 
 At n=13 and root prime 7, the full compact base LP plus the six valid cuts has minimum objective 7 and a feasible point. Padding by zeros makes the base LP feasible for all larger \(n\). Hence the current linear base plus those six cuts cannot give an all-\(n\) Farkas obstruction. The reduced base LP has a fractional star with value 4, showing where integrality enters. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/forgoing_alln_theorem/REPORT.md`.
 
+## Related research archived on 2026-12-25
+
+The [research index](research/INDEX.md) records the separate rough-covering and transversal projects. The [latest draft](research/overlap_02815/PROOF.md) gives a written argument for the coefficient 0.2815 in the complete-graph pairwise model and exact finite counting checks. Independent review is pending. The squarefree claims S1–S10 and their hypotheses remain unchanged. The root manifest covers file integrity across both collections.
+
 ## Current headline
 
 \[
