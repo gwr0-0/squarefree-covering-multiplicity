@@ -8,20 +8,22 @@ It is proved that
 4\le r^*_\infty(7)\le5.
 \]
 
-By definition,
+By lifting and [S6d](STATUS.md#s6d),
 
 \[
 r^*_\infty(7)=4
 \iff
-\text{some 4-admissible squarefree cover exists at some }n\ge11.
+\text{some 4-admissible squarefree cover exists at some }n\ge13.
 \]
 
-The largest resolved finite value is \(r^*(10)=5\). A 4-admissible cover at any \(n\le10\) is impossible by the exact certificate S6.
+The largest resolved finite value is \(r^*_7(12)=5\). The [slice proof](artifacts/slice_n12/PROOF.md) excludes all 345 classes left by the [joint prefix reduction](artifacts/joint_prefix/PROOF.md) at dimension 12.
 
 ### Routes
 
-- **Find an explicit cover:** search general overlapping families at \(n\ge11\). Exact enumeration is required. Note that a cover at \(n=11,12,13,14,15\) cannot be a finite forgoing tree, since that subclass is excluded there by solver evidence. This makes a non-forgoing construction especially interesting.
-- **Prove nonexistence:** the scalar distortion method is numerically blocked from \(n=11\) onward. A new structural, integrality or higher-order inequality is needed that applies to arbitrary overlapping covers.
+- **Test dimension 13.** Recompute the comparison coefficients with \(q_{13}=49\) and start with all 326 filled \(xy,xz\) shapes. [Adding a separate final charge](artifacts/slice_n12/BUDGET.md#4-a-separate-issue-at-dimension-13) exhausts every old margin. Try retaining the allocations on both \(x4\) and \(x5\) and the common \(y,z\) patterns seen in each slice, or keep the entire fourth coordinate explicit.
+- **Construct a general cover** at \(n\ge13\) using the [slice formulation](artifacts/joint_prefix/PROOF.md#4-the-remaining-covering-problem). Choose shared boxes away from \(x\), then cover their complement in each slice using the four private boxes per projected direction split across slices. Verify any candidate by exact enumeration.
+- **Keep the shared positions in a slice proof.** [S6e](STATUS.md#s6e) gives integer budgets that pass every per-slice scalar test of the specified kind from dimension 20. A stronger test could measure which private lines can meet the same shared patterns across several early tail stages.
+- **Seek an all-dimension obstruction.** [S6c](STATUS.md#s6c) rules out a uniform upper bound using a fixed three-coordinate test of the stated kind for \(n\ge23\). Try choosing weights after seeing how boxes are placed, or proving a new comparison for the number of distinct forbidden values. A direct cap inside the existing convex comparison is unjustified.
 - **Forgoing subclass only:** extend the MILP exclusions past n=15. The n=16 model is large (about 1.7M rows, 5.5M columns, 14.7M nonzeros in the compact base model; peak memory historically above 6 GB). At n=16, only roots 0,1,3 had reported infeasibility; the remaining roots are unfinished. Even a complete n=16 exclusion would still leave \(n\ge17\) and all general covers open.
 - **All-\(n\) LP idea:** the reduced base LP is infeasible for many n=12 roots, but feasible at n=13 for root 7. The conjecture "a minimal counterexample uses all primes; add the allused constraint" is open. Existing cuts do not produce an all-\(n\) Farkas obstruction (S10).
 

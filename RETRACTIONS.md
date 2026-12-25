@@ -62,3 +62,48 @@ HSW-style bounded-multiplicity covering systems with prime powers or different p
 - A forgoing tree excluded by MILP is only a restricted subclass. General covers can cross and the verified \(p_1=5,n=8\) cover does contain crossing boxes.
 - A small numeric value of \(U_n(c)\) at one coordinate vector is not an infimum and not an all-\(n\) tail proof.
 - A finite enumeration without a tail certificate cannot prove an all-\(n\) statement.
+
+## 14. Direct extension of the weighted prefix tables
+
+The [dimension-11 argument](artifacts/weighted_prefix/PROOF.md) fixes all tail parameters before evaluating any Bernoulli bits. Prefix weights combine separately valid fibre inequalities. This gives no justification for the state-dependent recurrence in §1.
+
+Appending \(q_{12}=43,\ k_{12}=3,\ d_{12}=15\) to that schedule and retaining the same tables and deductions gives a case-0 gap lower bound divided by the new \(D\) of \(-3537712424548/5016886875\) `[verified]` by the coefficient formula in §3. The required strict positivity fails for this particular test. The stronger [slice proof](artifacts/slice_n12/PROOF.md) now excludes all general 4-covers at dimension 12.
+
+The [joint comparison](artifacts/joint_prefix/PROOF.md) uses new tables
+and preserves some shared choices. It excludes every filled \(xy,xz\)
+shape except case 0 at dimension 12. The existence of a surviving shape
+does not imply the existence of a cover.
+
+## 15. Limitation of fixed three-coordinate tests for larger tails
+
+[S6c](STATUS.md#s6c) gives a rigorous obstruction to bounding the uncapped
+matching-box cost uniformly over all tail placements for \(n\ge23\), in
+increasing tail order with tests chosen before seeing the placement.
+Its backwards inequalities lower bound the average cost of every fixed
+schedule. Using the statewise minima to certify noncoverage would repeat
+the error in Section 1. The limitation does not address tests chosen in
+response to a placement. Replacing the box count by a capped cost inside
+the existing convex comparison also needs a new justification.
+
+## 16. Projected integer budgets alone
+
+The three-slice reformulation is exact when it keeps the boxes and
+their placements. The [projected budget examples](artifacts/slice_n12/BUDGET.md)
+give a feasible integer allocation for a particular per-slice scalar
+test even at dimension 11, where no cover exists. From dimension 20
+an allocation passes all the uncapped, increasing-order per-slice
+scalar tests of the specified type for arbitrary fixed thresholds.
+The S6d proof retains line intersections, common pattern choices and
+the final integer allocation. Discarding the positions loses essential
+information.
+
+The dimension-12 shape restriction and its 345 residual classes
+cannot be imposed at dimension 13 without a fresh proof. Earlier
+open-status text in the dimension-11 and dimension-12 proof files
+is superseded by [S6d](STATUS.md#s6d).
+
+Adding a separately bounded thirteenth stage to the unchanged S6d
+inequalities loses all 994 certified margins. See the
+[exact comparison](artifacts/slice_n12/BUDGET.md#4-a-separate-issue-at-dimension-13)
+for the hypotheses. The result does not exclude new weights or a
+different joint analysis.

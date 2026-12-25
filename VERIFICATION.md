@@ -13,7 +13,7 @@ Environment: macOS arm64, Python 3.15.3, NumPy 2.5.5.
 Result:
 
 ```text
-[PASS] manifest integrity: 130 files
+[PASS] manifest integrity: 145 files
 [PASS] witness hash: artifacts/lns8/best_family8.json
 [PASS] witness hash: artifacts/lns8/best_family8.init8
 [PASS] witness hash: artifacts/p7r5n5/best_p7r5_n5_84.init
@@ -24,6 +24,13 @@ Result:
 [PASS] p=7 n=5 full-box exact verifier
 [PASS] exact rational U_10^(4) value
 [PASS] exact rational U_11^(4) value at best-found schedule
+[PASS] weighted prefix obstruction p=7 r=4 n=11
+[PASS] joint prefix restriction p=7 r=4 n=12
+[PASS] remaining yz and xyz restrictions p=7 r=4 n=12
+[PASS] fixed three-coordinate test limitation p=7 r=4 n>=23
+[PASS] slice line intersection bounds
+[PASS] general slice obstruction p=7 r=4 n=12
+[PASS] projected integer budget limitations
 [PASS] exact p=11 r=5 scalar value at n=27
 [PASS] current staircase certificate identities
 [PASS] parent staircase JSON readability (audit dependency; old envelope not used)
@@ -39,6 +46,12 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 - Independent NumPy enumeration sees no uncovered point in the 74,547,200-point free box and no uncovered point in the full 1,078,282,205-point box.
 - Pure-Python enumeration sees no uncovered point for the p=7,n=5 witness on its 16,128-point free box or its 323,323-point full box.
 - The reported exact rational values of \(U_{10}^{(4)}\) and \(U_{11}^{(4)}\) are reproduced with `fractions.Fraction`.
+- The weighted prefix check recomputes the exact tail coefficients, 225 degree pairs, three weight tables and the limitation of the direct dimension-12 extension. The mathematical reduction is in [the proof](artifacts/weighted_prefix/PROOF.md).
+- The [joint prefix check](artifacts/joint_prefix/PROOF.md) verifies 1,243 positive gaps covering 325 of 326 possible filled pair shapes at dimension 12. For the last shape 585 more tables reduce 458 placements of four \(yz\) lines up to symmetry to 345 cases.
+- The [slice obstruction](artifacts/slice_n12/PROOF.md) checks all 35,721 line triples at a fixed center and 994 strictly positive integer margins. It exhausts the 345 cases including all 15 final slice allocations. The smallest margin is 317387115305.
+- The [budget examples](artifacts/slice_n12/BUDGET.md) evaluate a fixed test at dimension 11 and lower bounds on per-slice scalar tests at dimension 20 with exact fractions.
+- The dimension-12 checker also compares all 994 relative margins with an exact lower bound for a separate added charge at dimension 13.
+- The [fixed test limitation](artifacts/joint_prefix/LIMIT.md) checks a rational lower bound above 1.000299 for an average of uncapped costs. This has no implication of coverage.
 - The p=11,r=5,n=27 certificate reproduces the exact value with sign LESS.
 - All 35 current staircase records satisfy exact sum equality and total below 1 when loaded from JSON; the older parent JSON still parses and satisfies its own identities, but its envelope is not current.
 

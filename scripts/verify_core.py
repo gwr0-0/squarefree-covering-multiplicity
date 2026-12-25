@@ -170,6 +170,80 @@ def main() -> None:
     ], "exact n=11")
 
     out = run(
+        "weighted prefix obstruction p=7 r=4 n=11",
+        [sys.executable, "artifacts/weighted_prefix/check_n11.py"],
+    )
+    need(out, [
+        "uniform cases=213/225 min gap=547191557",
+        "PASS weighted prefix p=7 r=4 n=11",
+    ], "weighted prefix n=11")
+
+    out = run(
+        "joint prefix restriction p=7 r=4 n=12",
+        [sys.executable, "artifacts/joint_prefix/check.py"],
+    )
+    need(out, [
+        "D H A B C overlap: 25084434375 599983000 10768117160 42200018620 26594870400 26242974100",
+        "tables by yz count: [309, 62, 213, 500, 159]",
+        "checked 1243 positive gaps, minimum 5*gap = 9376375",
+        "PASS n=12 remaining shape 11112222 out of 326",
+    ], "joint prefix n=12")
+
+    out = run(
+        "remaining yz and xyz restrictions p=7 r=4 n=12",
+        [sys.executable, "artifacts/joint_prefix/remaining.py"],
+    )
+    need(out, [
+        "yz = 0 bounds 2,3,4,5: [0, 0, 0, 1]",
+        "yz = 1 bounds 2,3,4,5: [0, 0, 0, 4]",
+        "yz = 2 bounds 2,3,4,5: [0, 0, 5, 17]",
+        "yz = 3 bounds 2,3,4,5: [0, 11, 44, 45]",
+        "yz = 4 bounds 2,3,4,5: [29, 116, 200, 113]",
+        "minimum 5*gap for xyz bounds = 294979277375",
+        "PASS n=12 b+c>=6 and at least two yz lines outside the 4 by 4 block",
+    ], "remaining prefix n=12")
+
+    out = run(
+        "fixed three-coordinate test limitation p=7 r=4 n>=23",
+        [sys.executable, "artifacts/joint_prefix/barrier.py"],
+    )
+    need(out, [
+        "1823208032222651581470379545179217963235549343588/"
+        "1822662365149260067455691230970759606715225390625",
+        "PASS method limitation n>=23 in increasing tail order",
+    ], "fixed test limitation")
+
+    out = run(
+        "slice line intersection bounds",
+        [sys.executable, "artifacts/slice_n12/geometry.py"],
+    )
+    need(out, ["PASS line intersection bounds: 35721 triples"], "line intersections")
+
+    out = run(
+        "general slice obstruction p=7 r=4 n=12",
+        [sys.executable, "artifacts/slice_n12/check.py"],
+    )
+    need(out, [
+        "Roots: 345 tables by depth: [325, 569, 79, 6, 15]",
+        "Final labelled cases before allocation: "
+        "[('1111222244454647', ((0, 4, 0), (0, 4, 1), (0, 4, 2), (0, 4, 3)))]",
+        "Strict integer margins: 994 minimum: 317387115305",
+        "PASS slice obstruction p=7 r=4 n=12",
+        "PASS n=13 append-only limitation: 18604230933359/887625152238825 "
+        "< 49322514848/948191619375",
+    ], "general slice obstruction")
+
+    out = run(
+        "projected integer budget limitations",
+        [sys.executable, "artifacts/slice_n12/budget.py"],
+    )
+    need(out, [
+        "fixed n=11 millionths rounded down: [1053545, 1012080, 1019563]",
+        "all fixed schedules n>=20 millionths rounded down: [1001295, 1007151, 1005968]",
+        "PASS projected integer budget examples",
+    ], "projected budget examples")
+
+    out = run(
         "exact p=11 r=5 scalar value at n=27",
         [sys.executable, "research/rstar11/exact_scalar_n27.py"],
     )

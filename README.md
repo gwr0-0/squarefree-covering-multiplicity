@@ -31,7 +31,7 @@ exists and is a finite nonnegative integer for each fixed \(p\). It is the criti
 | \(r^*(n)=3\) for every \(n\ge8\), and \(r^*_\infty(5)=3\) | `[proved]` from the two rows above |
 | \(p_1=7\): no 3-admissible cover for any \(n\); \(r^*_\infty(7)\ge4\) | `[proved]` with an exact directed-arithmetic certificate |
 | \(p_1=7,n=5\): explicit 5-admissible cover | `[verified]`, exact enumeration |
-| \(r^*(n)=5\) for \(5\le n\le10\), and \(4\le r^*_\infty(7)\le5\) | `[proved]` by the exact \(r=4,n\le10\) certificate |
+| \(r^*_7(n)=5\) for \(5\le n\le12\), and \(4\le r^*_\infty(7)\le5\) | `[proved]` by the [slice obstruction](artifacts/slice_n12/PROOF.md) with `[verified]` integer tables, the dimension-5 witness and [S4](STATUS.md#s4) |
 | \(r^*_\infty(p)\ge5\) for every prime \(p\ge11\); also \(5\le r^*_\infty(11)\le10\) | `[proved]` from the repaired shifted certificate and slicing |
 | For the listed primes from \(13\) through \(167\), \(r^*_\infty(p)\ge6,\dots,46\), and \(r^*_\infty(p)\ge46\) for all \(p\ge167\) | `[proved]` conditional on the scalar comparison plus exact certificate identities |
 | No finite 4-admissible *forgoing tree* with at most 15 split primes | `[computer-assisted]`, HiGHS status evidence, not an independent certificate |
@@ -43,7 +43,7 @@ The central open value is
 r^*_\infty(7)\in\{4,5\}.
 \]
 
-It is \(4\) exactly when a 4-admissible cover exists at some \(n\ge11\); otherwise it is \(5\). General covers and forgoing trees are different classes: excluding a forgoing tree does not exclude an arbitrary overlapping cover.
+It is \(4\) exactly when a 4-admissible cover exists at some \(n\ge13\). Otherwise it is \(5\). The forgoing-tree exclusions apply only to that subclass.
 
 ## Verify the checkpoint
 
@@ -63,7 +63,9 @@ The script checks:
 3. exact free-\(F\) and full-\(B_8\) coverage by independent NumPy enumerations;
 4. the \(p=7,n=5\) witness on its free and full boxes by pure Python enumeration;
 5. the exact rational values \(U^{(4)}_{10}=928138856/940355325<1\) and \(U^{(4)}_{11}=110644325768/105354624375>1\);
-6. the exact identities in both staircase certificate JSON files.
+6. the weighted prefix obstruction at \(p=7,r=4,n=11\) and the [dimension-12 reduction](artifacts/joint_prefix/PROOF.md) and [exclusion](artifacts/slice_n12/PROOF.md)
+7. the limitations of [fixed tests](artifacts/joint_prefix/LIMIT.md) and [projected integer budgets](artifacts/slice_n12/BUDGET.md)
+8. the scalar certificate at \(p=11,r=5,n=27\) and the exact identities in both staircase certificate JSON files.
 
 The full-box \(p=5\) check allocates a slab of roughly 215 million bytes (about 2.2 GB peak RSS on the checkpoint machine) and takes several seconds. The original heavy certificate generators are preserved under `artifacts/`, but are not run by `verify_core.py`.
 

@@ -4,7 +4,7 @@ Checkpoint date: 2026-12-24. This file is the authority for what the project cur
 
 ## Standing external input
 
-The proofs labelled `[proved]` below use the scalar independent-exponent comparison theorem (SCAL) of Dai–Li–Li–Yi for squarefree moduli. The relevant forms are stated in the proof reports. SCAL is a cited published theorem, not reproved inside this repository. All arithmetic certificates downstream of it are checked separately where indicated.
+The scalar certificates use the independent-exponent comparison theorem (SCAL) of Dai–Li–Li–Yi for squarefree moduli as an external input. The prefix and slice arguments in S6a–S6e use the finite comparison proved in S6a. All arithmetic certificates downstream of SCAL are checked separately where indicated.
 
 For the free-box normalization, removing at most \(r\) singleton boxes per coordinate leaves directions of size at least two and at most \(r\) boxes per direction. Put \(q_i=p_i-r\). The scalar inequality used is
 
@@ -106,9 +106,101 @@ r^*(n)=5\quad(5\le n\le10),\qquad
 4\le r^*_\infty(7)\le5.
 \]
 
-Moreover \(r^*_\infty(7)=4\) if and only if some 4-admissible cover exists at some \(n\ge11\).
+S6a and S6d strengthen the dimension threshold for a possible 4-cover to \(n\ge13\).
 
 At \(n=11\), the best schedule found gives \(U_{11}^{(4)}=110644325768/105354624375>1\). That is an exact value **at one schedule**, not a lower bound over all schedules. The reported near-minimum \(m_{11}\approx1.050208535\) is `[numerical]` and is not a theorem. Authoritative report: `artifacts/p7r4dist/FINDINGS.md`; original overview: `docs/originals/erdos7-p7r4-result.md`.
+
+<a id="s6a"></a>
+## S6a. General \(r=4\) obstruction at \(p=7,\ n=11\)
+
+**Status** is `[proved]` for the obstruction and `[verified]` for the exact inequalities.
+
+No 4-admissible family covers \(B_{11}(7)\), allowing arbitrary overlaps. The
+[proof](artifacts/weighted_prefix/PROOF.md) weights the remaining points of the
+\(3\times7\times9\) prefix and uses a common fixed distortion schedule on the
+last eight coordinates. It derives the required comparison directly. The
+[checker](artifacts/weighted_prefix/check_n11.py) handles 213 of 225 degree
+pairs with uniform weights and the remaining cases with three integer tables.
+The original scalar evaluation in S6 remains valid.
+
+By lifting and S5, \(r^*_7(n)=5\) for \(5\le n\le11\). S6d extends the
+conclusion through dimension 12.
+
+<a id="s6b"></a>
+## S6b. Necessary shape for a general 4-cover at \(p=7,\ n=12\)
+
+The [joint prefix argument](artifacts/joint_prefix/PROOF.md) is `[proved]`
+with [integer tables](artifacts/joint_prefix/weights.txt) `[verified]` by
+[check.py](artifacts/joint_prefix/check.py). In any free-box reduction
+write \(x,y,z\) for the coordinates of sizes \(3,7,9\). Up to relabelling,
+the two directions \(xy,xz\) must consist respectively of
+\[
+ (x=0,\ y=j)\quad(0\le j<4),\qquad (x=1,\ z=k)\quad(0\le k<4).
+\]
+Each of the first three full singleton directions must have four distinct
+values. The proof keeps the same prefix choices across two regimes of the
+comparison and excludes 325 of 326 filled shapes with 1,243 integer tables.
+
+In that labelling, let \(b\) count distinct \(yz\) lines and \(c\) count
+distinct \(xyz\) points missed by all three pair lists. Necessarily
+\(b+c\ge6\) and at least two \(yz\) lines have \(y\ge4\) or \(z\ge4\).
+The [additional check](artifacts/joint_prefix/remaining.py) verifies
+[585 integer tables](artifacts/joint_prefix/levels.txt) for these bounds.
+Of 458 classes with four \(yz\) lines, 345 pass this reduction. S6d
+excludes all 345. No such restriction is claimed in larger dimensions.
+
+<a id="s6c"></a>
+## S6c. Limitation of fixed three-coordinate tests
+
+For \(n\ge23\), with the first three coordinates explicit and the tail
+in increasing prime order, the uncapped matching-box cost of S6a cannot
+be bounded strictly below the total weight uniformly over all admissible
+tail placements by any one preselected nonnegative test, even with a
+different fixed schedule on each fibre. This also holds for fixed
+nonnegative combinations of tests. See the [proof](artifacts/joint_prefix/LIMIT.md)
+`[proved]` and the average cost lower bound \(>1.000299\) per unit
+weight `[verified]` by [barrier.py](artifacts/joint_prefix/barrier.py).
+This is a limitation on that proof method only. The placements used to
+test it give no existence result.
+
+<a id="s6d"></a>
+## S6d. General \(r=4\) obstruction at \(p=7,\ n=12\)
+
+**[proved]** No 4-admissible family covers \(B_{12}(7)\), allowing
+arbitrary overlaps. The [slice proof](artifacts/slice_n12/PROOF.md)
+retains common choices of the prefix planes and lines across the tail
+comparison. It uses S6b and the finite lemma in S6a.
+
+**[verified]** The [geometry check](artifacts/slice_n12/geometry.py)
+exhausts 35,721 triples of lines. The [integer checker](artifacts/slice_n12/check.py)
+verifies [994 tables](artifacts/slice_n12/tables.txt) and exhaustion of
+the 345 S6b cases. For the last remaining prefix the four \(x4\) boxes
+have 15 possible padded slice allocations, all excluded.
+
+By lifting and the S5 witness,
+\[
+ r_7^*(n)=5\quad(5\le n\le12).
+\]
+The first open dimension is 13. With S4 (using SCAL) and S5 the limiting
+bracket remains \(4\le r^*_\infty(7)\le5\).
+
+<a id="s6e"></a>
+## S6e. Limits of tests based only on slice counts
+
+**[proved]** The [projected budget examples](artifacts/slice_n12/BUDGET.md)
+show that one allocation passes the stated fixed per-slice scalar tests
+already at \(n=11\). For every \(n\ge20\) there is an integer allocation
+passing all the specified uncapped scalar tests on each slice, in
+increasing prime order with arbitrary fixed real thresholds chosen after
+seeing the counts. The [rational checks](artifacts/slice_n12/budget.py)
+are `[verified]`. These are limitations of the relaxation. They give no
+cover. S6d also uses where shared and private boxes meet.
+
+For the [direct extension to dimension 13](artifacts/slice_n12/BUDGET.md#4-a-separate-issue-at-dimension-13),
+keeping the S6d schedule, deductions and three-coordinate tables, every
+certified relative margin is below 0.021. The worst added uncapped cost
+under a separate uniform estimate is at least 0.052 per unit mass
+`[proved]` with exact fractions `[verified]`. This leaves new tests open.
 
 <a id="s7"></a>
 ## S7. Shifted \(r=4\) obstruction for primes at least 11
