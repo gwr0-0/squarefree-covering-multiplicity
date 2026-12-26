@@ -1,42 +1,42 @@
 # Status of claims
 
-Checkpoint date: 2026-12-24. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
+Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-26. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
 
 ## Standing external input
 
 The scalar certificates use the independent-exponent comparison theorem (SCAL) of Dai–Li–Li–Yi for squarefree moduli as an external input. The prefix and slice arguments in S6a–S6e use the finite comparison proved in S6a. All arithmetic certificates downstream of SCAL are checked separately where indicated.
 
-For the free-box normalization, removing at most \(r\) singleton boxes per coordinate leaves directions of size at least two and at most \(r\) boxes per direction. Put \(q_i=p_i-r\). The scalar inequality used is
+For the free-box normalization, removing at most $r$ singleton boxes per coordinate leaves directions of size at least two and at most $r$ boxes per direction. Put $q_i=p_i-r$. The scalar inequality used is
 
-\[
+$$
 1\le U_n^{(r)}(c):=\sum_{j=1}^n c_j\,
   \mathbb E\!\left[
   \left(\frac{r(2^{K_{j-1}}-1)}{q_j}-\delta_j\right)_+
   \right],
-\]
+$$
 
-where \(B_i\sim\mathrm{Bernoulli}(c_i/q_i)\) independently, \(K_{j-1}=B_1+\cdots+B_{j-1}\), \(\delta_j=1-1/c_j\), and \(1\le c_j\le q_j\).
+where $B_i\sim\mathrm{Bernoulli}(c_i/q_i)$ independently, $K_{j-1}=B_1+\cdots+B_{j-1}$, $\delta_j=1-1/c_j$, and $1\le c_j\le q_j$.
 
 <a id="s1"></a>
-## S1. All-\(n\) no-2 theorem
+## S1. All-$n$ no-2 theorem
 
 **Status:** `[proved]` using SCAL.
 
-For every \(n\) and all distinct odd primes \(p_1<\cdots<p_n\) with \(p_1\ge5\), no 2-admissible family covers \(B_n\). Equivalently,
+For every $n$ and all distinct odd primes $p_1<\cdots<p_n$ with $p_1\ge5$, no 2-admissible family covers $B_n$. Equivalently,
 
-\[
+$$
 r^*(n)\ge3\quad\text{for all }n,\qquad
 r^*_\infty(p)\ge3\quad\text{for all }p\ge5.
-\]
+$$
 
-The proof takes \(c=3/2\) and gives a uniformly bounded \(U_n<1\), with an analytic tail. Authoritative report: `docs/originals/erdos7-distortion-alln-result.md`. It was independently audited: PASS WITH CORRECTIONS; the final version incorporates the corrections.
+The proof takes $c=3/2$ and gives a uniformly bounded $U_n<1$, with an analytic tail. Authoritative report: `docs/originals/erdos7-distortion-alln-result.md`. It was independently audited: PASS WITH CORRECTIONS; the final version incorporates the corrections.
 
 <a id="s2"></a>
-## S2. Explicit \(p_1=5,n=8\) 3-cover
+## S2. Explicit $p_1=5,n=8$ 3-cover
 
 **Status:** `[verified]`, exact enumeration of every point.
 
-For primes \((5,7,11,13,17,19,23,29)\), the family has 255 directions with exactly 3 boxes each: 741 non-singleton boxes and 24 singleton boxes, 765 boxes total. On the free box of size \(|\!F\!|=74{,}547{,}200\), where singleton rows are removed, there are 0 holes, minimum coverage 1 and maximum 7. On the full box of size \(|\!B_8\!|=1{,}078{,}282{,}205\), there are 0 holes, minimum coverage 1 and maximum 8. The histogram sums and total point visits are checked by the verifier.
+For primes $(5,7,11,13,17,19,23,29)$, the family has 255 directions with exactly 3 boxes each: 741 non-singleton boxes and 24 singleton boxes, 765 boxes total. On the free box of size $|\!F\!|=74{,}547{,}200$, where singleton rows are removed, there are 0 holes, minimum coverage 1 and maximum 7. On the full box of size $|\!B_8\!|=1{,}078{,}282{,}205$, there are 0 holes, minimum coverage 1 and maximum 8. The histogram sums and total point visits are checked by the verifier.
 
 Canonical files:
 
@@ -46,127 +46,127 @@ Canonical files:
 Authoritative report: `docs/originals/erdos7-rstar3-equals3.md`. The JSON and full-box enumeration were independently audited in `artifacts/lns8/ref8zero/`.
 
 <a id="s3"></a>
-## S3. \(r^*_\infty(5)=3\)
+## S3. $r^*_\infty(5)=3$
 
-**Status:** `[proved + verified]`.
+**Status:** `[proved]` using SCAL and the `[verified]` witness in S2.
 
-Lifting the n=8 cover gives \(r^*(n)\le3\) for every \(n\ge8\). S1 gives the lower bound 3. Therefore
+Lifting the n=8 cover gives $r^*(n)\le3$ for every $n\ge8$. S1 gives the lower bound 3. Therefore
 
-\[
+$$
 r^*(n)=3\quad(n\ge8),\qquad r^*_\infty(5)=3.
-\]
+$$
 
 <a id="s4"></a>
-## S4. All-\(n\) no-3 theorem at \(p_1=7\)
+## S4. All-$n$ no-3 theorem at $p_1=7$
 
 **Status:** `[proved]` with an exact directed-arithmetic certificate.
 
-For primes starting at \(p=7\), no 3-admissible squarefree box cover exists for any \(n\). Hence \(r^*_\infty(7)\ge4\). The certificate uses a capped scalar schedule and evaluates
+For primes starting at $p=7$, no 3-admissible squarefree box cover exists for any $n$. Hence $r^*_\infty(7)\ge4$. The certificate uses a capped scalar schedule and evaluates
 
-\[
+$$
 U_N^{\text{upper}}+\text{truncation}^{\text{upper}}+\text{tail}^{\text{upper}}
   < 0.892335531282636\ldots < 1
-\]
+$$
 
-at \(N=200000\). The original certificate was independently audited: PASS WITH CORRECTIONS (documentary/justification corrections; value stands). Authoritative proof: `docs/originals/erdos7-p7alln-result.md` and `artifacts/p7cert/FINDINGS.md`.
+at $N=200000$. The original certificate was independently audited: PASS WITH CORRECTIONS (documentary/justification corrections; value stands). Authoritative proof: `docs/originals/erdos7-p7alln-result.md` and `artifacts/p7cert/FINDINGS.md`.
 
 <a id="s5"></a>
-## S5. Explicit \(p_1=7,n=5\) 5-cover
+## S5. Explicit $p_1=7,n=5$ 5-cover
 
 **Status:** `[verified]`, exact enumeration by independent pure-Python code.
 
-Primes are \((7,11,13,17,19)\). With \(q=p-5=(2,6,8,12,14)\), the 84 non-singleton boxes occupy 17 directions: 16 directions have 5 boxes and the mask-21 direction has 4. Adding the 25 singleton boxes gives 109 boxes on the full box of size \(323{,}323\). Both free and full checks have 0 holes; full maximum multiplicity is 5.
+Primes are $(7,11,13,17,19)$. With $q=p-5=(2,6,8,12,14)$, the 84 non-singleton boxes occupy 17 directions: 16 directions have 5 boxes and the mask-21 direction has 4. Adding the 25 singleton boxes gives 109 boxes on the full box of size $323{,}323$. Both free and full checks have 0 holes; full maximum multiplicity is 5.
 
 Canonical witness: `artifacts/p7r5n5/best_p7r5_n5_84.init`, SHA-256 `bf547594f49ec8cd51dde38f61e670ac7c00a1e2fe2148c49c26ba85c09ff68c`.
 
 Authoritative report: `docs/originals/erdos7-p7r5-cover-result.md`. The witness and enumerations are in `artifacts/p7r5n5/`.
 
 <a id="s6"></a>
-## S6. Exact \(r=4\) obstruction through \(n=10\), and the \(p=7\) bracket
+## S6. Exact $r=4$ obstruction through $n=10$, and the $p=7$ bracket
 
 **Status:** `[proved]` from SCAL plus exact rational computation; `[verified]` for the rational values.
 
-For \(q=(3,7,9,13,15,19,25,27,33,37)\) and the admissible schedule
+For $q=(3,7,9,13,15,19,25,27,33,37)$ and the admissible schedule
 
-\[
+$$
 c=(1,1,1,13/9,15/11,19/15,25/13,9/5,11/7,37/9),
-\]
+$$
 
 exact rational Poisson-binomial evaluation gives
 
-\[
+$$
 U_{10}^{(4)}(c)=\frac{928138856}{940355325}
   =0.9870086671758891\ldots<1.
-\]
+$$
 
-Therefore no 4-admissible cover exists at any \(n\le10\). Combined with S5,
+Therefore no 4-admissible cover exists at any $n\le10$. Combined with S5,
 
-\[
+$$
 r^*(n)=5\quad(5\le n\le10),\qquad
 4\le r^*_\infty(7)\le5.
-\]
+$$
 
-S6a and S6d strengthen the dimension threshold for a possible 4-cover to \(n\ge13\).
+S6a and S6d strengthen the dimension threshold for a possible 4-cover to $n\ge13$.
 
-At \(n=11\), the best schedule found gives \(U_{11}^{(4)}=110644325768/105354624375>1\). That is an exact value **at one schedule**, not a lower bound over all schedules. The reported near-minimum \(m_{11}\approx1.050208535\) is `[numerical]` and is not a theorem. Authoritative report: `artifacts/p7r4dist/FINDINGS.md`; original overview: `docs/originals/erdos7-p7r4-result.md`.
+At $n=11$, the best schedule found gives $U_{11}^{(4)}=110644325768/105354624375>1$. That is an exact value **at one schedule**, not a lower bound over all schedules. The reported near-minimum $m_{11}\approx1.050208535$ is `[numerical]` and is not a theorem. Authoritative report: `artifacts/p7r4dist/FINDINGS.md`; original overview: `docs/originals/erdos7-p7r4-result.md`.
 
 <a id="s6a"></a>
-## S6a. General \(r=4\) obstruction at \(p=7,\ n=11\)
+## S6a. General $r=4$ obstruction at $p=7,\ n=11$
 
 **Status** is `[proved]` for the obstruction and `[verified]` for the exact inequalities.
 
-No 4-admissible family covers \(B_{11}(7)\), allowing arbitrary overlaps. The
+No 4-admissible family covers $B_{11}(7)$, allowing arbitrary overlaps. The
 [proof](artifacts/weighted_prefix/PROOF.md) weights the remaining points of the
-\(3\times7\times9\) prefix and uses a common fixed distortion schedule on the
+$3\times7\times9$ prefix and uses a common fixed distortion schedule on the
 last eight coordinates. It derives the required comparison directly. The
 [checker](artifacts/weighted_prefix/check_n11.py) handles 213 of 225 degree
 pairs with uniform weights and the remaining cases with three integer tables.
 The original scalar evaluation in S6 remains valid.
 
-By lifting and S5, \(r^*_7(n)=5\) for \(5\le n\le11\). S6d extends the
+By lifting and S5, $r^*_7(n)=5$ for $5\le n\le11$. S6d extends the
 conclusion through dimension 12.
 
 <a id="s6b"></a>
-## S6b. Necessary shape for a general 4-cover at \(p=7,\ n=12\)
+## S6b. Necessary shape for a general 4-cover at $p=7,\ n=12$
 
 The [joint prefix argument](artifacts/joint_prefix/PROOF.md) is `[proved]`
 with [integer tables](artifacts/joint_prefix/weights.txt) `[verified]` by
 [check.py](artifacts/joint_prefix/check.py). In any free-box reduction
-write \(x,y,z\) for the coordinates of sizes \(3,7,9\). Up to relabelling,
-the two directions \(xy,xz\) must consist respectively of
-\[
+write $x,y,z$ for the coordinates of sizes $3,7,9$. Up to relabelling,
+the two directions $xy,xz$ must consist respectively of
+$$
  (x=0,\ y=j)\quad(0\le j<4),\qquad (x=1,\ z=k)\quad(0\le k<4).
-\]
+$$
 Each of the first three full singleton directions must have four distinct
 values. The proof keeps the same prefix choices across two regimes of the
 comparison and excludes 325 of 326 filled shapes with 1,243 integer tables.
 
-In that labelling, let \(b\) count distinct \(yz\) lines and \(c\) count
-distinct \(xyz\) points missed by all three pair lists. Necessarily
-\(b+c\ge6\) and at least two \(yz\) lines have \(y\ge4\) or \(z\ge4\).
+In that labelling, let $b$ count distinct $yz$ lines and $c$ count
+distinct $xyz$ points missed by all three pair lists. Necessarily
+$b+c\ge6$ and at least two $yz$ lines have $y\ge4$ or $z\ge4$.
 The [additional check](artifacts/joint_prefix/remaining.py) verifies
 [585 integer tables](artifacts/joint_prefix/levels.txt) for these bounds.
-Of 458 classes with four \(yz\) lines, 345 pass this reduction. S6d
+Of 458 classes with four $yz$ lines, 345 pass this reduction. S6d
 excludes all 345. No such restriction is claimed in larger dimensions.
 
 <a id="s6c"></a>
 ## S6c. Limitation of fixed three-coordinate tests
 
-For \(n\ge23\), with the first three coordinates explicit and the tail
+For $n\ge23$, with the first three coordinates explicit and the tail
 in increasing prime order, the uncapped matching-box cost of S6a cannot
 be bounded strictly below the total weight uniformly over all admissible
 tail placements by any one preselected nonnegative test, even with a
 different fixed schedule on each fibre. This also holds for fixed
 nonnegative combinations of tests. See the [proof](artifacts/joint_prefix/LIMIT.md)
-`[proved]` and the average cost lower bound \(>1.000299\) per unit
+`[proved]` and the average cost lower bound $>1.000299$ per unit
 weight `[verified]` by [barrier.py](artifacts/joint_prefix/barrier.py).
 This is a limitation on that proof method only. The placements used to
 test it give no existence result.
 
 <a id="s6d"></a>
-## S6d. General \(r=4\) obstruction at \(p=7,\ n=12\)
+## S6d. General $r=4$ obstruction at $p=7,\ n=12$
 
-**[proved]** No 4-admissible family covers \(B_{12}(7)\), allowing
+**[proved]** No 4-admissible family covers $B_{12}(7)$, allowing
 arbitrary overlaps. The [slice proof](artifacts/slice_n12/PROOF.md)
 retains common choices of the prefix planes and lines across the tail
 comparison. It uses S6b and the finite lemma in S6a.
@@ -174,22 +174,22 @@ comparison. It uses S6b and the finite lemma in S6a.
 **[verified]** The [geometry check](artifacts/slice_n12/geometry.py)
 exhausts 35,721 triples of lines. The [integer checker](artifacts/slice_n12/check.py)
 verifies [994 tables](artifacts/slice_n12/tables.txt) and exhaustion of
-the 345 S6b cases. For the last remaining prefix the four \(x4\) boxes
+the 345 S6b cases. For the last remaining prefix the four $x4$ boxes
 have 15 possible padded slice allocations, all excluded.
 
 By lifting and the S5 witness,
-\[
+$$
  r_7^*(n)=5\quad(5\le n\le12).
-\]
+$$
 The first open dimension is 13. With S4 (using SCAL) and S5 the limiting
-bracket remains \(4\le r^*_\infty(7)\le5\).
+bracket remains $4\le r^*_\infty(7)\le5$.
 
 <a id="s6e"></a>
 ## S6e. Limits of tests based only on slice counts
 
 **[proved]** The [projected budget examples](artifacts/slice_n12/BUDGET.md)
 show that one allocation passes the stated fixed per-slice scalar tests
-already at \(n=11\). For every \(n\ge20\) there is an integer allocation
+already at $n=11$. For every $n\ge20$ there is an integer allocation
 passing all the specified uncapped scalar tests on each slice, in
 increasing prime order with arbitrary fixed real thresholds chosen after
 seeing the counts. The [rational checks](artifacts/slice_n12/budget.py)
@@ -203,40 +203,40 @@ under a separate uniform estimate is at least 0.052 per unit mass
 `[proved]` with exact fractions `[verified]`. This leaves new tests open.
 
 <a id="s7"></a>
-## S7. Shifted \(r=4\) obstruction for primes at least 11
+## S7. Shifted $r=4$ obstruction for primes at least 11
 
 **Status:** `[proved]`, after repair, using SCAL and directed arithmetic.
 
 There is no 4-admissible cover when every coordinate prime is at least 11. The repaired certificate evaluates
 
-\[
+$$
 U_N^{\text{upper}}+\text{truncation}^{\text{upper}}+\text{tail}^{\text{upper}}
   <0.7770965548313518906<1
-\]
+$$
 
-at \(N=100000\), last prime \(1{,}299{,}791\), \(K_{\max}=80\). Hence
+at $N=100000$, last prime $1{,}299{,}791$, $K_{\max}=80$. Hence
 
-\[
+$$
 r^*_\infty(p)\ge5\quad\text{for every prime }p\ge11.
-\]
+$$
 
 The submitted version of this certificate had an incorrect Chernoff exponent and an invalid direction for the Abel boundary term; it was repaired without changing the intended theorem. The authoritative repaired proof and audit are `artifacts/smallprime_audit/AUDIT.md`; use `corrected_certificate.py`, not the older submitted formulas. The corollary is `docs/originals/erdos7-shifted-prime-corollary.md`.
 
-For the upper bound at \(p=11\), slicing the verified \(p=7\) 5-cover gives \(r^*_\infty(11)\le10\), so
+For the upper bound at $p=11$, slicing the verified $p=7$ 5-cover gives $r^*_\infty(11)\le10$, so
 
-\[
+$$
 5\le r^*_\infty(11)\le10.
-\]
+$$
 
-**Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through \(n=27\) gives
+**Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through $n=27$ gives
 
-\[
+$$
 U_{27}^{(5)}=\frac{9224808540600476000032135714485240785}
 {9241270098272022648973448437524848448}
 =0.9982186909919856\ldots<1.
-\]
+$$
 
-Therefore no 5-admissible cover exists for \(n\le27\) at primes starting 11. The certificate and script are `research/rstar11/scalar_n27_exact.json` and `exact_scalar_n27.py`; `FINDINGS.md` records the search. Numerical optimization indicates that the all-n r=5 scalar method crosses 1 at n=28, so this does not prove a lower bound of 6 for all n. The finite exact result is labelled `[proved]` from SCAL plus exact arithmetic; the crossing is `[numerical]`.
+Therefore no 5-admissible cover exists for $n\le27$ at primes starting 11. The certificate and script are `research/rstar11/scalar_n27_exact.json` and `exact_scalar_n27.py`; `FINDINGS.md` records the search. Numerical optimization indicates that the all-n r=5 scalar method crosses 1 at n=28, so this does not prove a lower bound of 6 for all n. The finite exact result is labelled `[proved]` from SCAL plus exact arithmetic; the crossing is `[numerical]`.
 
 <a id="s8"></a>
 ## S8. Certified prime staircase
@@ -245,7 +245,7 @@ Therefore no 5-admissible cover exists for \(n\le27\) at primes starting 11. The
 
 The latest envelope is in `artifacts/staircase_more/REPORT.md` and `artifacts/staircase_more/certificates2.json`. It has 35 certified record rows and implies:
 
-| primes \(p\ge\) | certified lower bound on \(r^*_\infty(p)\) |
+| primes $p\ge$ | certified lower bound on $r^*_\infty(p)$ |
 |---:|---:|
 | 13 | 6 |
 | 17 | 7 |
@@ -282,52 +282,54 @@ The latest envelope is in `artifacts/staircase_more/REPORT.md` and `artifacts/st
 | 163 | 45 |
 | 167 | 46 |
 
-Every row satisfies \(U_N^++\mathrm{trunc}^++\mathrm{tail}^+=T^+<1\) as an exact `Fraction`; the analytic tail is upper-bounded by directed arithmetic. `artifacts/staircase_more/audit_independent.py` audits the parent codes and selected rows, but it is not a substitute for re-running `verify_certificates2.py`. The earlier `artifacts/prime_staircase/` data is retained only because the independent audit script reads it; its older envelope is superseded and must not be cited. The transition at \(p=23\) is 10 (not the obsolete 9), and \(p=29\) gives 11.
+Every row satisfies $U_N^++\mathrm{trunc}^++\mathrm{tail}^+=T^+<1$ as an exact `Fraction`; the analytic tail is upper-bounded by directed arithmetic. `artifacts/staircase_more/audit_independent.py` audits the parent codes and selected rows, but it is not a substitute for re-running `verify_certificates2.py`. The earlier `artifacts/prime_staircase/` data is retained only because the independent audit script reads it; its older envelope is superseded and must not be cited. The transition at $p=23$ is 10 (not the obsolete 9), and $p=29$ gives 11.
 
 <a id="s9"></a>
 ## S9. Forgoing-tree exclusions
 
 **Status:** `[computer-assisted]`, solver-status evidence, not independent certificates.
 
-A finite rooted forgoing tree is a restricted recursive structure for an \(r\)-admissible cover. It does not represent every general cover. The excluded results concern **only** this subclass.
+A finite rooted forgoing tree is a restricted recursive structure for an $r$-admissible cover. It does not represent every general cover. The excluded results concern **only** this subclass.
 
 - No finite 4-admissible forgoing tree with at most 15 split primes. This combines all-n construction bounds with corrected MILP exclusions through n=15. See `docs/originals/erdos7-round74-forgoing-n15-result.md` and the round72/73 reports.
 - At n=16 (primes through 67), only root ranks 0, 1, 3 (primes 7, 11, 17) returned infeasible. Other roots were killed while their root LP was still running, or not attempted. n=16 is therefore open. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/n16_forgoing/REPORT.md`.
 - The earlier n=12–14 claims were initially affected by a saturation-encoding bug and were later rebuilt and rerun. Only the rebuilt results are cited. See `RETRACTIONS.md`.
 
-These results do **not** prove \(r^*_\infty(7)\ge6\), do **not** prove no general 4-cover, and do **not** affect the upper bound 5 from the explicit cover.
+These results do **not** prove $r^*_\infty(7)\ge6$, do **not** prove no general 4-cover, and do **not** affect the upper bound 5 from the explicit cover.
 
 <a id="s10"></a>
-## S10. All-\(n\) forgoing LP observation
+## S10. All-$n$ forgoing LP observation
 
-**Status:** `[proved]` for the stated LP feasibility observation; the proposed all-\(n\) conclusion remains `[open]`.
+**Status:** `[proved]` for the stated LP feasibility observation; the proposed all-$n$ conclusion remains `[open]`.
 
-At n=13 and root prime 7, the full compact base LP plus the six valid cuts has minimum objective 7 and a feasible point. Padding by zeros makes the base LP feasible for all larger \(n\). Hence the current linear base plus those six cuts cannot give an all-\(n\) Farkas obstruction. The reduced base LP has a fractional star with value 4, showing where integrality enters. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/forgoing_alln_theorem/REPORT.md`.
+At n=13 and root prime 7, the full compact base LP plus the six valid cuts has minimum objective 7 and a feasible point. Padding by zeros makes the base LP feasible for all larger $n$. Hence the current linear base plus those six cuts cannot give an all-$n$ Farkas obstruction. The reduced base LP has a fractional star with value 4, showing where integrality enters. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/forgoing_alln_theorem/REPORT.md`.
 
 ## Related research through 2026-12-26
 
-The [research index](research/INDEX.md) separates the rough-covering and transversal projects from S1–S10. The [0.2815 argument](research/overlap_02815_followup/revision/PROOF.md) for all \(n\ge2\) has a written proof [proved] and finite counting checks [verified]. The [review](research/overlap_02815_referee/REFEREE_REPORT.md) applies to the original draft. The [follow-up](research/overlap_02815_followup/REVIEW.md) clarifies the interval of convexity and corrects parts of the review.
+The [research index](research/INDEX.md) separates the rough-covering and transversal projects from S1–S10. The [0.2815 argument](research/overlap_02815_followup/revision/PROOF.md) for all $n\ge2$ has a written proof [proved] and finite counting checks [verified]. The [review](research/overlap_02815_referee/REFEREE_REPORT.md) applies to the original draft. The [follow-up](research/overlap_02815_followup/REVIEW.md) clarifies the interval of convexity and corrects parts of the review.
 
-The subsequent [17/60 draft](research/joint_slack/PROOF.md) for all \(n\ge2\) and [0.2835 draft](research/blocker_tails/APPLICATION.md) for \(n\ge23000\) await independent mathematical review.
+The subsequent [17/60 draft](research/joint_slack/PROOF.md) for all $n\ge2$ and [0.2835 draft](research/blocker_tails/APPLICATION.md) for $n\ge23000$ await independent mathematical review.
 
 <a id="transversal-counts"></a>
 ### Minimum counts and stability for independent transversals
 
-The [English manuscript](research/strong_blockers_revision3/transversals.tex) studies arbitrary finite independent probability spaces. Each forbidden pair relation has original product mass at most \(c/n\). Let \(Z\) be the probability of avoiding all forbidden pairs, \(F_n(c)=\inf Z^{1/n}\) over such systems, and \(h(c)=(1+\sqrt{1-2c})/2\).
+The [English manuscript, Revision 4](research/strong_blockers_revision4/output/pdf/transversals.pdf) studies arbitrary finite independent probability spaces. Each forbidden pair relation has original product mass at most $c/n$. Let $Z$ be the probability of avoiding all forbidden pairs, $F_n(c)=\inf Z^{1/n}$ over such systems, and $h(c)=(1+\sqrt{1-2c})/2$.
 
-- [proved] For each fixed \(0<c\le1/4\), \(F_n(c)\to h(c)\). A sequence attains this rate exactly when its distance \(d_n\) to balanced label systems tends to zero. After allowing atom splitting, the distance uses the sum of original product masses of symmetric differences divided by \(n\). Theorem 2 gives \(k_c d_n^3-r_n\le n^{-1}\log Z-\log h(c)\le4d_n+r_n\) with \(k_c>0\) and uniform \(r_n\to0\).
-- [proved] For fixed \(0<c\le1/2\), some system-dependent set of \(o(n)\) whole parts can be omitted so that the remaining avoidance probability is at least \(h(c)^n\exp(-o(n))\). This leaves full existence at the endpoint [open].
-- [proved] The transition at \(c_*=2e/(1+e)^2\) in Proposition 4 describes the balanced family. Section 8 requires a uniform positive recovery ratio for every admissible system and every subset at the chosen budget for all sufficiently large \(n\). With this input the limit and stability extend up to \(c_*\). For \(c_*<c<1/2\) the conditional conclusion is only \(\liminf F_n(c)>h(c)\). The self-contained proof of recovery ends at \(1/4\). Appendix B lists separate recovery results.
+- [proved] For each fixed $0<c\le1/4$, $F_n(c)\to h(c)$. A sequence attains this rate exactly when its distance $d_n$ to balanced label systems tends to zero. After allowing atom splitting, the distance uses the sum of original product masses of symmetric differences divided by $n$. Theorem 2 gives $k_c d_n^3-r_n\le n^{-1}\log Z-\log h(c)\le4d_n+r_n$ with $k_c>0$ and uniform $r_n\to0$.
+- [proved] For fixed $0<c\le1/2$, some system-dependent set of $o(n)$ whole parts can be omitted so that the remaining avoidance probability is at least $h(c)^n\exp(-o(n))$. This leaves full existence at the endpoint [open].
+- [proved] The transition at $c_*=2e/(1+e)^2$ in Proposition 4 describes the balanced family. Section 8 requires a uniform positive recovery ratio for every admissible system and every subset at the chosen budget for all sufficiently large $n$. With this input the limit and stability extend up to $c_*$. For $c_*<c<1/2$ the conditional conclusion is only $\liminf F_n(c)>h(c)$. The self-contained proof of recovery ends at $1/4$. Appendix B lists separate recovery results.
 
-The [independent AI-assisted review](research/strong_blockers_revision2_referee/README.md) covers [Revision 2](research/strong_blockers_revision2/README.md). [Revision 3](research/strong_blockers_revision3/RESPONSE.md) adds intermediate arguments and literature context without changing the statements. It has not had a separate review. Author checks are finite [verified]. The [literature review](research/strong_blockers_revision2_referee/LITERATURE_REVIEW.md) is [searched] and priority remains [open]. The root manifest checks file integrity only.
+**Extension with a separate input.** The [revised 0.2815 proof, Theorem 1](research/overlap_02815_followup/revision/PROOF.md) gives $Z(S)/Z(S-i)\ge1-2c\ge0.437$ for each $i\in S$, all $n\ge2$ and $0<c\le0.2815$. Taking $\alpha=0.437$ in §8 extends the limit and stability through $0.2815$, with $\alpha^{-2}$ in place of 4 in the upper bound for sufficiently large $n$. The separate 0.2835 draft is outside this claim.
 
-## Current headline
+**Version and review.** The [independent AI-assisted review of Revision 3](research/strong_blockers_revision3_referee/README.md) recommended minor revisions. [Revision 4](research/strong_blockers_revision4/RESPONSE.md) expands the proofs with the same numbered statements and has not been reviewed separately. The [author's follow-up](research/strong_blockers_revision3_followup/FOLLOWUP.md) corrects two gaps in the review's finite test coverage. The replacement checks are [verified] on their listed inputs. The [literature search](research/strong_blockers_revision3_referee/PUBLIC_LITERATURE_REVIEW.md) is [searched] and priority remains [open]. The root manifest checks file integrity only.
 
-\[
+## Squarefree summary
+
+$$
 \boxed{r^*_\infty(5)=3},\qquad
 \boxed{r^*_\infty(7)\in\{4,5\}},
 \qquad
 \boxed{r^*_\infty(11)\in[5,10]}.
-\]
+$$
 
-The official Erdős–Selfridge problem is still untouched.
+The official Erdős–Selfridge problem remains open.

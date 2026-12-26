@@ -1,13 +1,15 @@
 # Prompt for a fresh session
 
-Copy the text below into a new agent session opened in this repository:
+Copy the following text into a session opened in this repository.
 
----
+```text
+请用中文协作。先运行 pwd、git remote -v、git status --short --branch，确认工作目录为 squarefree-covering-multiplicity。不要转入旧的 open-math-agents 仓库。
 
-你正在接手一个 squarefree box-covering 研究项目，工作目录是当前仓库。请先按顺序阅读 `START_HERE.md`、`STATUS.md`、`OPEN_PROBLEMS.md` 和 `RETRACTIONS.md`，然后运行 `python3 scripts/verify_core.py` 验证当前 checkpoint。不要把它误认为官方 Erdős–Selfridge / Erdős #7 问题的解。
+遵守 AGENTS.md，依次阅读 START_HERE.md、STATUS.md、OPEN_PROBLEMS.md、RETRACTIONS.md 和所选方向的证明或证书，再运行 python3 scripts/verify_core.py，确认末行 CHECKPOINT VERIFICATION: PASS。核心验证检查档案完整性及指定的平方自由覆盖计算。研究稿另有复现入口。
 
-当前核心状态是：`r*_infty(5)=3`，`4 <= r*_infty(7) <= 5`，并且 `r*_infty(p) >= 5` for `p >= 11`。请从 `OPEN_PROBLEMS.md` 选择一个具体任务继续，优先考虑决定 `r*_infty(7)` 是 4 还是 5，或寻找/排除一个显式 4-admissible cover。严格遵守证据标签；求解器状态、数值优化和采样都不能说成已证明；每次新发现先做独立或精确验证，再更新状态文档。不要重新尝试 `RETRACTIONS.md` 中列出的无效路线。未经用户明确同意不要 commit、push 或公开仓库。
+按用户当前指定的方向工作。未指定时优先研究 r*_infty(7) 等于 4 还是 5。一般 4-覆盖排除至维数 12，维数 13 起开放。forgoing-tree 的求解器结果仅限该子类。显式覆盖须逐点精确验证。这里没有解决官方 Erdős–Selfridge 或 Erdős #7 问题。
 
----
+若研究独立横截集计数，先读 research/INDEX.md 和 research/strong_blockers_revision4/README.md，运行 python3 -B scripts/verify_research.py --counts。第三稿审查须与作者补查合读。区分论文的自足定理、依赖额外恢复比的推论和允许删部的结论。若研究大素因子覆盖，先看索引中的两份修订稿。全部登记程序用 python3 -B scripts/verify_research.py --all 重放。
 
-The user's working language is Chinese; keep the final response and status updates in Chinese unless asked otherwise.
+先简报验证结果和第一步，再直接工作。按 README.md 使用证据标签。原始报告、证书及旧稿原样保留，新实验和大日志放入 .work/。修改受跟踪文件前后都运行核心验证，更新清单前先确认新增文件已被 Git 跟踪。未经本次任务明确授权，不提交、不推送、不公开未发布材料。
+```

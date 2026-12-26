@@ -1,0 +1,5 @@
+assignments 3326940
+asymmetric 24
+subsets 48384
+systems 36
+BALANCED RATE CHECKS PASS

@@ -1,0 +1,2 @@
+Uniform systems 4913 with conflicts 4912 saturated pairs 0 comparisons 58956 strict losses 42432 min ratio 13/15
+Weighted systems 400 with conflicts 400 saturated pairs 368 comparisons 8800 strict losses 7400 min ratio 77/96

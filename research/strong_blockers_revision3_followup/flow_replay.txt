@@ -1,0 +1,2 @@
+Seeded total 360 nonzero distances 360 positive upper equalities 0
+Extreme total 64 nonzero distances 64 positive upper equalities 0

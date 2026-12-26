@@ -2,7 +2,7 @@
 
 Verified on 2026-12-24 in this repository, copied from the original workspace without changing the canonical witnesses.
 
-## Command
+## Original squarefree checkpoint
 
 ```sh
 python3 scripts/verify_core.py
@@ -45,9 +45,9 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 - The p=5,n=8 JSON is structurally consistent with the init8 representation under CRT.
 - Independent NumPy enumeration sees no uncovered point in the 74,547,200-point free box and no uncovered point in the full 1,078,282,205-point box.
 - Pure-Python enumeration sees no uncovered point for the p=7,n=5 witness on its 16,128-point free box or its 323,323-point full box.
-- The reported exact rational values of \(U_{10}^{(4)}\) and \(U_{11}^{(4)}\) are reproduced with `fractions.Fraction`.
+- The reported exact rational values of $U_{10}^{(4)}$ and $U_{11}^{(4)}$ are reproduced with `fractions.Fraction`.
 - The weighted prefix check recomputes the exact tail coefficients, 225 degree pairs, three weight tables and the limitation of the direct dimension-12 extension. The mathematical reduction is in [the proof](artifacts/weighted_prefix/PROOF.md).
-- The [joint prefix check](artifacts/joint_prefix/PROOF.md) verifies 1,243 positive gaps covering 325 of 326 possible filled pair shapes at dimension 12. For the last shape 585 more tables reduce 458 placements of four \(yz\) lines up to symmetry to 345 cases.
+- The [joint prefix check](artifacts/joint_prefix/PROOF.md) verifies 1,243 positive gaps covering 325 of 326 possible filled pair shapes at dimension 12. For the last shape 585 more tables reduce 458 placements of four $yz$ lines up to symmetry to 345 cases.
 - The [slice obstruction](artifacts/slice_n12/PROOF.md) checks all 35,721 line triples at a fixed center and 994 strictly positive integer margins. It exhausts the 345 cases including all 15 final slice allocations. The smallest margin is 317387115305.
 - The [budget examples](artifacts/slice_n12/BUDGET.md) evaluate a fixed test at dimension 11 and lower bounds on per-slice scalar tests at dimension 20 with exact fractions.
 - The dimension-12 checker also compares all 994 relative margins with an exact lower bound for a separate added charge at dimension 13.
@@ -59,15 +59,24 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 
 `artifacts/p7cert/final_check.py` and `artifacts/smallprime_audit/corrected_certificate.py` are the heavyweight analytic-tail computations. Their scripts, proof notes and original logs are preserved. They were not rerun by `verify_core.py` to keep the standard checkpoint check short. On the original machine the reported outputs were:
 
-- p=7,r=3: total upper \(0.892335531282636\ldots<1\);
-- shifted p>=11,r=4: repaired total upper \(0.7770965548313518905\ldots<1\).
+- p=7,r=3: total upper $0.892335531282636\ldots<1$;
+- shifted p>=11,r=4: repaired total upper $0.7770965548313518905\ldots<1$.
 
 If a new session needs to rely on these again from scratch, run those scripts in an isolated copy and compare their exact Fraction output to the logs, or write an independent verifier. Do not present this curated check as a full rerun of the analytic-tail proofs.
 
-## Research archive, 2026-12-26
+## Current verification commands
 
-The root manifest covers the research archive. The core verifier checks the archived bytes. Run `python3 -B scripts/verify_research.py` for the five programs in the revised 0.2815 package. Run `python3 -B scripts/verify_research.py --all` for all 21 packages, including both English counting manuscripts and the independent checks for Revision 2. The replay uses Python 3.11+ with assertions enabled and the standard library. It runs the independent counting verifier with `--verify independent_certificate.json` and never regenerates that certificate.
+Run from the repository root. Keep assertions enabled. The core verifier needs Python 3.11+ and NumPy. The research replays use the standard library.
 
-For the new paper alone run `python3 -B research/strong_blockers_revision3/verify.py` from the repository root. Replace `revision3` with `revision2` to check the reviewed text. Each command verifies 13 file digests and compares four program outputs byte for byte. The full replay also runs the two [review programs](research/strong_blockers_revision2_referee/README.md) in temporary directories. Some of their auxiliary comparisons involve floating-point logarithms, so inspect any platform differences before interpreting a mismatch.
+| Command | Scope |
+|---|---|
+| `python3 scripts/verify_core.py` | Checks the hashes in the root manifest and replays the squarefree tests above. The $p=11,n=27$ generator runs in a temporary directory. Its output JSON must match the archived certificate byte for byte. |
+| `python3 -B research/strong_blockers_revision4/verify.py` | Checks the exact set of 13 listed file digests and four finite program outputs in [Revision 4](research/strong_blockers_revision4/README.md). |
+| `python3 -B scripts/verify_research.py --counts` | Runs eight programs across Revision 4, the [Revision 3 review](research/strong_blockers_revision3_referee/README.md) and the [supplementary checks](research/strong_blockers_revision3_followup/FOLLOWUP.md). |
+| `python3 -B scripts/verify_research.py` | Preserves the original default of five programs in the revised 0.2815 package. |
+| `python3 -B scripts/verify_research.py --all` | Runs 66 registered programs across 24 packages, including all three archived English counting manuscripts, both rounds of review and the two large-prime manuscripts. |
+| `python3 scripts/update_manifest.py --check` | In a Git checkout, compares the root manifest with all tracked paths except the manifest itself and their working-tree bytes. Requires no write. |
 
-See [scope and review history](research/INDEX.md). The replay does not rebuild external Lean projects, rerun literature searches or establish general mathematical arguments. Original search tables preserve tab-separated empty fields. Historical research reports may refer to local files outside the archive.
+The [Revision 3 referee programs](research/strong_blockers_revision3_referee/README.md) are preserved for reproducibility. Read the [corrections](RETRACTIONS.md) before interpreting the historical output. The two follow-up programs verify 67,756 recovery comparisons and 424 matrix distances on finite inputs. The Revision 2 referee programs run in temporary directories. The independent counting verifier uses `--verify independent_certificate.json` and does not regenerate the certificate.
+
+The research replay compares expected outputs, including some numerical diagnostics. Investigate platform differences in floating-point output or seeded streams before interpreting a mismatch. Neither verifier builds external Lean projects, repeats literature searches or validates asymptotic arguments. See the [research index](research/INDEX.md) for proof and review history.

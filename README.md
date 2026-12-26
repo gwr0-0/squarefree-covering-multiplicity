@@ -1,55 +1,74 @@
-# Squarefree box covering: critical multiplicity
+# Squarefree coverings and independent transversals
 
-Research checkpoint, 2026-12-24. Public repository: <https://github.com/gwr0-0/squarefree-covering-multiplicity>. It is prepared for transfer to another machine and a fresh agent session.
+[中文研究索引](research/INDEX.md) · [Results and proofs](STATUS.md) · [Open problems](OPEN_PROBLEMS.md) · [Verification](VERIFICATION.md) · [Corrections](RETRACTIONS.md)
 
-This is **not** a solution of the official Erdős–Selfridge / Erdős #7 odd-covering problem. It studies a different, explicitly defined squarefree box-covering problem. Some conclusions use a cited scalar-comparison theorem; others are exact finite certificates or solver-assisted statements. See [STATUS.md](STATUS.md) for the exact support of every claim.
+How much repetition is needed to cover a product of residue spaces? How many choices survive if each pair of coordinates rules out only a small fraction of possibilities? This repository collects proofs, explicit constructions and reproducible checks for three related questions.
 
-The [research index](research/INDEX.md) links the related projects. In a separate pairwise model, [*Minimum counts and stability for independent transversals under pairwise density bounds*](research/strong_blockers_revision3/output/pdf/transversals.pdf) determines the limiting minimum avoidance probability on the exponential scale and characterizes near-minimizers for fixed \(0<c\le1/4\). See the [source and finite checks](research/strong_blockers_revision3/README.md) and the [AI-assisted review of Revision 2](research/strong_blockers_revision2_referee/README.md). Revision 3 incorporates minor revisions and has not been independently reviewed.
+| Question | Current result | Read first |
+|---|---|---|
+| Squarefree box covers | $r^*_\infty(5)=3$. At $p=7$ the answer is 4 or 5. Dimension 13 is the first open case for a 4-cover. | [Claim register](STATUS.md#s1) · [Dimension 12 proof](artifacts/slice_n12/PROOF.md) |
+| Independent transversals | Exact minimum exponential rate and stability under pairwise density bounds for fixed $0<c\le 1/4$. | [Revision 4 PDF](research/strong_blockers_revision4/output/pdf/transversals.pdf) · [Source and checks](research/strong_blockers_revision4/README.md) |
+| Coverings with large prime factors | Three models share the leading saving and bounds on its next term. | [Asymptotic bounds](research/theorem_d_revision1/output/pdf/rough_coverings.pdf) · [Strict improvement](research/second_order_revision1/output/pdf/two_sided.pdf) |
 
-## Mathematical object
+The official Erdős–Selfridge / Erdős #7 problem remains open. None of the results here settles it.
 
-For consecutive primes \(p_1<p_2<\cdots\) with \(p_1=p\), put
+## Squarefree box covers
 
-\[
-B_n(p)=\prod_{i=1}^n \mathbf Z/p_i\mathbf Z .
-\]
+Take the consecutive primes starting at $p_1=p$ and form
 
-A **box of direction** \(S\subseteq\{1,\dots,n\}\), \(S\ne\varnothing\), fixes the coordinates in \(S\) to specified residues and leaves the other coordinates free. A family is **\(r\)-admissible** if for each direction \(S\) it contains at most \(r\) boxes.
+$$
+B_n(p)=\prod_{i=1}^n \mathbf Z/p_i\mathbf Z.
+$$
 
-Let \(r^*_p(n)\) be the least \(r\) for which an \(r\)-admissible family covers \(B_n(p)\). Lifting a cover to larger \(n\) shows that \(r^*_p(n)\) is nonincreasing, so
+A box fixes one residue on each coordinate in a nonempty set $S$, its **direction**, and leaves all other coordinates free. An $r$-admissible family uses at most $r$ boxes per direction. Boxes may overlap. Write $r_p^*(n)$ for the least such $r$ that permits a cover. Every cover lifts to higher dimensions, so the integer sequence decreases weakly to $r^*_\infty(p)$.
 
-\[
-r^*_\infty(p):=\lim_{n\to\infty}r^*_p(n)
-\]
+| Starting prime | What is known | Evidence |
+|---|---|---|
+| 5 | $r_5^*(n)=3$ for $n\ge8$. The explicit cover has 765 boxes and covers all 1,078,282,205 points. | [Lower bound](STATUS.md#s1) · [Witness and enumeration](STATUS.md#s2) |
+| 7 | $r_7^*(n)=5$ for $5\le n\le12$ and $4\le r^*_\infty(7)\le5$. | [All-dimension lower bound](STATUS.md#s4) · [5-cover](STATUS.md#s5) · [Obstruction through 12](STATUS.md#s6d) |
+| 11 and above | $5\le r^*_\infty(11)\le10$. The lower bound 5 holds for all $p\ge11$ and reaches 46 for $p\ge167$. | [Repaired certificate](STATUS.md#s7) · [Prime staircase](STATUS.md#s8) |
 
-exists and is a finite nonnegative integer for each fixed \(p\). It is the critical direction multiplicity for covers supported on primes at least \(p\).
+The all-dimension lower bounds above use the [scalar comparison theorem (SCAL)](STATUS.md#standing-external-input). The finite slice proof retains shared box positions across slices. A single 4-cover at any $n\ge13$ would settle the [main open question](OPEN_PROBLEMS.md) at 4. Proving 5 requires excluding arbitrary overlapping covers in all remaining dimensions. [Solver exclusions through 15](STATUS.md#s9) apply only to forgoing trees. At 16 only root ranks 0, 1 and 3 have been excluded in that subclass.
 
-## Accepted checkpoint
+## Independent transversals
 
-| Statement | Evidence |
-|---|---|
-| No 2-admissible cover for any \(n\) when \(p_1\ge5\); hence \(r^*_\infty(p)\ge3\) | `[proved]`, analytic distortion argument; see [STATUS.md](STATUS.md#s1) |
-| \(p_1=5,n=8\): explicit 3-admissible cover; exact free-box and full-box checks have zero holes | `[verified]`, exact enumeration |
-| \(r^*(n)=3\) for every \(n\ge8\), and \(r^*_\infty(5)=3\) | `[proved]` from the two rows above |
-| \(p_1=7\): no 3-admissible cover for any \(n\); \(r^*_\infty(7)\ge4\) | `[proved]` with an exact directed-arithmetic certificate |
-| \(p_1=7,n=5\): explicit 5-admissible cover | `[verified]`, exact enumeration |
-| \(r^*_7(n)=5\) for \(5\le n\le12\), and \(4\le r^*_\infty(7)\le5\) | `[proved]` by the [slice obstruction](artifacts/slice_n12/PROOF.md) with `[verified]` integer tables, the dimension-5 witness and [S4](STATUS.md#s4) |
-| \(r^*_\infty(p)\ge5\) for every prime \(p\ge11\); also \(5\le r^*_\infty(11)\le10\) | `[proved]` from the repaired shifted certificate and slicing |
-| For the listed primes from \(13\) through \(167\), \(r^*_\infty(p)\ge6,\dots,46\), and \(r^*_\infty(p)\ge46\) for all \(p\ge167\) | `[proved]` conditional on the scalar comparison plus exact certificate identities |
-| No finite 4-admissible *forgoing tree* with at most 15 split primes | `[computer-assisted]`, HiGHS status evidence, not an independent certificate |
-| n=16 forgoing-tree search is partial: only root ranks 0, 1, 3 excluded | `[computer-assisted]` |
+**[Minimum counts and stability for independent transversals under pairwise density bounds](research/strong_blockers_revision4/output/pdf/transversals.pdf)** · [LaTeX](research/strong_blockers_revision4/transversals.tex) · [Review and corrections](research/strong_blockers_revision3_referee/README.md) · [Revision notes](research/strong_blockers_revision4/RESPONSE.md)
 
-The central open value is
+Choose one value independently from each of $n$ finite probability spaces. On each pair of parts, the forbidden pairs have product probability at most $c/n$. Let $Z$ be the probability of avoiding every conflict. For fixed $0<c\le1/4$ the paper proves
 
-\[
-r^*_\infty(7)\in\{4,5\}.
-\]
+$$
+\lim_{n\to\infty}\inf Z^{1/n}=h(c)=\frac{1+\sqrt{1-2c}}{2},
+$$
 
-It is \(4\) exactly when a 4-admissible cover exists at some \(n\ge13\). Otherwise it is \(5\). The forgoing-tree exclusions apply only to that subclass.
+where the infimum ranges over all admissible systems of size $n$. For example, at $c=1/4$ and with $q$ equally likely choices per part, the guarantee is at least $(q(2+\sqrt2)/4)^n\exp(-o(n))$ independent transversals.
 
-## Verify the checkpoint
+The paper characterizes sequences attaining this rate by their distance to balanced label systems. The result up to $c=1/2$ permits omitting $o(n)$ whole parts. Full existence at that endpoint remains open. See [theorem ranges and the separate recovery estimate](STATUS.md#transversal-counts).
 
-Python 3.11 or newer and NumPy are required for the exact finite-cover checks.
+Revision 4 incorporates the independent AI-assisted review of Revision 3. Revision 4 has not received a separate review. The manuscripts have not undergone human journal peer review.
+
+## Coverings with large prime factors
+
+Let $R(p)$ be the smallest possible cap on repetitions of each modulus in a covering by congruences with moduli greater than one and all prime factors at least $p$. Consider unrestricted moduli, squarefree moduli, or just primes in $[p,2p]$ and products of two distinct such primes. For each model set $D_R=(p-R(p))/(p/\log p)-\log\log p$. The [first paper](research/theorem_d_revision1/README.md) and [follow-up](research/second_order_revision1/README.md) give
+
+$$
+\gamma-1\le\liminf D_R\le\limsup D_R\le\gamma-0.003.
+$$
+
+Existence and equality of these limits remain open. These asymptotic estimates do not determine the fixed-prime value at 7.
+
+## Reproduce the checks
+
+Run from the repository root with Python 3.11 or newer and assertions enabled. The research programs use the standard library.
+
+```sh
+python3 -B research/strong_blockers_revision4/verify.py
+python3 -B scripts/verify_research.py --counts
+python3 -B scripts/verify_research.py --all
+```
+
+The first command checks the paper alone. The second adds the third-draft review programs and [supplementary tests](research/strong_blockers_revision3_followup/FOLLOWUP.md). The third replays the registered research archive. Finite checks do not establish the asymptotic proofs.
+
+The squarefree checkpoint also needs NumPy. Allow about 2.2 GB of peak memory for the full enumeration on the original test machine.
 
 ```sh
 python3 -m venv .venv
@@ -58,47 +77,21 @@ python3 -m pip install -r requirements.txt
 python3 scripts/verify_core.py
 ```
 
-The script checks:
+Expect `CHECKPOINT VERIFICATION: PASS`. The [verification record](VERIFICATION.md) lists the tests and the heavy analytic-tail computations omitted from the routine replay.
 
-1. SHA-256 hashes of the two canonical witnesses;
-2. structural/CRT consistency of the \(p=5,n=8\) JSON witness;
-3. exact free-\(F\) and full-\(B_8\) coverage by independent NumPy enumerations;
-4. the \(p=7,n=5\) witness on its free and full boxes by pure Python enumeration;
-5. the exact rational values \(U^{(4)}_{10}=928138856/940355325<1\) and \(U^{(4)}_{11}=110644325768/105354624375>1\);
-6. the weighted prefix obstruction at \(p=7,r=4,n=11\) and the [dimension-12 reduction](artifacts/joint_prefix/PROOF.md) and [exclusion](artifacts/slice_n12/PROOF.md)
-7. the limitations of [fixed tests](artifacts/joint_prefix/LIMIT.md) and [projected integer budgets](artifacts/slice_n12/BUDGET.md)
-8. the scalar certificate at \(p=11,r=5,n=27\) and the exact identities in both staircase certificate JSON files.
+## Evidence and archive
 
-The full-box \(p=5\) check allocates a slab of roughly 215 million bytes (about 2.2 GB peak RSS on the checkpoint machine) and takes several seconds. The original heavy certificate generators are preserved under `artifacts/`, but are not run by `verify_core.py`.
+| Label | Meaning |
+|---|---|
+| `[proved]` | Written proof, with any external assumptions stated |
+| `[verified]` | Reproducible exact finite calculation |
+| `[computer-assisted]` | Solver status or computation without independent verification |
+| `[searched]` | Heuristic search or literature search within the reported scope |
+| `[numerical]` | Floating-point evidence |
+| `[open]` | Unsettled question |
 
-## Layout
+[Artifacts](artifacts/) contain witnesses and certificates. [Historical reports](docs/originals/) retain their original claims. Use [STATUS.md](STATUS.md) and [RETRACTIONS.md](RETRACTIONS.md) for the current interpretation. [The research index](research/INDEX.md) separates manuscripts, reviews and earlier drafts. [MANIFEST.sha256](MANIFEST.sha256) records file integrity.
 
-```text
-README.md                    this overview
-START_HERE.md                first read for a new session
-NEW_SESSION_PROMPT.md        paste into a fresh session
-STATUS.md                    claim-by-claim status and proof pointers
-OPEN_PROBLEMS.md             unfinished questions and viable routes
-RETRACTIONS.md               invalid or superseded claims: do not resurrect
-TRANSFER.md                  moving to another machine; raw-data boundary
-AGENTS.md                    working rules for an AI agent
-artifacts/                   small witnesses, verifiers, exact certificates
-docs/originals/              selected contemporaneous reports, verbatim
-research/                    related drafts, reviews, literature and selected solver code
-scripts/verify_core.py       one-command checkpoint verifier
-scripts/verify_research.py   separate replay of archived research checks
-MANIFEST.sha256              hashes for the curated files
-```
+[New session](START_HERE.md) · [Environment](ENVIRONMENT.md) · [Transfer and archive scope](TRANSFER.md)
 
-The 1.7 GB original scratch tree and the full run history are **not** in this repository. [TRANSFER.md](TRANSFER.md) explains what remains local and how to archive it separately.
-
-## Labels
-
-- `[proved]`: a written proof is present, possibly using a stated cited theorem.
-- `[verified]`: reproducible exact finite computation with the witness in this repository.
-- `[computer-assisted]`: depends on a solver run/status or a non-independent computation.
-- `[searched]`: heuristic search only.
-- `[numerical]`: floating-point evidence only; never a proof.
-- `[open]`: not settled.
-
-No license has been selected yet. Public visibility is not a license; choose one before inviting reuse. This is a working research checkpoint, not a peer-reviewed publication.
+No license has been selected.

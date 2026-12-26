@@ -4,15 +4,15 @@ This file exists to prevent a fresh session from trusting superseded claims that
 
 ## 1. State-dependent scalar DP: invalid
 
-An earlier DP allowed \(c_j\) to depend on \(K\) or on the current state. It produced a value below 1 at \(n=11\), but the known verified \(p_1=5,n=8\) 3-admissible cover gives a counterexample to that purported implication: an exact DP evaluation gives about \(0.999676<1\) even though a cover exists. Four coordinates were permuted in that test; static scalar comparison does not justify state-dependent coefficients. Use only a fixed coordinate schedule \(c_i\) (or another proved theorem).
+An earlier DP allowed $c_j$ to depend on $K$ or on the current state. It produced a value below 1 at $n=11$, but the known verified $p_1=5,n=8$ 3-admissible cover gives a counterexample to that purported implication: an exact DP evaluation gives about $0.999676<1$ even though a cover exists. Four coordinates were permuted in that test; static scalar comparison does not justify state-dependent coefficients. Use only a fixed coordinate schedule $c_i$ (or another proved theorem).
 
 ## 2. Reordering/allocation bounds: invalid
 
-Several earlier "forced distribution" bounds were computed by rearranging \(q_i,c_i\) bounds as though the allocations could be permuted independently. The bound is attached to a coordinate; reordering changes the problem. Claims such as all 55 pairs being forced, or aggregate lower bounds from those tables, were withdrawn. The explicit examples \((3,4,4)\) through \((4,4,4)\) also show why early triple allocations cannot be forced.
+Several earlier "forced distribution" bounds were computed by rearranging $q_i,c_i$ bounds as though the allocations could be permuted independently. The bound is attached to a coordinate; reordering changes the problem. Claims such as all 55 pairs being forced, or aggregate lower bounds from those tables, were withdrawn. The explicit examples $(3,4,4)$ through $(4,4,4)$ also show why early triple allocations cannot be forced.
 
 ## 3. Early Shearer calculations: retracted
 
-Old Shearer recursion values (including Q9/Q10 positive and Q11 slightly negative) omitted the unused-coordinate option. The correct symmetric calculation at \(n=11\) is negative and already fails at \(n=7\); earlier positive claims and downstream "bounds" are void.
+Old Shearer recursion values (including Q9/Q10 positive and Q11 slightly negative) omitted the unused-coordinate option. The correct symmetric calculation at $n=11$ is negative and already fails at $n=7$; earlier positive claims and downstream "bounds" are void.
 
 ## 4. Weighted/asymmetric Shearer, LLL, and low-order inequalities: no result
 
@@ -20,25 +20,25 @@ Weighted Shearer/LLL variants tested did not give a solution; uniform dependency
 
 ## 5. Uniform-density forcing: invalid
 
-The distortion measure is not the uniform counting measure. An explicit singleton-direction configuration covers \(4/15\) of the uniform box while the distortion quantity is 0. Therefore any inference that a positive uniform density forces distortion coverage is false. Any bound for \(n\le24\) derived only from uniform-density forcing is withdrawn.
+The distortion measure is not the uniform counting measure. An explicit singleton-direction configuration covers $4/15$ of the uniform box while the distortion quantity is 0. Therefore any inference that a positive uniform density forces distortion coverage is false. Any bound for $n\le24$ derived only from uniform-density forcing is withdrawn.
 
 ## 6. Other scalar variants: no all-n obstruction shown
 
 Permuted schedules, hybrid singleton-removal variants, full-box non-normalized variants, KKL moment criteria and global second-moment estimates tested so far gave values above 1 at the critical range. These are `[numerical]` or `[searched]` negative results, not proofs that no such method can work.
 
-## 7. Initial shifted \(r=4,p\ge11\) certificate: repaired
+## 7. Initial shifted $r=4,p\ge11$ certificate: repaired
 
 The first submitted certificate for no 4-cover with all primes at least 11 had:
 
-- a wrong Chernoff exponent \(\alpha\): it used (7/3)(2^{3/2}-1) instead of (7/3)(2^{1+3/2}-1)= (28√2-7)/3;
-- an invalid use of an upper bound on \(\pi(P_0)\) inside a negative Abel boundary term;
-- a needlessly loose product bound \(P_N\).
+- a wrong Chernoff exponent $\alpha$: it used (7/3)(2^{3/2}-1) instead of (7/3)(2^{1+3/2}-1)= (28√2-7)/3;
+- an invalid use of an upper bound on $\pi(P_0)$ inside a negative Abel boundary term;
+- a needlessly loose product bound $P_N$.
 
-With only the exponent repaired, the claimed total exceeds 10. The correct replacement uses the repaired exponent, drops the negative boundary term, and uses the exact schedule product. The repaired total is \(0.7770965548\ldots<1\). Cite only `artifacts/smallprime_audit/AUDIT.md` and `corrected_certificate.py`.
+With only the exponent repaired, the claimed total exceeds 10. The correct replacement uses the repaired exponent, drops the negative boundary term, and uses the exact schedule product. The repaired total is $0.7770965548\ldots<1$. Cite only `artifacts/smallprime_audit/AUDIT.md` and `corrected_certificate.py`.
 
 ## 8. Saturation MILP encoding bug: initial claims retracted
 
-An initial saturation encoding duplicated each \(b[D]\) coefficient once per prime \(p\in D\), effectively giving \(4|D|b[D]\) instead of the intended coefficient. Initial n=12–14 infeasibility claims made with that model were retracted and the models rebuilt. Only the later rebuilt runs summarized in `STATUS.md` are current, and they remain `[computer-assisted]`.
+An initial saturation encoding duplicated each $b[D]$ coefficient once per prime $p\in D$, effectively giving $4|D|b[D]$ instead of the intended coefficient. Initial n=12–14 infeasibility claims made with that model were retracted and the models rebuilt. Only the later rebuilt runs summarized in `STATUS.md` are current, and they remain `[computer-assisted]`.
 
 ## 9. SAT/CEGIS false positives: corrected
 
@@ -46,38 +46,38 @@ An earlier SAT/CEGIS search used an exactly-one encoding incorrectly and produce
 
 ## 10. Old prime-staircase envelope: superseded
 
-The initial `artifacts/prime_staircase` certificate has an older, weaker envelope and contains a numerical-search mislabelling at the \(r=9,p=23\) row. The improved `artifacts/staircase_more` certificate gives the current bounds, for example 10 (not 9) at \(p\ge23\) and 11 at \(p\ge29\). Keep the old JSON only because the independent audit script reads it; never cite its envelope.
+The initial `artifacts/prime_staircase` certificate has an older, weaker envelope and contains a numerical-search mislabelling at the $r=9,p=23$ row. The improved `artifacts/staircase_more` certificate gives the current bounds, for example 10 (not 9) at $p\ge23$ and 11 at $p\ge29$. Keep the old JSON only because the independent audit script reads it; never cite its envelope.
 
 ## 11. Numerical optimizer values are not lower bounds
 
-The statement \(m_{11}\approx1.050208535>1\) is the best value found by multistart optimization and snapping. It is `[numerical]`; it is not a proof that every schedule has \(U_{11}>1\). The exact value at one schedule is verifiable but does not certify optimality.
+The statement $m_{11}\approx1.050208535>1$ is the best value found by multistart optimization and snapping. It is `[numerical]`; it is not a proof that every schedule has $U_{11}>1$. The exact value at one schedule is verifiable but does not certify optimality.
 
 ## 12. Adjacent covering-system results do not apply automatically
 
-HSW-style bounded-multiplicity covering systems with prime powers or different prime sets are not this squarefree model. For example, results using modulus set \(\{3,5\}\) or odd covering with \(t_7\le4\) do not yield covers or obstructions here. Do not import them without checking every modulus and assumption.
+HSW-style bounded-multiplicity covering systems with prime powers or different prime sets are not this squarefree model. For example, results using modulus set $\{3,5\}$ or odd covering with $t_7\le4$ do not yield covers or obstructions here. Do not import them without checking every modulus and assumption.
 
 ## 13. Generalization traps
 
-- A cover of \(B_n\) for one prime set is not automatically a cover for a different set of primes; relabelling/slicing needs an explicit argument.
-- A forgoing tree excluded by MILP is only a restricted subclass. General covers can cross and the verified \(p_1=5,n=8\) cover does contain crossing boxes.
-- A small numeric value of \(U_n(c)\) at one coordinate vector is not an infimum and not an all-\(n\) tail proof.
-- A finite enumeration without a tail certificate cannot prove an all-\(n\) statement.
+- A cover of $B_n$ for one prime set is not automatically a cover for a different set of primes; relabelling/slicing needs an explicit argument.
+- A forgoing tree excluded by MILP is only a restricted subclass. General covers can cross and the verified $p_1=5,n=8$ cover does contain crossing boxes.
+- A small numeric value of $U_n(c)$ at one coordinate vector is not an infimum and not an all-$n$ tail proof.
+- A finite enumeration without a tail certificate cannot prove an all-$n$ statement.
 
 ## 14. Direct extension of the weighted prefix tables
 
 The [dimension-11 argument](artifacts/weighted_prefix/PROOF.md) fixes all tail parameters before evaluating any Bernoulli bits. Prefix weights combine separately valid fibre inequalities. This gives no justification for the state-dependent recurrence in §1.
 
-Appending \(q_{12}=43,\ k_{12}=3,\ d_{12}=15\) to that schedule and retaining the same tables and deductions gives a case-0 gap lower bound divided by the new \(D\) of \(-3537712424548/5016886875\) `[verified]` by the coefficient formula in §3. The required strict positivity fails for this particular test. The stronger [slice proof](artifacts/slice_n12/PROOF.md) now excludes all general 4-covers at dimension 12.
+Appending $q_{12}=43,\ k_{12}=3,\ d_{12}=15$ to that schedule and retaining the same tables and deductions gives a case-0 gap lower bound divided by the new $D$ of $-3537712424548/5016886875$ `[verified]` by the coefficient formula in §3. The required strict positivity fails for this particular test. The stronger [slice proof](artifacts/slice_n12/PROOF.md) now excludes all general 4-covers at dimension 12.
 
 The [joint comparison](artifacts/joint_prefix/PROOF.md) uses new tables
-and preserves some shared choices. It excludes every filled \(xy,xz\)
+and preserves some shared choices. It excludes every filled $xy,xz$
 shape except case 0 at dimension 12. The existence of a surviving shape
 does not imply the existence of a cover.
 
 ## 15. Limitation of fixed three-coordinate tests for larger tails
 
 [S6c](STATUS.md#s6c) gives a rigorous obstruction to bounding the uncapped
-matching-box cost uniformly over all tail placements for \(n\ge23\), in
+matching-box cost uniformly over all tail placements for $n\ge23$, in
 increasing tail order with tests chosen before seeing the placement.
 Its backwards inequalities lower bound the average cost of every fixed
 schedule. Using the statewise minima to certify noncoverage would repeat
@@ -114,8 +114,8 @@ The [old relaxation note](research/overlap_02815/OLD_LIMIT.md) constructs feasib
 
 ## 18. Corrections for the transversal counting project
 
-- Use the [revised overlap proof](research/overlap_02815_followup/revision/PROOF.md). Truncate each variable first. The weight is convex on \([0,p]\) and constant beyond \(p\). Degenerate directions need no interpolation. The joint insertion probability cannot generally be replaced by the product of its marginals, as the [examples](research/overlap_02815_followup/revision/SLACK.md) show.
-- Withdraw the comparison in §4 of the [original literature assessment](research/overlap_02815_referee/LITERATURE_AND_PUBLICATION.md) between a bound on total probability and a per-part base. [The corrected comparison](research/literature_counts/BASELINES.md) takes the \(n\)-th root and distinguishes equal densities from upper budgets.
+- Use the [revised overlap proof](research/overlap_02815_followup/revision/PROOF.md). Truncate each variable first. The weight is convex on $[0,p]$ and constant beyond $p$. Degenerate directions need no interpolation. The joint insertion probability cannot generally be replaced by the product of its marginals, as the [examples](research/overlap_02815_followup/revision/SLACK.md) show.
+- Withdraw the comparison in §4 of the [original literature assessment](research/overlap_02815_referee/LITERATURE_AND_PUBLICATION.md) between a bound on total probability and a per-part base. [The corrected comparison](research/literature_counts/BASELINES.md) takes the $n$-th root and distinguishes equal densities from upper budgets.
 - The triangle proposed for sharpness of the deletion estimate misses a second blocker. See [the correction in §3](research/exclusive_stability/PROOF.md). The [new construction](research/exclusive_stability/CONSTRUCTION.md) also supersedes the recursive-star candidate for minimum positive counting. This comparison leaves the zero-count threshold unresolved.
 - A [soft-conflict expansion](research/literature_github/SOFT.md) with bounded load per value already has the same second-order coefficient after rescaling. It does not establish the hard-conflict result. The [local degree result](research/literature_github/DIFFUSE.md) uses an external theorem and cannot be asserted for arbitrary pair budgets.
 
@@ -123,6 +123,15 @@ The [old relaxation note](research/overlap_02815/OLD_LIMIT.md) constructs feasib
 
 The [second-draft review corrections](research/strong_blockers_revision2_referee/ADVERSARIAL_REVIEW_INTEGRATION.md) concern intermediate review notes. No theorem was withdrawn. Use the [third-draft explanations](research/strong_blockers_revision3/RESPONSE.md) for the following distinctions.
 
-- Lemma 7 controls the positive part of the deviation from \(b_i\). An upper bound on the mean alone cannot control the absolute deviation from \(b_i\). In §5.2 fix the candidate exception set before applying the threshold bound. Conditioning on the set selected by the process invalidates the independence argument.
-- The last deletion in §7.2 needs the two earlier deletions to ensure \(q_{ji}(x)\ge R\) on every surviving arrow. In §7.3 the estimate for \((g_i-a_i)_+\) alone does not bound \((a_i-g_i)_+\). Use the special-label upper bound and the logarithmic gain estimate for the reverse direction.
-- The single-sequence recovery estimate gives a lower bound for that sequence only. The comparison after deleting conflicts in §8 needs the same recovery bound on intermediate systems. The transition of the balanced family does not establish an unrestricted transition, and omitting \(o(n)\) parts does not guarantee a full transversal.
+- Lemma 7 controls the positive part of the deviation from $b_i$. An upper bound on the mean alone cannot control the absolute deviation from $b_i$. In §5.2 fix the candidate exception set before applying the threshold bound. Conditioning on the set selected by the process invalidates the independence argument.
+- The last deletion in §7.2 needs the two earlier deletions to ensure $q_{ji}(x)\ge R$ on every surviving arrow. In §7.3 the estimate for $(g_i-a_i)_+$ alone does not bound $(a_i-g_i)_+$. Use the special-label upper bound and the logarithmic gain estimate for the reverse direction.
+- The single-sequence recovery estimate gives a lower bound for that sequence only. The comparison after deleting conflicts in §8 needs the same recovery bound on intermediate systems. The transition of the balanced family does not establish an unrestricted transition, and omitting $o(n)$ parts does not guarantee a full transversal.
+
+## 20. Third-draft review of independent transversal counts
+
+The [reviewer's errata](research/strong_blockers_revision3_referee/ERRATA.md) correct the balanced normalization and the summation of reverse-exposure events. The [follow-up](research/strong_blockers_revision3_followup/FOLLOWUP.md) identifies two additional limits of the archived review programs.
+
+- All 400 original recovery examples had empty forbidden relations. The follow-up includes 5,312 systems with conflicts and checks 67,756 recovery comparisons across all 5,313 systems.
+- The original final distance compared the output matrix with itself. The follow-up freezes each input before balancing and verifies positive entrywise distances for all 424 matrices.
+
+Only the affected finite checks lose evidentiary weight. No theorem was withdrawn. The [fourth draft](research/strong_blockers_revision4/RESPONSE.md) also clarifies the use of Lemma 6 and (7.4). For recovery above $1/4$ distinguish the manuscript's self-contained range from the [separate recovery input](STATUS.md#transversal-counts).

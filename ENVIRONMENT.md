@@ -23,3 +23,7 @@ python3 -m pip install -r requirements.txt
 ```
 
 If your Python version cannot install the latest NumPy wheel, use an available Python 3.11+ interpreter with NumPy 2.x or newer. Record any version change before making new numerical claims.
+
+## Research replay
+
+The [registered research checks](VERIFICATION.md#current-verification-commands) require Python 3.11+ with assertions enabled and use only the standard library. They run independently of optional optimization packages. Rebuilding a paper PDF is optional. The [fourth counting draft](research/strong_blockers_revision4/README.md) records its Tectonic version and build command. Use a separate output directory because PDF timestamps may change.

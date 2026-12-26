@@ -2,13 +2,13 @@
 
 ## What this repository contains
 
-This is a curated checkpoint (about 13 MB before Git metadata). It contains:
+This curated archive contains the following materials.
 
-- the authoritative status, open problems and retraction list;
-- the two canonical explicit witnesses;
-- exact, runnable verification scripts for both witnesses;
-- the exact scalar certificate code/data for the small-prime and staircase claims;
-- selected proofs and audit reports;
+- the authoritative status, open problems and retraction list
+- the two canonical explicit witnesses
+- exact, runnable verification scripts for both witnesses
+- the exact scalar certificate code/data for the small-prime and staircase claims
+- the [research manuscripts](research/INDEX.md), selected reviews, corrections and replay scripts, including the [fourth counting draft](research/strong_blockers_revision4/README.md)
 - selected frontier code for continued research.
 
 It intentionally does **not** contain the 1.7 GB `.oma/scratch/n7-r1` tree or all 158 historical top-level reports from the original workspace. Those remain at their original location on the author's machine and should be archived separately if a complete forensic record is wanted.
@@ -23,15 +23,20 @@ The remote was created by the user and its visibility at publication was **publi
 
 ## Updating the published repository
 
-For later checkpoints, after the user approves the changes:
+Run the core verifier before editing. Preserve old versions and stage new files by explicit path after checking their contents. The manifest generator reads Git-tracked names and hashes their working-tree bytes. It ignores untracked scratch files. Ensure all intended changes are staged, including new files, before regenerating the manifest.
 
 ```sh
-git add .
 python3 scripts/update_manifest.py
+git add MANIFEST.sha256
+python3 scripts/update_manifest.py --check
 python3 scripts/verify_core.py
-git commit -m "Describe the new checkpoint"
-git push
+python3 -B scripts/verify_research.py --all
+git diff --cached --check
+git diff --cached --stat
+git status --short --branch
 ```
+
+Check for unstaged edits before committing. Commit and push only with explicit authorization. Keep local reviews, caches, raw transcripts and unpublished drafts outside the staged files.
 
 ## Fresh clone on another machine
 
@@ -42,9 +47,10 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 scripts/verify_core.py
+python3 -B scripts/verify_research.py --counts
 ```
 
-If transferring without GitHub access, copy the whole directory (for example with `rsync -a` or a tar archive) and run the same verification commands.
+If transferring without GitHub access, export only the committed files with `git archive --format=tar HEAD > ../squarefree-covering-multiplicity.tar`. Unpack into an empty directory and run the same verification commands. The core and research verifiers work without Git metadata. Updating the manifest requires a Git checkout.
 
 ## Starting the new session
 
@@ -52,21 +58,13 @@ Open the new agent session with this repository as the working directory and pas
 
 ## Raw archive (optional, local only)
 
-The old workspace's raw files are useful for forensic recovery but are too large for ordinary Git. A possible archive command, run on the original machine only after checking the destination path, is:
-
-```sh
-tar -C /Users/gwr0-0/GitHub/open-math-agents \
-  -czf /path/to/erdos7-raw-2026-12-24.tar.gz \
-  erdos7-*.md .oma/scratch/n7-r1
-```
-
-Then record `shasum -a 256 /path/to/erdos7-raw-2026-12-24.tar.gz` and store the archive on an external drive or private storage. This archive is not needed to verify the curated checkpoint. Some original scripts contain absolute paths or machine-specific compiled libraries; discard `__pycache__` and local virtual environments when transferring the raw tree.
+The original workspace and each checkout’s ignored `.work/` directory may contain unpublished drafts, external source trees and large intermediate files. Archive them separately on private storage if needed. Neither directory is required for the documented replays.
 
 ## Files deliberately left behind
 
-- solver logs and large `.npz`/`.npy` intermediates;
-- generated search logs and outdated intermediate families;
-- machine-specific `pylibs/` compiled extensions;
+- solver logs and large `.npz`/`.npy` intermediates
+- generated search logs and outdated intermediate families
+- machine-specific `pylibs/` compiled extensions
 - the exhaustive chronological session log and all superseded reports.
 
-The curated copies are a starting point, not a replacement for the raw archive if an audit requires the exact original solver transcript.
+An audit of an original solver transcript requires the raw archive.

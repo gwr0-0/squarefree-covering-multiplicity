@@ -4,9 +4,10 @@
 from __future__ import annotations
 
 import hashlib
-import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -243,10 +244,21 @@ def main() -> None:
         "PASS projected integer budget examples",
     ], "projected budget examples")
 
-    out = run(
-        "exact p=11 r=5 scalar value at n=27",
-        [sys.executable, "research/rstar11/exact_scalar_n27.py"],
-    )
+    # The archived generator always writes beside its source. Recreate the
+    # certificate in isolation so verification cannot overwrite the original.
+    source = ROOT / "research/rstar11"
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        for filename in ("exact_scalar_n27.py", "distort_r.py"):
+            shutil.copyfile(source / filename, folder / filename)
+        out = run(
+            "exact p=11 r=5 scalar value at n=27",
+            [sys.executable, "-B", "exact_scalar_n27.py"],
+            cwd=folder,
+        )
+        certificate = "scalar_n27_exact.json"
+        if (folder / certificate).read_bytes() != (source / certificate).read_bytes():
+            raise AssertionError(f"Generated certificate differs from {source / certificate}")
     need(out, [
         "U_27 exact = 9224808540600476000032135714485240785/9241270098272022648973448437524848448",
         "sign LESS",

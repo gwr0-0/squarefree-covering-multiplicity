@@ -1,6 +1,7 @@
 """Replay archived research checks, separately from the squarefree checkpoint.
 
-Python 3.11+, standard library. Run from any directory. No network or archive writes.
+By default replay the revised 0.2815 proof. Python 3.11+, standard library.
+Run from any directory. No network or archive writes.
 """
 import argparse
 import hashlib
@@ -14,8 +15,14 @@ ROOT = Path(__file__).resolve().parents[1] / "research"
 CURRENT = "overlap_02815_followup/revision"
 COUNTING = "checks/power_checks checks/rate_checks checks/stability_checks checks/stack_checks"
 REFEREE = "strong_blockers_revision2_referee"
+COUNT_PACKAGES = {
+    "strong_blockers_revision4": COUNTING,
+    "strong_blockers_revision3_referee": "independent_first_round_checks independent_second_round_checks",
+    "strong_blockers_revision3_followup": "flow_replay recovery_replay",
+}
 PACKAGES = {
     CURRENT: "constants counting crosscheck finite old_limit",
+    **COUNT_PACKAGES,
     "strong_blockers_revision3": COUNTING,
     "strong_blockers_revision2": COUNTING,
     REFEREE: "phase1_checks phase2_independent_checks",
@@ -85,10 +92,15 @@ def main():
     if not __debug__ or sys.flags.optimize:
         raise SystemExit("Assertions required")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="include all archived research checks")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--all", action="store_true", help="replay all registered research packages")
+    scope.add_argument("--counts", action="store_true",
+                       help="replay Revision 4, the Revision 3 review and its follow-up checks")
     args = parser.parse_args()
-    for name in PACKAGES if args.all else [CURRENT]:
+    selected = PACKAGES if args.all else COUNT_PACKAGES if args.counts else [CURRENT]
+    for name in selected:
         replay(name)
+    print(f"Replayed {sum(len(PACKAGES[n].split()) for n in selected)} programs in {len(selected)} packages.")
     print("RESEARCH REPLAY: PASS")
 
 

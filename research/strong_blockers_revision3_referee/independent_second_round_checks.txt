@@ -1,0 +1,9 @@
+[PASS] nonuniform weighted 3-part K=2 reverse-exposure tests: 800 arrow systems, 1124 successful earlier assignments, 100000 exact threshold comparisons; 69 systems have a single-order chain witness
+[NEGATIVE CONTROL] counting legal exposure orders instead of the union evts: for the complete 2-part example, true mass=1 but the order-counting sum=2 > u1*u2=1
+[NEGATIVE CONTROL] conditioning on the threshold event breaks the same bound: P(C1)=1/2, P(C1 and C2)=1/4, P(C2|C1)=1/2 > u1*u2=1/4
+  witness edges= [[None, [[True, False], [False, False]]], [[[False, True], [True, True]], None]] terminal= (0, 0) thresholds= (Fraction(1, 2), Fraction(1, 2))
+[PASS] exact two-part finite double-hit, E L0 <= E L1 and special-label expansion checks (150 weighted systems; 0 strict double-hit inequalities)
+[PASS] exhaustive 4-part binary-capacity flow tests: 64 systems, 6 first high-low pairs with zero direct capacity; all balanced by intermediary transfers
+  zero-direct witness mask= 6 row sums= [Fraction(1, 5), Fraction(1, 10), Fraction(1, 10), Fraction(1, 5)]
+  witness w= [['0', '0', '1/10', '1/10'], ['1/10', '0', '0', '0'], ['0', '1/10', '0', '0'], ['0', '1/10', '1/10', '0']]
+[NEGATIVE CONTROL] swapping the last two deletions loses the pointwise integrand floor: q=1e-8, I=R=0.01 gives 9.950e-11 < R(1-e^-R)=9.950e-05; the O(R) charge cannot follow

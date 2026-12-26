@@ -1,0 +1,7 @@
+[NUMERICAL PASS] h/t/c* identities and the two branches of max f_t
+[NUMERICAL PASS] balanced circle construction, subset sums, AGM display, finite bounds
+[PASS] Lemma 12 transfer algorithm on 360 exact rational matrices
+[NUMERICAL PASS] Bernoulli relative-entropy bound on 5000 scale tests
+[PASS] pointwise single-source excess bounds on 1200 exact Bernoulli laws
+[PASS] Lemma 8 by exhaustive 2-part K=2 q=2 test (2304 aggregated threshold comparisons)
+[PASS] recovery ratio >= 1/2 on 400 exact small random systems
