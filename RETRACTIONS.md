@@ -180,3 +180,10 @@ for $p_1=11$ and $n\le33$, and $r_{11}^*(n)\ge6$ for $n\le33$. The old
 six-exception and restricted three-label certificate claims remain
 withdrawn as full proofs; the conclusion is established only by the new
 joint certificates.
+
+The same method has now been extended to $n=34$: KSTAR gives
+$F(2)/D=1.130164751287094\ldots>1$; the 59,832 negative six-tuple degree
+pairs (255 orbits) reduce to 34,085 $Y/Z$ shape classes, all with exact
+integer robust joint certificates (minimum gap/$D=0.08898893030073493\ldots>0$).
+Thus no 5-admissible cover exists for $p_1=11$ and $n\le34$. The
+authoritative package is `research/rstar11_n34_joint/`.

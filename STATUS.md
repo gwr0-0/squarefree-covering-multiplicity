@@ -222,23 +222,30 @@ $$
 
 The submitted version of this certificate had an incorrect Chernoff exponent and an invalid direction for the Abel boundary term; it was repaired without changing the intended theorem. The authoritative repaired proof and audit are `artifacts/smallprime_audit/AUDIT.md`; use `corrected_certificate.py`, not the older submitted formulas. The corollary is `docs/originals/erdos7-shifted-prime-corollary.md`.
 
-For the upper bound at $p=11$, slicing the verified $p=7$ 5-cover gives $r^*_\infty(11)\le10$.
-An explicit 8-admissible cover at the primes $(11,13,17,19)$ improves this:
+For the upper bound at $p=11$, slicing the verified $p=7$ 5-cover gave
+$r^*_\infty(11)\le10$; an explicit 8-admissible cover at the primes
+$(11,13,17,19)$ improved this to 8. A newer explicit cover improves the
+bound to **7**:
 
 $$
-5\le r^*_\infty(11)\le8.
+\boxed{5\le r^*_\infty(11)\le7.}
 $$
 
-The witness has 61 non-singleton boxes in 11 directions on the free box
-$q=(3,5,9,11)$ (1,485 points), with at most 8 boxes per direction; adding
-the 32 singleton boxes gives a cover of the full 46,189-point box with 0
-holes. The exact enumeration and hash are in
-[artifacts/p11r8n4/FINDINGS.md](artifacts/p11r8n4/FINDINGS.md)
-`[verified]`. The value at $n=4$ is exactly 8: exact union-bound capacity
-is $2779/2880<1$ for $r=7$ and smaller for $r<7$, so no 7-cover exists at
-that dimension.
+The new witness at the nine primes $(11,13,17,19,23,29,31,37,41)$ and
+$r=7$ has free-box sizes $q=p-7=(4,6,10,12,16,22,24,30,34)$ and 1,848
+boxes in 340 directions, at most 7 per direction. Its 840 boxes supported
+on the first seven coordinates leave exactly 29,661 holes there; the
+remaining 1,008 boxes cover all $29{,}661\times30\times34=30{,}254{,}220$
+residual points. The exact layered enumeration and hash are in
+[artifacts/p11r7n9/FINDINGS.md](artifacts/p11r7n9/FINDINGS.md)
+`[verified]`; lifting gives $r_{11}^*(n)\le7$ for all $n\ge9$, hence the
+bound 7 on the limit.
 
-The earlier slicing bound $r^*_\infty(11)\le10$ remains valid but is superseded.
+The earlier explicit $r=8,n=4$ witness remains valid and archived in
+[artifacts/p11r8n4/FINDINGS.md](artifacts/p11r8n4/FINDINGS.md); it is
+superseded as an upper bound. At $n=4$ the value is exactly 8, since the
+exact union-bound capacity is $2779/2880<1$ for $r=7$ (and smaller for
+$r<7$).
 
 **Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through $n=27$ gives
 
@@ -292,13 +299,26 @@ established the following authoritative status:
   with `verify_certificates.py` rerun by `scripts/verify_core.py`.
   The new proof supersedes the withdrawn six-exception argument; it does
   not revalidate the old restricted certificates.
+- `[proved]` **The same $\kappa=2$ method closes $n=34$.** With KSTAR,
+  $F(2)/D=1.130164751287094\ldots>1$ (exact rational), so the joint
+  inequality is valid. The corrected six-tuple sweep has 3,672 positive
+  separate degree pairs and 59,832 negative pairs in 255 $S_6$ orbits.
+  These reduce to 34,085 $Y/Z$ incidence shape classes; exact integer
+  weights (denominator $10^6$, `weights.npz`) give a robust joint gap
+  strictly positive for every class, with minimum
+  $0.08898893030073493\ldots>0$ (exact rational in `results.json`).
+  Hence no 5-admissible cover exists at $p_1=11,n=34$, and by lifting for
+  all $n\le34$; therefore $r_{11}^*(n)\ge6$ for $n\le34$.
+  Authoritative package:
+  [research/rstar11_n34_joint/REPORT.md](research/rstar11_n34_joint/REPORT.md),
+  with `threshold_n34.py` and `verify_certificates.py` rerun by
+  `scripts/verify_core.py`.
 
-The $r=5$ scalar result $n\le27$ (conditional on SCAL), the explicit
-$r=8,n=4$ cover, and $r^*_\infty(11)\le8$ are unaffected. The main bracket
-remains $5\le r^*_\infty(11)\le8$; $r_{11}^*(n)\ge6$ is now proved
-unconditionally for $n\le33$, while the all-$n$ lower bound
-$r^*_\infty(11)\ge6$ remains `[open]`. $n=34$ is the next finite open
-case (59,832 negative pairs under the uniform schedule).
+The $r=5$ scalar result $n\le27$ (conditional on SCAL) is unaffected.
+The main bracket is now $5\le r^*_\infty(11)\le7$;
+$r_{11}^*(n)\ge6$ is proved unconditionally for $n\le34$, while the
+all-$n$ lower bound $r^*_\infty(11)\ge6$ remains `[open]`. $n=35$ is the
+next finite open case for excluding 5-admissible covers.
 
 <a id="s8"></a>
 ## S8. Certified prime staircase
@@ -391,7 +411,7 @@ $$
 \boxed{r^*_\infty(5)=3},\qquad
 \boxed{r^*_\infty(7)\in\{4,5\}},
 \qquad
-\boxed{r^*_\infty(11)\in[5,8]}.
+\boxed{r^*_\infty(11)\in[5,7]}.
 $$
 
 The official Erdős–Selfridge problem remains open.

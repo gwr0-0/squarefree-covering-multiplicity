@@ -2,6 +2,11 @@
 
 Verified on 2026-12-24 in this repository, copied from the original workspace without changing the canonical witnesses.
 
+*The code block immediately below is the historical 2026-12-24 output (145
+files). The current manifest has more files and the current checks, including
+the corrected six-tuple sweep and the $n=33/34$ joint certificates, are
+described at the end of this file and rerun by `scripts/verify_core.py`.*
+
 ## Original squarefree checkpoint
 
 ```sh
@@ -46,7 +51,8 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 - Independent NumPy enumeration sees no uncovered point in the 74,547,200-point free box and no uncovered point in the full 1,078,282,205-point box.
 - Pure-Python enumeration sees no uncovered point for the p=7,n=5 witness on its 16,128-point free box or its 323,323-point full box.
 - The new p=11, r=8, n=4 witness has 61 non-singleton boxes in 11 directions and at most 8 boxes per direction. The independent pure-Python verifier enumerates its 1,485-point free box and its 46,189-point full box, finding zero holes in both. The expected SHA-256 is `9122a6e54e57014e5ebe63cd5ccc87daf7ca71635d4c3898a04d9de58c6dac9b`.
-- The original three-value degree-vector checks in `research/rstar11_analytic/` and `research/rstar11_n33/` remain withdrawn; see `RETRACTIONS.md` §21 and the `ERRATA.md` files. A corrected six-tuple sweep in `research/rstar11_six_tuple/` is rerun by `scripts/verify_core.py`: it revalidates the unconditional $n\le32$ 5-cover obstruction (0 negative of 63,504 pairs at $n=32$) and the $r=6,n=5$ 6-cover obstruction (0 of 44,100), while showing 30,750 negative pairs at $n=33$ and 59,832 at $n=34$ under KSTAR. The new [research/rstar11_n33_joint/](research/rstar11_n33_joint/REPORT.md) package is also rerun by `scripts/verify_core.py`: its exact threshold check and exact verifier confirm all 5,721 shape-class certificates, giving the unconditional $n\le33$ 5-cover obstruction via the $\kappa=2$ joint inequality. The old scripts are restricted three-label calculations, not complete obstructions.
+- The new p=11, r=7, n=9 witness has 1,848 boxes in 340 directions, at most 7 per direction, on free-box sizes q=(4,6,10,12,16,22,24,30,34). The layered exact verifier first exhausts the 24,330,240 points on the first seven coordinates (29,661 holes) and then exhausts all 30,254,220 points of H×[30]×[34] with the remaining boxes (0 holes). Expected SHA-256 is `304ef9dba922a5d2bf4ee87255d10fba7b846e1a5120ea29d7b2926bcb806f9c`. This gives r*_infty(11)≤7.
+- The original three-value degree-vector checks in `research/rstar11_analytic/` and `research/rstar11_n33/` remain withdrawn; see `RETRACTIONS.md` §21 and the `ERRATA.md` files. A corrected six-tuple sweep in `research/rstar11_six_tuple/` is rerun by `scripts/verify_core.py`: it revalidates the unconditional $n\le32$ 5-cover obstruction (0 negative of 63,504 pairs at $n=32$) and the $r=6,n=5$ 6-cover obstruction (0 of 44,100), while showing 30,750 negative pairs at $n=33$ and 59,832 at $n=34$ under KSTAR. The new [research/rstar11_n33_joint/](research/rstar11_n33_joint/REPORT.md) and [research/rstar11_n34_joint/](research/rstar11_n34_joint/REPORT.md) packages are also rerun by `scripts/verify_core.py`: exact threshold checks and exact verifiers confirm all 5,721 (n=33) and 34,085 (n=34) shape-class certificates, giving the unconditional $n\le34$ 5-cover obstruction via the $\kappa=2$ joint inequality. The old scripts are restricted three-label calculations, not complete obstructions.
 - The reported exact rational values of $U_{10}^{(4)}$ and $U_{11}^{(4)}$ are reproduced with `fractions.Fraction`.
 - The weighted prefix check recomputes the exact tail coefficients, 225 degree pairs, three weight tables and the limitation of the direct dimension-12 extension. The mathematical reduction is in [the proof](artifacts/weighted_prefix/PROOF.md).
 - The [joint prefix check](artifacts/joint_prefix/PROOF.md) verifies 1,243 positive gaps covering 325 of 326 possible filled pair shapes at dimension 12. For the last shape 585 more tables reduce 458 placements of four $yz$ lines up to symmetry to 345 cases.

@@ -1,0 +1,4 @@
+[PASS] query log: 211 query groups across 6 sources
+[PASS] curated sources: 29 rows
+[PASS] report: 158 lines, local links resolved
+LITERATURE CHECK: PASS

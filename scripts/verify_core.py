@@ -49,6 +49,8 @@ def check_witness_hashes() -> None:
             "bf547594f49ec8cd51dde38f61e670ac7c00a1e2fe2148c49c26ba85c09ff68c",
         "artifacts/p11r8n4/best_p11_r8_n4.json":
             "9122a6e54e57014e5ebe63cd5ccc87daf7ca71635d4c3898a04d9de58c6dac9b",
+        "artifacts/p11r7n9/best_p11_r7_n9.json":
+            "304ef9dba922a5d2bf4ee87255d10fba7b846e1a5120ea29d7b2926bcb806f9c",
     }
     for rel, want in expected.items():
         got = sha256(ROOT / rel)
@@ -167,6 +169,16 @@ def main() -> None:
         "all capacities < 1; r=7 capacity = 2779/2880",
         "PASS p=11 r=8 n=4 exact free- and full-box verification",
     ], "p11 r8 n4")
+
+    out = run(
+        "p=11 r=7 n=9 layered exact cover verification",
+        [sys.executable, "artifacts/p11r7n9/verify_layered.py"],
+    )
+    need(out, [
+        "layer1: N7 24330240 old boxes 840 old dirs 120 holes 29661",
+        "layer2: target points 30254220 uncovered 0 new boxes 1008 new dirs 220 max per dir 7",
+        "PASS exact layered enumeration: n=9 free box q=(4,6,10,12,16,22,24,30,34), r=7",
+    ], "p11 r7 n9")
 
     out = run(
         "exact rational U_10^(4) value",
@@ -329,6 +341,26 @@ def main() -> None:
         "min robust gap/D = 7.76800366566727",
         "PASS exact kappa=2 joint certificates for all 5721 shape classes",
     ], "kappa2 certificates")
+
+    out = run(
+        "n=34 kappa=2 joint threshold",
+        [sys.executable, "research/rstar11_n34_joint/threshold_n34.py"],
+    )
+    need(out, [
+        "kappa 2 F/D 1.130164751287094 F>=D True",
+        "F2/D 1739005599576715476417843279792327190858048265/"
+        "1538718666987481004126399441023812220246914957",
+    ], "n34 kappa2 threshold")
+
+    out = run(
+        "exact kappa=2 joint certificates for all 34,085 shape classes at n=34",
+        [sys.executable, "research/rstar11_n34_joint/verify_certificates.py"],
+    )
+    need(out, [
+        "checked shape classes: 34085 failures: 0",
+        "min robust gap / (D*den) = 0.08898893030073493",
+        "PASS: exact kappa=2 joint certificates for all 34085 shape classes (n=34)",
+    ], "n34 kappa2 certificates")
 
     print()
     print("Not rerun here: full p7 no-3 and shifted no-4 analytic-tail generators.")

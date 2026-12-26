@@ -42,4 +42,6 @@ to 30,750 and at $n=34$ to 59,832. Full per-$n$ output is in `results.json`.
 - At $n=33$ the uniform test alone has 30,750 negative pairs. The
   subsequent $\kappa=2$ shared-centre joint certificates in
   `research/rstar11_n33_joint/` close all of them and exclude $n=33$;
-  $n=34$ remains open.
+  the same method in `research/rstar11_n34_joint/` closes the 59,832
+  negative pairs at $n=34$ and excludes $n=34$ as well. $n=35$ remains
+  open.

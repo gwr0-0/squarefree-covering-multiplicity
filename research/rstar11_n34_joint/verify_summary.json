@@ -1,0 +1,19 @@
+{
+ "shape_classes": 34085,
+ "failures": 0,
+ "min_raw_gap": "8850812061572611609901009858247612364183314056285742114",
+ "min_robust_gap_over_D": 0.08898893030073493,
+ "min_robust_gap_over_D_exact": [
+  12448084382635336390781963126457575425915116152173,
+  139883515180680091284218131002164747295174087000000
+ ],
+ "min_at_row": 42,
+ "min_at_orbit": 6,
+ "threshold_F2_over_D": 1.130164751287094,
+ "threshold_F2_ge_D": true,
+ "negative_pairs": 59832,
+ "positive_pairs": 3672,
+ "negative_orbits": 255,
+ "total_shapes": 34085,
+ "den": 1000000
+}

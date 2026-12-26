@@ -32,18 +32,17 @@ The largest resolved finite value is $r^*_7(12)=5$. The [slice proof](artifacts/
 Known:
 
 $$
-5\le r^*_\infty(11)\le8.
+\boxed{5\le r^*_\infty(11)\le7.}
 $$
 
-The lower bound is the repaired shifted obstruction. The upper bound 8 is the explicit 8-admissible cover at $(11,13,17,19)$ recorded in [artifacts/p11r8n4/FINDINGS.md](artifacts/p11r8n4/FINDINGS.md) and checked by exact enumeration; it improves the earlier slicing bound 10. At $n=4$ the value is exactly 8 by the union bound. The corrected six-tuple sweep gives no 5-cover for $n\le32$ and the corrected five-entry sweep gives no 6-cover at $n=5$, hence $r_{11}^*(5)\in\{7,8\}$ and $5\le r^*_\infty(11)\le8$, see [research/rstar11_six_tuple/](research/rstar11_six_tuple/REPORT.md). The $\kappa=2$ shared-centre joint inequality with exact rational certificates now closes all 63,504 six-tuple degree pairs at $n=33$, giving no 5-cover for $n\le33$ and $r_{11}^*(n)\ge6$ for $n\le33$, see [research/rstar11_n33_joint/](research/rstar11_n33_joint/REPORT.md). The old six-exception/restricted-certificate argument remains withdrawn, but the new proof establishes the $n\le33$ conclusion by a different valid route. No explicit 5-, 6- or 7-admissible cover at $p_1=11$ is known, and whether $r^*_\infty(11)\le7$ remains `[open]`. The r=5 SCAL certificate covers $n\le27$; the adaptive infimum crosses 1 at $n=28$ numerically, so the scalar route is not expected to prove an all-$n$ lower bound of 6.
+The lower bound is the repaired shifted obstruction. The upper bound 7 is the explicit 7-admissible cover at $n=9$ (primes through 41) recorded in [artifacts/p11r7n9/FINDINGS.md](artifacts/p11r7n9/FINDINGS.md) and verified by exact layered enumeration; lifting gives $r_{11}^*(n)\le7$ for all $n\ge9$. The earlier explicit 8-admissible cover at $n=4$ remains valid (and gives $r_{11}^*(5)\le8$), but is superseded as an upper bound. At $n=4$ the value is exactly 8 by the union bound. The corrected six-tuple sweep gives no 6-cover at $n=5$, hence $r_{11}^*(5)\in\{7,8\}$; the $\kappa=2$ joint certificates give no 5-cover for $n\le34$ and $r_{11}^*(n)\ge6$ for $n\le34$, see [research/rstar11_n33_joint/](research/rstar11_n33_joint/REPORT.md) and [research/rstar11_n34_joint/](research/rstar11_n34_joint/REPORT.md). The old six-exception argument remains withdrawn. No explicit 5- or 6-admissible cover at $p_1=11$ is known, so $r^*_\infty(11)\in\{5,6,7\}$ remains `[open]`. The r=5 SCAL certificate covers $n\le27$; its adaptive scalar infimum crosses 1 at $n=28$ numerically, so the old scalar route is not expected to prove an all-$n$ lower bound of 6.
 
 Targets:
 
-- decide whether an $r=7$ (or smaller) admissible cover exists at some $n\ge5$ (at $n=5$, $r_{11}^*(5)\in\{7,8\}$);
+- determine $r^*_\infty(11)\in\{5,6,7\}$ (the upper bound is now 7);
 - find an explicit 5- or 6-admissible cover at primes starting 11;
-- improve the verified upper bound 8 below 8;
-- determine whether $r^*_\infty(11)=5$;
-- prove a new all-$n$ lower bound beyond 5; the corrected joint test now reaches $n=33$, and $n=34$ has 59,832 negative uniform pairs under KSTAR.
+- decide the remaining value $r_{11}^*(5)\in\{7,8\}$;
+- prove a new all-$n$ lower bound beyond 5; the corrected joint test now reaches $n=34$, and $n=35$ is the next finite open case.
 
 ## 3. Higher staircase
 
