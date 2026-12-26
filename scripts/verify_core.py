@@ -47,6 +47,8 @@ def check_witness_hashes() -> None:
             "d1f005bdb2c8b7d32f7e4311704140060841d1d1001f4792a941f35aed0cd085",
         "artifacts/p7r5n5/best_p7r5_n5_84.init":
             "bf547594f49ec8cd51dde38f61e670ac7c00a1e2fe2148c49c26ba85c09ff68c",
+        "artifacts/p11r8n4/best_p11_r8_n4.json":
+            "9122a6e54e57014e5ebe63cd5ccc87daf7ca71635d4c3898a04d9de58c6dac9b",
     }
     for rel, want in expected.items():
         got = sha256(ROOT / rel)
@@ -151,6 +153,20 @@ def main() -> None:
         ],
     )
     need(out, ["N=323323 holes=0 boxes=109 max=5 min=1"], "p7 full")
+
+    out = run(
+        "p=11 n=4 r=8 free- and full-box exact verifier",
+        [sys.executable, "artifacts/p11r8n4/verify_pure.py"],
+    )
+    need(out, [
+        "directions = 11 boxes = 61 max_per_direction = 8",
+        "free box: N=1485 holes=0 hist=[0, 804, 560, 105, 16]",
+        "full box: N=46189 holes=0 hist=[0, 4940, 18776, 18337, 4136]",
+        "union-bound capacities r=1..7: "
+        "1213/34560 698/8415 2679/17920 3004/12285 345/896 3018/5005 2779/2880",
+        "all capacities < 1; r=7 capacity = 2779/2880",
+        "PASS p=11 r=8 n=4 exact free- and full-box verification",
+    ], "p11 r8 n4")
 
     out = run(
         "exact rational U_10^(4) value",
@@ -280,6 +296,39 @@ def main() -> None:
         cwd=ROOT / "artifacts/prime_staircase",
     )
     need(out, ["all 17 records: exact sum equality and TOTAL < 1 : PASS"], "parent staircase")
+
+    out = run(
+        "corrected six-tuple weighted-prefix sweep p=11 r=5",
+        [sys.executable, "research/rstar11_six_tuple/scan_uniform.py"],
+    )
+    need(out, [
+        "n32_published neg 0 sigs 0 worst/D "
+        "18861659160084858977548921784105883060152348/"
+        "43426455199679691649713534315080358089160333",
+        "n33_published neg 30750 sigs 101",
+        "n34_KSTAR neg 59832 sigs 255",
+        "r6 n5 {'D': 77, 'neg': 0, 'worst_gapD': Fraction(11789, 77)",
+    ], "six-tuple sweep")
+
+    out = run(
+        "kappa=2 joint threshold and certificate verification at n=33",
+        [sys.executable, "research/rstar11_n33_joint/threshold_n33.py"],
+    )
+    need(out, [
+        "F(2) numerator 605054665801234917961743453152841647583321563640 "
+        "denom 541701602160804473638526627046312386804185993842",
+        "F(2)-D= 63353063640430444323216826106529260779135569798",
+    ], "kappa2 threshold")
+
+    out = run(
+        "exact kappa=2 joint certificates for all 5,721 shape classes",
+        [sys.executable, "research/rstar11_n33_joint/verify_certificates.py"],
+    )
+    need(out, [
+        "verified 5721 shape classes; failures 0",
+        "min robust gap/D = 7.76800366566727",
+        "PASS exact kappa=2 joint certificates for all 5721 shape classes",
+    ], "kappa2 certificates")
 
     print()
     print("Not rerun here: full p7 no-3 and shifted no-4 analytic-tail generators.")

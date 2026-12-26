@@ -32,17 +32,18 @@ The largest resolved finite value is $r^*_7(12)=5$. The [slice proof](artifacts/
 Known:
 
 $$
-5\le r^*_\infty(11)\le10.
+5\le r^*_\infty(11)\le8.
 $$
 
-The lower bound is the repaired shifted obstruction. The upper bound is slicing the explicit $p=7$ cover and allowing doubled multiplicity. No explicit 5-admissible cover at $p_1=11$ is known. The r=5 scalar certificate excludes only $n\le27$; the adaptive infimum crosses 1 at $n=28$ numerically, so this scalar method is not expected to prove an all-$n$ lower bound of 6.
+The lower bound is the repaired shifted obstruction. The upper bound 8 is the explicit 8-admissible cover at $(11,13,17,19)$ recorded in [artifacts/p11r8n4/FINDINGS.md](artifacts/p11r8n4/FINDINGS.md) and checked by exact enumeration; it improves the earlier slicing bound 10. At $n=4$ the value is exactly 8 by the union bound. The corrected six-tuple sweep gives no 5-cover for $n\le32$ and the corrected five-entry sweep gives no 6-cover at $n=5$, hence $r_{11}^*(5)\in\{7,8\}$ and $5\le r^*_\infty(11)\le8$, see [research/rstar11_six_tuple/](research/rstar11_six_tuple/REPORT.md). The $\kappa=2$ shared-centre joint inequality with exact rational certificates now closes all 63,504 six-tuple degree pairs at $n=33$, giving no 5-cover for $n\le33$ and $r_{11}^*(n)\ge6$ for $n\le33$, see [research/rstar11_n33_joint/](research/rstar11_n33_joint/REPORT.md). The old six-exception/restricted-certificate argument remains withdrawn, but the new proof establishes the $n\le33$ conclusion by a different valid route. No explicit 5-, 6- or 7-admissible cover at $p_1=11$ is known, and whether $r^*_\infty(11)\le7$ remains `[open]`. The r=5 SCAL certificate covers $n\le27$; the adaptive infimum crosses 1 at $n=28$ numerically, so the scalar route is not expected to prove an all-$n$ lower bound of 6.
 
 Targets:
 
+- decide whether an $r=7$ (or smaller) admissible cover exists at some $n\ge5$ (at $n=5$, $r_{11}^*(5)\in\{7,8\}$);
 - find an explicit 5- or 6-admissible cover at primes starting 11;
-- improve the slicing upper bound below 10;
+- improve the verified upper bound 8 below 8;
 - determine whether $r^*_\infty(11)=5$;
-- prove a new lower bound beyond 5.
+- prove a new all-$n$ lower bound beyond 5; the corrected joint test now reaches $n=33$, and $n=34$ has 59,832 negative uniform pairs under KSTAR.
 
 ## 3. Higher staircase
 

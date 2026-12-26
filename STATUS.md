@@ -222,11 +222,23 @@ $$
 
 The submitted version of this certificate had an incorrect Chernoff exponent and an invalid direction for the Abel boundary term; it was repaired without changing the intended theorem. The authoritative repaired proof and audit are `artifacts/smallprime_audit/AUDIT.md`; use `corrected_certificate.py`, not the older submitted formulas. The corollary is `docs/originals/erdos7-shifted-prime-corollary.md`.
 
-For the upper bound at $p=11$, slicing the verified $p=7$ 5-cover gives $r^*_\infty(11)\le10$, so
+For the upper bound at $p=11$, slicing the verified $p=7$ 5-cover gives $r^*_\infty(11)\le10$.
+An explicit 8-admissible cover at the primes $(11,13,17,19)$ improves this:
 
 $$
-5\le r^*_\infty(11)\le10.
+5\le r^*_\infty(11)\le8.
 $$
+
+The witness has 61 non-singleton boxes in 11 directions on the free box
+$q=(3,5,9,11)$ (1,485 points), with at most 8 boxes per direction; adding
+the 32 singleton boxes gives a cover of the full 46,189-point box with 0
+holes. The exact enumeration and hash are in
+[artifacts/p11r8n4/FINDINGS.md](artifacts/p11r8n4/FINDINGS.md)
+`[verified]`. The value at $n=4$ is exactly 8: exact union-bound capacity
+is $2779/2880<1$ for $r=7$ and smaller for $r<7$, so no 7-cover exists at
+that dimension.
+
+The earlier slicing bound $r^*_\infty(11)\le10$ remains valid but is superseded.
 
 **Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through $n=27$ gives
 
@@ -237,6 +249,56 @@ U_{27}^{(5)}=\frac{9224808540600476000032135714485240785}
 $$
 
 Therefore no 5-admissible cover exists for $n\le27$ at primes starting 11. The certificate and script are `research/rstar11/scalar_n27_exact.json` and `exact_scalar_n27.py`; `FINDINGS.md` records the search. Numerical optimization indicates that the all-n r=5 scalar method crosses 1 at n=28, so this does not prove a lower bound of 6 for all n. The finite exact result is labelled `[proved]` from SCAL plus exact arithmetic; the crossing is `[numerical]`.
+
+**Corrected weighted-prefix sweep and the $\kappa=2$ joint closure at $n=33$ (2026-12-26).**
+The original finite checkers used only three-coordinate degree vectors,
+although the retained $x$-coordinate of $G=[6]\times[8]\times[12]$ has six
+values. After the error was found, a full six-tuple recomputation in
+`research/rstar11_six_tuple/` (`scan_uniform.py`, exact integer arithmetic)
+established the following authoritative status:
+
+- `[proved]` No 5-admissible cover exists at $p_1=11$ for $n\le32$. The
+  corrected sweep checks all $252^2=63{,}504$ degree pairs; all have
+  positive gap (minimum gap/D $=0.434335684857\ldots>0$ at $n=32$). This
+  reinstates the $n\le32$ unconditional finite result only.
+- `[proved]` No 6-admissible cover exists at $p_1=11,n=5$: the corrected
+  five-entry sweep checks all $210^2=44{,}100$ degree pairs and all gaps
+  are positive (minimum $11789/77$). Hence $r_{11}^*(5)\ge7$; together
+  with the lifted $r=8$ cover, $r_{11}^*(5)\in\{7,8\}$.
+- **Withdrawn old proof claims:** the earlier six-exception proof of the
+  $n=33$ exclusion, the claim "only six exceptional degree pairs", and
+  the old nonuniform weights as a full obstruction. With six-tuples,
+  $n=33$ has 30,750 negative uniform-gap pairs (not six); $n=34$ KSTAR
+  has 59,832. The exact weights in `research/rstar11_n33/` certify only
+  the restricted three-label shape classes. See `RETRACTIONS.md` §21 and
+  the `ERRATA.md` files. The $n=33$ conclusion itself is re-established
+  by the new joint certificates below.
+- `[proved]` **A new strictly stronger $\kappa=2$ shared-centre joint
+  inequality closes $n=33$ with the correct six-tuples.** The exact
+  threshold is $F(2)/D=1.116951959137134\ldots>1$. Of the 63,504
+  six-tuple degree pairs, 32,754 have positive separate gap and are
+  automatically joint-positive; the remaining 30,750 pairs (101 $S_6$
+  orbits) reduce to 5,721 $Y/Z$ incidence shape classes. For every one
+  of the 5,721 classes, `research/rstar11_n33_joint/certificates.npz`
+  gives an exact rational weight (denominator $10^4$) whose robust
+  $\kappa=2$ joint gap after deleting arbitrary $yz,xyz$ boxes is
+  strictly positive; the minimum is $7.76800366566727\ldots>0$.
+  Therefore no 5-admissible cover exists at $p_1=11,n=33$, and by
+  lifting for all $n\le33$. Hence $r_{11}^*(n)\ge6$ for $n\le33$.
+  An independent second implementation reproduced the threshold, all
+  101 orbits, all 5,721 classes and the exact certificate gaps. The
+  authoritative package is
+  [research/rstar11_n33_joint/REPORT.md](research/rstar11_n33_joint/REPORT.md),
+  with `verify_certificates.py` rerun by `scripts/verify_core.py`.
+  The new proof supersedes the withdrawn six-exception argument; it does
+  not revalidate the old restricted certificates.
+
+The $r=5$ scalar result $n\le27$ (conditional on SCAL), the explicit
+$r=8,n=4$ cover, and $r^*_\infty(11)\le8$ are unaffected. The main bracket
+remains $5\le r^*_\infty(11)\le8$; $r_{11}^*(n)\ge6$ is now proved
+unconditionally for $n\le33$, while the all-$n$ lower bound
+$r^*_\infty(11)\ge6$ remains `[open]`. $n=34$ is the next finite open
+case (59,832 negative pairs under the uniform schedule).
 
 <a id="s8"></a>
 ## S8. Certified prime staircase
@@ -329,7 +391,7 @@ $$
 \boxed{r^*_\infty(5)=3},\qquad
 \boxed{r^*_\infty(7)\in\{4,5\}},
 \qquad
-\boxed{r^*_\infty(11)\in[5,10]}.
+\boxed{r^*_\infty(11)\in[5,8]}.
 $$
 
 The official Erdős–Selfridge problem remains open.

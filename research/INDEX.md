@@ -61,7 +61,7 @@
 <a id="squarefree"></a>
 ## 平方自由覆盖与单个例外模数
 
-- 已接受的 $p=7$ 一般覆盖下界已推进到维数 12。依次看[加权前缀](../artifacts/weighted_prefix/PROOF.md)、[联合前缀](../artifacts/joint_prefix/PROOF.md)、[切片证明](../artifacts/slice_n12/PROOF.md)和[数量松弛的限制](../artifacts/slice_n12/BUDGET.md)。维数 13 必须重新考虑全部前缀形状。$r^*_\infty(7)\in\{4,5\}$ 仍为 [open]。
+- 已接受的 $p=7$ 一般覆盖下界已推进到维数 12。依次看[加权前缀](../artifacts/weighted_prefix/PROOF.md)、[联合前缀](../artifacts/joint_prefix/PROOF.md)、[切片证明](../artifacts/slice_n12/PROOF.md)和[数量松弛的限制](../artifacts/slice_n12/BUDGET.md)。维数 13 必须重新考虑全部前缀形状。$r^*_\infty(7)\in\{4,5\}$ 仍为 [open]。$p=11$ 有新验证的显式 8-可容许覆盖（$n=4$，61 个非单点盒），故 $5\le r^*_\infty(11)\le8$，见[记录](../artifacts/p11r8n4/FINDINGS.md)。修正为六元 x-degree 后的[完整扫描](../research/rstar11_six_tuple/REPORT.md)重新验证无 5-覆盖 for $n\le32$ 及 $r_{11}^*(5)\in\{7,8\}$；新的[$\kappa=2$ 联合证书](../research/rstar11_n33_joint/REPORT.md)覆盖全部 63,504 个六元度对并排除 $n=33$，故 $r_{11}^*(n)\ge6$ 对 $n\le33$ 成立。原“仅 6 个例外度对”的旧证明仍然**撤回**，结论由新方法重新建立。
 - [早期归约](horizon/review/REPORT.md)与[后续研究](stroud_implications/FINDINGS.md)讨论 HSW 的 $\tau_5=r^*_\infty(7)$、四个来源的 CRT 归约和用满四次的模数必须满足的加权条件。两套有限算术已复算，研究稿尚未提升为核心结论。
 - [Stroud 外部研究审计](stroud_audit/STROUD_AUDIT_REPORT.md)与[主张台账](stroud_audit/CLAIM_LEDGER.md)记录 [computer-assisted] 结论和原生求值信任边界。版本历史更正见后续研究第 1 节。Stroud 的 $\tau_7=6$ 限制仅模数 7 可以重复。这里没有把它赋给 $r^*_\infty(7)$。外部源码及 Lean 构建缓存不随仓库分发。
 - [旧研究审稿勘误](referee_audit/ERRATA_AND_REVISED_FINDINGS.md)和[复核](referee_followup/FINDINGS.md)说明逐历史估计出错的原因。[修正补证](referee_audit/REPAIRED_D_PROOF_v2.md)取代已标作废的 v1。

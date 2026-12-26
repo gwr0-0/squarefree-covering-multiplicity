@@ -135,3 +135,48 @@ The [reviewer's errata](research/strong_blockers_revision3_referee/ERRATA.md) co
 - The original final distance compared the output matrix with itself. The follow-up freezes each input before balancing and verifies positive entrywise distances for all 424 matrices.
 
 Only the affected finite checks lose evidentiary weight. No theorem was withdrawn. The [fourth draft](research/strong_blockers_revision4/RESPONSE.md) also clarifies the use of Lemma 6 and (7.4). For recovery above $1/4$ distinguish the manuscript's self-contained range from the [separate recovery input](STATUS.md#transversal-counts).
+
+## 21. 三值 degree 向量枚举错误
+
+The 2026-12-26 weighted-prefix finite claims for $p=11,r=5$ (and the
+$r=6,n=5$ check) are withdrawn. In the retained grid
+$G=[6]\times[8]\times[12]$, the $xy$ and $xz$ lists determine degree
+vectors $(r_i)$ and $(s_i)$ for all six $x$-values, each summing to five.
+The scripts instead enumerated
+`product(range(r+1), repeat=3)` and asserted 21 compositions; for the
+$r=6$ check they likewise used only three entries although $q_x=5$.
+Distributions spread over four, five or six $x$-values were omitted. The
+resulting 441 or 784 degree-pair sweeps, the claimed six exceptions at
+$n=33$, the unconditional $n\le32$ and $n\le33$ exclusions, and the claimed
+$r_{11}^*(5)\in\{7,8\}$ are therefore invalid as complete arguments.
+
+A direct six-tuple audit finds 30,750 negative degree pairs already at
+$n=33$ (not 6), and 59,832 at $n=34$ KSTAR (not 60). The nonuniform tables
+in `research/rstar11_n33/` and the exactifications in `.work/r3_prefix34/`
+verify only restricted three-label shape classes; they are not
+unconditional obstructions.
+
+**Partial restoration after the corrected sweep.** A full recomputation
+with correct six-entry $x$-degrees in `research/rstar11_six_tuple/` shows
+that all $252^2=63{,}504$ degree pairs are positive at $n=32$ (minimum
+gap/D $=0.434335684857\ldots$), and all $210^2=44{,}100$ five-entry pairs
+are positive for $r=6,n=5$ (minimum gap $11789/77$). Thus the
+unconditional $n\le32$ obstruction and $r_{11}^*(5)\in\{7,8\}$ are
+reinstated with the corrected checkers. The $n\le33$ exclusion and the
+six-exception claim remain withdrawn. The finite scalar result $n\le27$
+conditional on SCAL, the explicit $r=8,n=4$ cover and
+$r^*_\infty(11)\le8$ are unaffected. The old scripts and proofs are
+retained as historical drafts with `ERRATA.md` notices in
+`research/rstar11_analytic/` and `research/rstar11_n33/`.
+
+**Further update (same date):** the corrected six-tuple sweep combined
+with the new $\kappa=2$ shared-centre joint inequality and exact rational
+weight certificates now excludes $n=33$ again by a valid, different
+argument. The authoritative package is `research/rstar11_n33_joint/`; it
+verifies all 63,504 degree pairs (32,754 by positive separate gap; the
+remaining 30,750 via 5,721 $Y/Z$ shape classes with exact robust joint
+gaps at least $7.76800366566727/D>0$). Hence no 5-admissible cover exists
+for $p_1=11$ and $n\le33$, and $r_{11}^*(n)\ge6$ for $n\le33$. The old
+six-exception and restricted three-label certificate claims remain
+withdrawn as full proofs; the conclusion is established only by the new
+joint certificates.

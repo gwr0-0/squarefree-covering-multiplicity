@@ -23,7 +23,7 @@ The object is $r^*_\infty(p)$, the limiting minimum direction multiplicity for s
 - **Study** the [dimension-11 comparison](artifacts/weighted_prefix/PROOF.md), the [dimension-12 reduction](artifacts/joint_prefix/PROOF.md) and the [slice proof completing dimension 12](artifacts/slice_n12/PROOF.md). At dimension 13 start again with all pair shapes. Read the [limitations of count tests](artifacts/slice_n12/BUDGET.md) and [fixed prefix tests](artifacts/joint_prefix/LIMIT.md).
 - **Continue** the n=16 forgoing-tree MILP for the remaining root ranks, or derive a stronger integrality/cutting-plane argument. This is `[computer-assisted]` and only addresses forgoing trees.
 - **Search** for an explicit 4-admissible general cover at $n\ge13$, especially a genuinely non-forgoing one. Verify any candidate by exact enumeration before calling it a cover.
-- **Secondary target.** Tighten $5\le r^*_\infty(11)\le10$, for example by an explicit 5- or 6-admissible cover or a new obstruction.
+- **Secondary target.** Decide whether $r^*_\infty(11)\le7$: the bracket is now $5\le r^*_\infty(11)\le8$, the upper bound coming from the explicit [8-admissible cover](artifacts/p11r8n4/FINDINGS.md) at four primes. Try a 5-, 6- or 7-admissible cover or a new obstruction.
 - **Method limitation.** The best fixed schedule found at $n=11$ has $U_{11}>1$, so the old scalar-distortion route is not an all-n proof for $p_1=7$. Any new method must be checked against `RETRACTIONS.md`.
 
 ## Evidence discipline
