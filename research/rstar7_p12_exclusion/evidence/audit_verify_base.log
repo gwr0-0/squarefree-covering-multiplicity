@@ -1,0 +1,16 @@
+base records 1146 codes 1123
+done 100 mismatch 0 elapsed 7.6
+done 200 mismatch 0 elapsed 15.1
+done 300 mismatch 0 elapsed 23.1
+done 404 mismatch 0 elapsed 31.6
+done 500 mismatch 0 elapsed 40.1
+done 600 mismatch 0 elapsed 48.8
+done 700 mismatch 0 elapsed 57.4
+done 800 mismatch 0 elapsed 66.0
+done 900 mismatch 0 elapsed 74.1
+done 1000 mismatch 0 elapsed 82.2
+done 1100 mismatch 0 elapsed 92.8
+DONE records 1146 gap==pure True mismatches 0 elapsed 99.1
+total robust 863 nonrobust 283
+by source total/robust {'promoted_h5': (113, 113), 'published': (994, 746), 'accepted_root': (4, 4), 'cleanup': (35, 0)}
+h5 per_class matched 113 bad 0 []

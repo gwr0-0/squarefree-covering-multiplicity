@@ -225,3 +225,57 @@ session. None was previously an accepted tracked claim.
   points; other candidates had training holes as well. All saved/screened
   round-4 $P(12,4)$ candidates were separately disproved by an exact SAT
   hole oracle. Search-pool zero is not evidence of a cover.
+
+## 23. Session later on 2026-12-28: P(12,4) closure and structural corrections
+
+- **Completed P(12,4) exclusion supersedes the historical withdrawal.**
+  The earlier withdrawal in `.work/p12_struct/REPORT.md` correctly described
+  that report's omitted h=2/3 classes. A new, separate robust-only certificate
+  now closes all 458 four-edge classes and excludes P(12,4). The old
+  incomplete verifier is still not a proof and must never be cited as a
+  repaired version. Cite
+  [STATUS S12](STATUS.md#s12) and
+  [`research/rstar7_p12_exclusion/`](research/rstar7_p12_exclusion/REPORT.md).
+  The exclusion is conditional on the accepted S6b/S6d theorems and
+  saturation, and does **not** prove \(r^*_\infty(7)=5\).
+- **Only 439 tables are robust.** The exploratory `accepts/` directory
+  contains 442 tables. Three targeted f=1 tables
+  (`accept_1111222204142434_105_t13.txt`,
+  `accept_1111222204142434_105_t26.txt`,
+  `accept_1111222204142444_040_t33.txt`) have negative all-\(q\) robust
+  margins and are not part of the final proof. The archived proof uses the 439
+  robust tables in `research/rstar7_p12_exclusion/data/robust_accepts/`
+  (the working `accepts_no_targeted` set; 343 f=1, 79 f=2, 17 f=4), together
+  with the robust base records. The 439-set is not inclusion-minimal; a
+  greedy subset of 420 still closes all roots.
+- **Incomplete hole transport and pointwise coverage counts.** An earlier
+  partial-canonicalization fallback mapped an unused hole label to itself even
+  when that label could be occupied by the image of a fixed point. The valid
+  construction enumerates all block-preserving extensions; the old 101, 111,
+  113, and 112 “newly covered” depth-4 table counts were diagnostics, not pair
+  coverage. Under the complete adaptive recursion those four depth-4 tables
+  close zero pairs. The final robust tables are insensitive to this transport
+  issue. The corrected complete-transport baseline is 2,676 missing pairs
+  (h=2: 1,990; h=3: 686), which differs in one pair from the earlier cleanup
+  split but gives the same total.
+- **Not every all-\(n\) structural equality is valid for arbitrary covers.**
+  “Overloaded slice count equals high-arity hit count” holds only in a
+  compressed normal form; for an arbitrary minimal cover only
+  \[
+  \#\{\text{high-arity hits}\}\ge\#\{\text{overloaded slices}\}
+  \]
+  is asserted. The residual-slack and support-propagation lower bounds use
+  only this implication. The polynomial 2-orientation and univariate Hall
+  load theorems are new necessary conditions, but no general exclusion or
+  determination of \(r^*_\infty(7)\) follows; at \(n=13,14\) the former is
+  implied by numerical first-moment capacity bounds.
+- **Joint local conditions do not imply a cover.** A verified 292-box family
+  satisfies all-used, containment avoidance, capacity \(>1\), residual-slack,
+  the univariate Hall negation, and the 2-orientation condition, but is not a
+  cover and fails the roof conclusion. Do not present this collection of
+  necessary conditions as an all-\(n\) obstruction.
+- **Goal scope.** The P(12,4) finite target is now closed and frozen.
+  Remaining priorities are general \(Q_n\), \(n\ge13\), the general-\(Q_{13}\)
+  structural bridge, other four-coordinate slab targets, and a genuinely new
+  all-\(n\) obstruction. The official Erdős–Selfridge / Erdős #7 problem
+  remains separate and open.

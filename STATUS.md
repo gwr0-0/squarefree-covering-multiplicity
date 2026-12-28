@@ -1,6 +1,6 @@
 # Status of claims
 
-Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-26. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
+Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-28. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
 
 ## Standing external input
 
@@ -464,8 +464,129 @@ work. The main points are:
 
 The report also records finite conditional/search boundaries (cap-3 through
 $n=37$ under SCAL; exact fibre-union screening of relaxed $P(12,4)$
-candidates; CEGIS and $P(12,4)$ non-covers). None of these decides the main
-question. The official Erdős–Selfridge / Erdős #7 problem is separate.
+candidates; CEGIS and $P(12,4)$ non-covers). These are retained as boundaries;
+the finite target itself is now excluded in S12. The official Erdős–Selfridge /
+Erdős #7 problem is separate.
+
+<a id="s12"></a>
+## S12. Complete finite exclusion of $P(12,4)$
+
+**Status:** `[proved]`, conditional on the accepted S6b/S6d theorems and the
+saturation lemma; the finite certificate is `[verified]`.
+**Scope:** the finite target \(P(12,4)\), not the main value
+\(r^*_\infty(7)\).
+
+The target \(P(12,4)\) asks for a singleton-free 4-admissible family on
+\[
+Q_{12}=\prod_{i=1}^{12}[q_i],\qquad
+q=(3,7,9,13,15,19,25,27,33,37,39,43),
+\]
+covering \(Q_{12}\setminus Z_4\), with
+\(Z_4=\{0\}^4\times[15]\times\cdots\times[43]\).
+
+**Theorem.** No such family exists.
+
+The accepted S6b/S6d reduction leaves 458 four-edge classes in
+`artifacts/joint_prefix/levels.txt`, of which the 25 residual h=2/3 roots
+carried 2,676 open \((E,q)\) pairs under the complete-transport adaptive
+census. The archive supplies 439 new **robust** exact S6d specified-point
+tables (343 of size 1, 79 of size 2, and 17 of size 4), every one satisfying
+\[
+\operatorname{gap}_{S6d}(w,f)>\frac D9\max w.
+\]
+Together with 863 robust base table codes (746 published + 113 promoted h=5
++ 4 earlier accepted root tables), the robust-only adaptive recursion over
+all 458 roots and all 53,626 valid \((E,q)\) candidates gives **zero
+missing**. Hence \(P(12,4)\) is impossible. The full exact verifier and
+certificate data are in
+[research/rstar7_p12_exclusion/](research/rstar7_p12_exclusion/REPORT.md);
+it reruns all robust margins and the complete robust-only census.
+
+An independent clean-context audit reproduced the base count 2,676 and the
+zero final census on all 458 roots, verified all 439 robust tables with
+independent integer arithmetic, and checked the transport/recursion code.
+The audit is archived with the package. The four earlier accepted root tables
+are necessary; the 35 old cleanup records and all non-robust base records are
+not needed. The 439 accepts are not inclusion-minimal (a greedy subset of 420
+also closes everything); three further exploratory targeted tables are
+non-robust and are excluded from the final certificate.
+
+**Consequences and limits.** The implication
+\[
+P(12,4)\Longrightarrow B_{13}(7)\text{ 4-cover}\Longrightarrow r^*_\infty(7)=4
+\]
+is closed. The main bracket remains
+\[
+4\le r^*_\infty(7)\le5,\qquad r^*_\infty(7)\ \texttt{[open]}.
+\]
+This result does **not** prove \(r^*_\infty(7)=5\), does not exclude general
+\(Q_n\) covers for \(n\ge13\), and does not address the official
+Erdős–Selfridge / Erdős #7 problem. The chain uses S6b/S6d and exact finite
+arithmetic; it does not use SCAL.
+
+<a id="s13"></a>
+## S13. Further all-\(n\) structural bounds and their scope
+
+**Status:** intermediate `[proved]` bounds; the main bracket remains
+\(4\le r^*_\infty(7)\le5\) `[open]`.
+
+The package [research/p7_structural_round2/](research/p7_structural_round2/REPORT.md)
+collects the following additional bounds from the 2026-12-28 work. None
+excludes a general 4-admissible cover at \(n\ge13\).
+
+- `[proved]` **Univariate projection / Hall-load theorem.** For a
+  singleton-free \(k\)-admissible cover of \(Q_n\), for every assignment
+  \(i(T)\in T\) of each used direction to one coordinate, some coordinate
+  satisfies \(k\,m_i\ge q_i\), where \(m_i\) is the number of directions
+  assigned to \(i\). For \(k=4\) the equivalent Hall form is
+  \[
+  \text{cover}\implies\exists X\subseteq\Delta:\quad
+  |X|>\sum_{i\in N(X)}\left\lfloor\frac{q_i-1}{4}\right\rfloor.
+  \]
+  At \(n=13\) the maximum weight of a support satisfying the negation is the
+  exact integer value
+  \(W_I=232349258055163/585482039517375=0.396851\ldots>1/4\); hence this
+  obstruction is not implied by first-moment capacity. The continuous
+  relaxation is \(0.416350\ldots\).
+- `[proved]` **Residual-slack and support-propagation bounds.** At the
+  least cover dimension \(n\ge13\), with
+  \(U_i(n)=4(i-1)+\tau_i(n)\) and
+  \(\tau_i(n)=\#\{j:i\le j<n,\ q_{j+1}-q_j=2\}\), the number \(H_i\) of
+  coordinate-\(i\) values hit by high-arity directions obeys
+  \[
+  H_i\ge(q_i-U_i(n))_+.
+  \]
+  If \(O_i=(q_i-U_i(n))_+\), \(P=\{i:O_i>0\}\) and \(|P|=p\), then
+  \[
+  \sum_i H_i\ge\sum_i O_i+\delta(p),
+  \qquad \delta(1)=2,\ \delta(2)=1,\ \delta(0\text{ or }\ge3)=0.
+  \]
+  The summed residual lower bounds give only \(\sum_iH_i\ge\sum_iO_i=1\) at
+  \(n=13\); support propagation gives 3. At \(n=13\) this total already follows
+  from the earlier last-coordinate high-arity box (which hits at least three
+  coordinates), so it is a general propagation statement rather than a new
+  numerical improvement there. The equality "overloaded slices = high-arity
+  hits" holds only in a compressed normal form; the proof uses the valid
+  inequality \(H_i\ge\) overloaded slices.
+- `[proved]` **Polynomial 2-orientation load theorem.** For every choice of
+  a two-element subset \(R(T)\subset T\) for each used direction \(T\),
+  some coordinate satisfies \(2|\{T:i\in R(T)\}|\ge q_i\). An
+  avoiding-coordinate corollary is \(\exists j\ge2:
+  q_j\le2^{\deg_G(j)+1}\) for the 2-shadow \(G\). This is a new necessary
+  condition, but at \(n=13,14\) numerical load LP bounds show its negation is
+  already impossible by first-moment capacity, so it adds no exclusion there.
+- **Joint boundary.** A 292-box family was verified to satisfy all-used,
+  containment avoidance, capacity \(>1\), the residual-slack bound, the
+  univariate Hall negation, and the 2-orientation condition, yet not to be a
+  cover; it also fails the roof conclusion at an explicit point. Thus these
+  local conditions jointly do not suffice; roof/global cover information is
+  still needed. This is a boundary, not a counterexample to any cover
+  theorem.
+
+All structural claims above are independent of the \(P(12,4)\) question.
+Independent audits, exact optima, and boundary checks are archived in the
+package and its `evidence/` directory.
+
 
 ## Related research through 2026-12-26
 

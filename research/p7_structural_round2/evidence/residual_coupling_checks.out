@@ -1,0 +1,45 @@
+=== residual lower vectors and support-coupling bounds ===
+n=13  sumO= 1 |P|=1 delta=2  bound= 3  P=[(13, 1)]
+n=14  sumO= 4 |P|=2 delta=1  bound= 5  P=[(13, 1), (14, 3)]
+n=15  sumO= 3 |P|=2 delta=1  bound= 4  P=[(14, 2), (15, 1)]
+n=16  sumO= 6 |P|=3 delta=0  bound= 6  P=[(14, 2), (15, 1), (16, 3)]
+n=17  sumO= 9 |P|=4 delta=0  bound= 9  P=[(14, 2), (15, 1), (16, 3), (17, 3)]
+n=18  sumO= 6 |P|=4 delta=0  bound= 6  P=[(14, 1), (16, 2), (17, 2), (18, 1)]
+n=19  sumO= 9 |P|=5 delta=0  bound= 9  P=[(14, 1), (16, 2), (17, 2), (18, 1), (19, 3)]
+n=20  sumO=12 |P|=6 delta=0  bound=12  P=[(14, 1), (16, 2), (17, 2), (18, 1), (19, 3), (20, 3)]
+relaxation profile n=13: H=[(1, 1), (2, 1), (13, 1)], N_i<=min(q_i,U_i): PASS
+relaxation profile n=14: H=[(1, 1), (13, 1), (14, 3)], N_i<=min(q_i,U_i): PASS
+relaxation profile n=15: H=[(1, 1), (14, 2), (15, 1)], N_i<=min(q_i,U_i): PASS
+
+=== pair threshold rule and exact decomposition of U_i ===
+pair decomposition and threshold rule: PASS
+
+=== per-pair bipartite coupling (exhaustive over <=4 edges) ===
+max r3 = 1  max s = 4
+max (r3+s) = 5 ; r3=1,s=4 exists: True
+twin pair type (r3=1,s=4): [(0, 0), (0, 1), (0, 2), (1, 3)]
+slot realizations of min(q_i,U_i) for n=13,14,15: PASS
+explicit pair-graph realizations of the full strong-slot vector: PASS (n=13,14,15,20,30)
+
+=== all-direction tail capacities C_i (n=13,14,15) ===
+n=13, C_i<1 at: [(1, '30951598436548/34742890257075', 0.8908757506219579)]
+n=14, C_i<1 at: [(1, '33166503453488/34742890257075', 0.9546270678137958)]
+n=15, C_i<1 at: []
+
+=== local L_1=0 configurations at n=13,14 ===
+n=13 union volume = 88527211/123787755 = 0.715153215276
+      C_1          = 30951598436548/34742890257075 = 0.890875750622
+      union < C_1: True
+      pair-only capacity = 39963332161112/53225639956125 = 0.750828589267402 > union: True
+n=14 union volume = 959374553/1361665305 = 0.704559739811
+      C_1          = 33166503453488/34742890257075 = 0.954627067814
+      union < C_1: True
+      pair-only capacity = 5141822604533768/6440302434691125 = 0.7983821655388406 > union: True
+
+=== calibration against known witnesses ===
+p=5,r=3,n=8: q= [2, 4, 8, 10, 14, 16, 20, 26]  high-arity L= [2, 4, 8, 10, 14, 16, 20, 23]  sum= 97
+  generalized residual O= [0, 0, 0, 0, 1, 1, 2, 5]  sum= 9  |P|= 4  delta= 0
+p=7,r=5,n=5: q= [2, 6, 8, 12, 14]  high-arity L= [2, 5, 8, 7, 12]  sum= 34
+  generalized residual O= [0, 0, 0, 0, 0]  sum= 0
+
+ALL CHECKS PASS

@@ -1,0 +1,28 @@
+table keys with nonempty fixed: 926 noncanonical: 0
+root done 1111222204051424 keys 32 npq_so_far 10093 unsound 0 strict_subset 0
+root done 1111222204051444 keys 35 npq_so_far 21019 unsound 0 strict_subset 0
+root done 1111222204142434 keys 28 npq_so_far 33285 unsound 0 strict_subset 0
+root done 1111222204142435 keys 32 npq_so_far 43378 unsound 0 strict_subset 0
+root done 1111222204142440 keys 37 npq_so_far 55211 unsound 0 strict_subset 0
+root done 1111222204142444 keys 42 npq_so_far 72736 unsound 0 strict_subset 0
+root done 1111222204142445 keys 42 npq_so_far 84582 unsound 0 strict_subset 0
+root done 1111222204142544 keys 42 npq_so_far 96428 unsound 0 strict_subset 0
+root done 1111222204144044 keys 30 npq_so_far 106778 unsound 0 strict_subset 0
+root done 1111222204144445 keys 34 npq_so_far 117495 unsound 0 strict_subset 0
+root done 1111222204144454 keys 30 npq_so_far 129237 unsound 0 strict_subset 0
+root done 1111222204404144 keys 30 npq_so_far 139127 unsound 0 strict_subset 0
+root done 1111222204404445 keys 33 npq_so_far 149499 unsound 0 strict_subset 0
+root done 1111222204404454 keys 33 npq_so_far 160330 unsound 0 strict_subset 0
+root done 1111222204444546 keys 37 npq_so_far 171176 unsound 0 strict_subset 0
+root done 1111222204444554 keys 37 npq_so_far 182138 unsound 0 strict_subset 0
+root done 1111222204445464 keys 24 npq_so_far 192419 unsound 0 strict_subset 0
+root done 1111222240414243 keys 28 npq_so_far 203148 unsound 0 strict_subset 0
+root done 1111222240414244 keys 41 npq_so_far 218696 unsound 0 strict_subset 0
+root done 1111222240414445 keys 57 npq_so_far 240228 unsound 0 strict_subset 0
+root done 1111222240414454 keys 34 npq_so_far 250261 unsound 0 strict_subset 0
+root done 1111222240444546 keys 61 npq_so_far 273918 unsound 0 strict_subset 0
+root done 1111222240444554 keys 36 npq_so_far 284088 unsound 0 strict_subset 0
+root done 1111222244454647 keys 72 npq_so_far 305116 unsound 0 strict_subset 0
+root done 1111222244454654 keys 40 npq_so_far 315645 unsound 0 strict_subset 0
+TOTAL keys 932 P,q cases 315645 unsound 0 strict_subset 0
+strict subset examples (up to 5):

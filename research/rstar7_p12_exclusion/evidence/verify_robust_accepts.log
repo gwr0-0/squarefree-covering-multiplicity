@@ -1,0 +1,5 @@
+VERIFIED 439 robust tables; all pure==check.gap: True; all robust_margin>0: True
+Bytes identical to the 439 robust files in accepts/ (the 3 targeted files excluded).
+EXCLUDED targeted f1: accept_1111222204142434_105_t13.txt (root 1111222204142434, scode 105)
+EXCLUDED targeted f1: accept_1111222204142434_105_t26.txt (root 1111222204142434, scode 105)
+EXCLUDED targeted f1: accept_1111222204142444_040_t33.txt (root 1111222204142444, scode 040)

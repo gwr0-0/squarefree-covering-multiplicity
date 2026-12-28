@@ -362,6 +362,28 @@ def main() -> None:
         "PASS: exact kappa=2 joint certificates for all 34085 shape classes (n=34)",
     ], "n34 kappa2 certificates")
 
+    out = run(
+        "complete robust-only exclusion of P(12,4)",
+        [sys.executable, "research/rstar7_p12_exclusion/verify_p12.py"],
+    )
+    need(out, [
+        "robust table records: 1302 (published 746 + h5 113 + accepted-root 4 + new 439)",
+        "all 458 roots / 53,626 (E,q) candidates",
+        "missing: 0",
+        "PASS exact finite P(12,4) exclusion",
+    ], "P(12,4) exclusion")
+
+    out = run(
+        "second-round all-n structural arithmetic and boundaries",
+        [sys.executable, "research/p7_structural_round2/verify_structural.py"],
+    )
+    need(out, [
+        "residual-slack / support-propagation vectors: PASS",
+        "univariate Hall exact optima: PASS",
+        "292-box Hall-negative family (all-used, containment, hole, H13, no low-load 2-orientation, roof failure, capacity): PASS",
+        "PASS all-n structural round-2 arithmetic and boundary checks",
+    ], "round-2 structural bounds")
+
     print()
     print("Not rerun here: full p7 no-3 and shifted no-4 analytic-tail generators.")
     print("They are preserved with their logs under artifacts/p7cert and artifacts/smallprime_audit.")
