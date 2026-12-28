@@ -1,0 +1,30 @@
+{
+ "row": 45,
+ "n_input": 2232,
+ "n_masters": 19,
+ "per_master_true_bad": [
+  492,
+  492,
+  398,
+  542,
+  656,
+  978,
+  398,
+  492,
+  293,
+  282,
+  303,
+  293,
+  439,
+  396,
+  239,
+  120,
+  140,
+  165,
+  213
+ ],
+ "n_keep_calc": 60,
+ "matches_saved": true,
+ "matches_filter_summary": true,
+ "seconds": 149.70856189727783
+}

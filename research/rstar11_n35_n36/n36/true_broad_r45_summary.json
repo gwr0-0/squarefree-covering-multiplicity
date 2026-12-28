@@ -1,0 +1,127 @@
+{
+ "row": 45,
+ "orbit_file": "bad_line_orbits_tuned_r45.json",
+ "out_file": "true_broad_r45.json",
+ "n_input": 2232,
+ "n_keep": 60,
+ "n_drop": 2172,
+ "master_true_bad": [
+  492,
+  492,
+  398,
+  542,
+  656,
+  978,
+  398,
+  492,
+  293,
+  282,
+  303,
+  293,
+  439,
+  396,
+  239,
+  120,
+  140,
+  165,
+  213
+ ],
+ "masters": [
+  [
+   "weights/w_ga_row45.npz",
+   5,
+   2
+  ],
+  [
+   "weights/w_ga_row45.npz",
+   12,
+   5
+  ],
+  [
+   "weights/w_ga_row45.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_ga_row45.npz",
+   9,
+   4
+  ],
+  [
+   "weights/w_ga_row45.npz",
+   3,
+   1
+  ],
+  [
+   "weights/w_ga_row45.npz",
+   7,
+   2
+  ],
+  [
+   "weights/w_tuned_row45.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_tuned_row45.npz",
+   5,
+   2
+  ],
+  [
+   "weights/w_raw_row45.npz",
+   5,
+   2
+  ],
+  [
+   "weights/w_raw_row45.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_raw_row45.npz",
+   9,
+   4
+  ],
+  [
+   "weights/w_raw_row45.npz",
+   3,
+   1
+  ],
+  [
+   "weights/w_raw_row45.npz",
+   7,
+   2
+  ],
+  [
+   "weights/w_mix_row45_30.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_mix_row45_100.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_mix_row45_300.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_mix_row45_1000.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_mix_row45_3000.npz",
+   8,
+   3
+  ],
+  [
+   "weights/w_mix_row45_10000.npz",
+   8,
+   3
+  ]
+ ],
+ "seconds": 283.0735607147217
+}

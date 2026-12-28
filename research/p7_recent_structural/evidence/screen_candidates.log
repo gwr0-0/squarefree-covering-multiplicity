@@ -1,0 +1,9 @@
+opt2M_p6.npz dirs 781 boxes 3124 F 2000 U 42240 target 98000 ratio 0.4310204081632653 obstruction True time 7.36
+all4083_100k_v2.npz dirs 2046 boxes 8181 F 2000 U 41832 target 98000 ratio 0.4268571428571429 obstruction True time 12.94
+cart25_all.npz dirs 2552 boxes 10205 F 2000 U 41564 target 98000 ratio 0.42412244897959184 obstruction True time 15.66
+cegis_fib.npz dirs 781 boxes 3124 F 2000 U 43492 target 98000 ratio 0.44379591836734694 obstruction True time 9.61
+cegis_fib_all.npz dirs 2580 boxes 10317 F 2000 U 41728 target 98000 ratio 0.4257959183673469 obstruction True time 15.36
+master_W1000_s7_d4.npz dirs 487 boxes 808 F 2000 U 41536 target 98000 ratio 0.42383673469387756 obstruction True time 8.08
+opt100k_s11.npz dirs 781 boxes 3124 F 2000 U 42108 target 98000 ratio 0.4296734693877551 obstruction True time 10.42
+opt100k_long.npz dirs 781 boxes 3124 F 2000 U 41836 target 98000 ratio 0.42689795918367346 obstruction True time 8.03
+saved screen_candidates.json

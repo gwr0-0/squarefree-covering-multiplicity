@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-28",
+ "agent": "p11-rem8",
+ "baseline": {
+  "closed": 37250,
+  "total": 37258,
+  "unresolved": [
+   42,
+   44,
+   45,
+   84,
+   85,
+   147,
+   148,
+   258
+  ],
+  "source": ".work/p11_rem10/REPORT.md"
+ },
+ "new_closed_rows": [
+  42,
+  44,
+  45,
+  84,
+  85,
+  147,
+  148,
+  258
+ ],
+ "new_closed_count": 8,
+ "closed_total": 37258,
+ "unresolved_rows": [],
+ "unresolved_count": 0,
+ "n36_excluded": true,
+ "all_n_closed": false,
+ "method_summary": "Rows 45 and 85 closed by finite multi-master filters (19/22 masters) leaving 60 and 366 true-bad orbits, each with an exact big-integer residual certificate. Rows 42,44,84,147,148,258 closed by initial 22-master (20 distinct for row44) filters followed by greedy residual-weight masters that filter the true-bad set to zero (79,49,92,92,70,31 masters), independently rechecked exactly.",
+ "row45": {
+  "base_overcover": 2232,
+  "filter_masters": 19,
+  "true_bad": 60,
+  "dropped": 2172,
+  "residual_verified": 60,
+  "residual_kappa": "5/2",
+  "min_exact_gap_norm": 0.00024454257852396755,
+  "min_margin_ratio": 3208.582911162889
+ },
+ "row85": {
+  "base_overcover": 3442,
+  "filter_masters": 22,
+  "true_bad": 366,
+  "dropped": 3076,
+  "residual_verified": 366,
+  "residual_kappa": "5/2",
+  "min_exact_gap_norm": 1.8101037842756718e-05,
+  "min_margin_ratio": 237.49925696841254
+ },
+ "greedy_rows": {
+  "42": {
+   "base_over_cover": 5048,
+   "initial_masters": 22,
+   "T0_true_bad": 1213,
+   "greedy_masters": 79,
+   "final_remaining": 0,
+   "independent_chain_recheck": "PASS",
+   "residual_certificates_needed": 0
+  },
+  "44": {
+   "base_over_cover": 8384,
+   "initial_masters": 20,
+   "T0_true_bad": 1012,
+   "greedy_masters": 49,
+   "final_remaining": 0,
+   "independent_chain_recheck": "PASS",
+   "residual_certificates_needed": 0
+  },
+  "84": {
+   "base_over_cover": 4306,
+   "initial_masters": 22,
+   "T0_true_bad": 1737,
+   "greedy_masters": 92,
+   "final_remaining": 0,
+   "independent_chain_recheck": "PASS",
+   "residual_certificates_needed": 0
+  },
+  "147": {
+   "base_over_cover": 6231,
+   "initial_masters": 22,
+   "T0_true_bad": 1333,
+   "greedy_masters": 92,
+   "final_remaining": 0,
+   "independent_chain_recheck": "PASS",
+   "residual_certificates_needed": 0
+  },
+  "148": {
+   "base_over_cover": 2688,
+   "initial_masters": 22,
+   "T0_true_bad": 1093,
+   "greedy_masters": 70,
+   "final_remaining": 0,
+   "independent_chain_recheck": "PASS",
+   "residual_certificates_needed": 0
+  },
+  "258": {
+   "base_over_cover": 7018,
+   "initial_masters": 22,
+   "T0_true_bad": 526,
+   "greedy_masters": 31,
+   "final_remaining": 0,
+   "independent_chain_recheck": "PASS",
+   "residual_certificates_needed": 0
+  }
+ }
+}

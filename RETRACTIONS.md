@@ -187,3 +187,41 @@ pairs (255 orbits) reduce to 34,085 $Y/Z$ shape classes, all with exact
 integer robust joint certificates (minimum gap/$D=0.08898893030073493\ldots>0$).
 Thus no 5-admissible cover exists for $p_1=11$ and $n\le34$. The
 authoritative package is `research/rstar11_n34_joint/`.
+
+## 22. Session 2026-12-28: scratch scope corrections
+
+These corrections concern working arguments explored during the 2026-12-28
+session. None was previously an accepted tracked claim.
+
+- **Trivial general-cover hypothesis.** The assertion that
+  $Q_{12}=\prod_{i=1}^{12}[p_i-4]$ has no general 4-admissible cover when
+  singleton directions are allowed is false: $q_1=3\le4$, so the three
+  boxes of direction $\{1\}$ with $x_1=0,1,2$ cover $Q_{12}$. Conditional
+  consequences such as "if no general cover exists, then at least 13
+  high-arity directions through coordinate 13 and some hole of multiplicity
+  at least 49" are therefore vacuous and must not be cited as necessary
+  conditions. The nonvacuous replacement defines $H_0$ as the holes not
+  covered by the avoiding family or by projections of pair boxes; then
+  $H_0\ne\varnothing$ gives the high-arity conclusions. See
+  `research/p7_recent_structural/REPORT.md`.
+- **Incomplete prefix-empty term in a private-charge bound.** The scratch
+  bound $L_{\mathrm{tot}}\le4\Pi S(w)$ from the 49-slice averaging attempt
+  omitted private directions whose prefix is empty. The valid replacement is
+  \[
+  L_{\mathrm{tot}}\le4\Pi S(w)+4W(\Pi-1)\le4\Pi(S(w)+W).
+  \]
+  An explicit admissible private family gives ratio $1.4071>1$ to the old
+  bound. The negative conclusion that the 994 old tables fail the
+  sufficient averaged certificate remains true with the larger bound, but
+  the old sufficient condition must not be reused in its uncorrected form.
+  The definitions of \(L_{\mathrm{tot}},S(w),\Pi,W\) are in
+  `research/p7_recent_structural/evidence/p7_obstruction_slice_REPORT.md`
+  §5A.
+- **Training-pool zero holes are not coverage.** An earlier log for a
+  $P(12,4)$ optimizer reported 0 holes on a 100,000-point training pool
+  because of a bug that cleared selected boxes after fitting the pool;
+  that artifact is discarded. Corrected saved candidates that genuinely
+  reached 0 on finite training pools still had about $9\%$ holes on fresh
+  points; other candidates had training holes as well. All saved/screened
+  round-4 $P(12,4)$ candidates were separately disproved by an exact SAT
+  hole oracle. Search-pool zero is not evidence of a cover.

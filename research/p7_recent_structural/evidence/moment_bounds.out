@@ -1,0 +1,39 @@
+n=13 qn=49 d=1
+  first full  0.118535945
+  second full 0.045905409
+  roof first  1.941113954
+  SH delta* ~ 0.093487972
+n=14 qn=55 d=3
+  first full  0.109244180
+  second full 0.039379948
+  roof first  0.686549966
+  second high 3.675727741
+n=15 qn=57 d=1
+  first full  0.108603533
+  second full 0.039324115
+  roof first  2.168894080
+n=16 qn=63 d=3
+  first full  0.101098101
+  second full 0.034381571
+  roof first  0.759165871
+  second high 4.472839667
+n=17 qn=67 d=3
+  first full  0.097518963
+  second full 0.032270382
+  roof first  0.792865238
+  second high 4.870224473
+n=18 qn=69 d=1
+  first full  0.096970884
+  second full 0.032187471
+  roof first  2.476114676
+n=19 qn=75 d=3
+  first full  0.091279105
+  second full 0.028740405
+  roof first  0.857695187
+  second high 5.683692123
+n=20 qn=79 d=3
+  first full  0.088487915
+  second full 0.027213995
+  roof first  0.888121555
+  second high 6.088054436
+calibration: {'p5_r3_n8': {'bound2': '222033/2048000', 'bound2_f': 0.10841455078125, 'actual_delta': '33/44800', 'actual_f': 0.0007366071428571429, 'pass_': True}, 'p7_r5_n5': {'bound2': '675/1664', 'bound2_f': 0.40564903846153844, 'actual_approx': '0.048611', 'actual_f': 0.048611, 'pass_': True}}

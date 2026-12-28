@@ -9,7 +9,7 @@ Choose the question before choosing a verifier. The [research index](research/IN
 
 ## Checkpoint in one paragraph
 
-The object is $r^*_\infty(p)$, the limiting minimum direction multiplicity for squarefree box covers supported on consecutive primes starting at $p$. We know $r^*_\infty(5)=3$ (explicit cover plus all-n no-2 theorem) and $4\le r^*_\infty(7)\le5$. Moreover $r^*_\infty(p)\ge5$ for $p\ge11$, and the sharper certified staircase reaches $r^*_\infty(p)\ge46$ for $p\ge167$, conditional on the scalar comparison. The key unresolved question is whether $r^*_\infty(7)$ is 4 or 5. Forgoing-tree exclusions are solver-assisted and cover only a subclass.
+The object is $r^*_\infty(p)$, the limiting minimum direction multiplicity for squarefree box covers supported on consecutive primes starting at $p$. We know $r^*_\infty(5)=3$ (explicit cover plus all-n no-2 theorem) and $4\le r^*_\infty(7)\le5$. Moreover $r^*_\infty(p)\ge5$ for $p\ge11$, and the sharper certified staircase reaches $r^*_\infty(p)\ge46$ for $p\ge167$, conditional on the scalar comparison. The key unresolved question is whether $r^*_\infty(7)$ is 4 or 5. Forgoing-tree exclusions are solver-assisted and cover only a subclass; at $n=16$, 15 of its 16 root ranks are excluded and root rank 2 remains open. The finite $r=5$ shape-class closure at $p=11$ now reaches $n=36$ on the inherited exact baseline (eight final rows verified in the new package).
 
 ## First actions in a fresh session
 
@@ -21,7 +21,8 @@ The object is $r^*_\infty(p)$, the limiting minimum direction multiplicity for s
 
 - **Decide** whether a 4-admissible cover of $B_n(7)$ exists for some $n\ge13$. A witness would prove $r^*_\infty(7)=4$. An all-n obstruction for arbitrary overlapping covers would prove the value 5.
 - **Study** the [dimension-11 comparison](artifacts/weighted_prefix/PROOF.md), the [dimension-12 reduction](artifacts/joint_prefix/PROOF.md) and the [slice proof completing dimension 12](artifacts/slice_n12/PROOF.md). At dimension 13 start again with all pair shapes. Read the [limitations of count tests](artifacts/slice_n12/BUDGET.md) and [fixed prefix tests](artifacts/joint_prefix/LIMIT.md).
-- **Continue** the n=16 forgoing-tree MILP for the remaining root ranks, or derive a stronger integrality/cutting-plane argument. This is `[computer-assisted]` and only addresses forgoing trees.
+- **Forgoing-tree route (paused):** 15 of the 16 $n=16$ root ranks are excluded; root rank 2 remains open. This is `[computer-assisted]` and addresses only forgoing trees. See [STATUS S9](STATUS.md#s9).
+- **Structural bounds:** see [STATUS S11](STATUS.md#s11) and [research/p7_recent_structural/REPORT.md](research/p7_recent_structural/REPORT.md) for the last-coordinate and roof constraints, moment reload bounds, the block-lift obstruction, and the corrected scope limits.
 - **Search** for an explicit 4-admissible general cover at $n\ge13$, especially a genuinely non-forgoing one. Verify any candidate by exact enumeration before calling it a cover.
 - **Secondary target.** Decide whether $r^*_\infty(11)\le6$: the bracket is now $5\le r^*_\infty(11)\le7$, the upper bound coming from the explicit [7-admissible cover at n=9](artifacts/p11r7n9/FINDINGS.md). Try a 5- or 6-admissible cover or a new all-n obstruction.
 - **Method limitation.** The best fixed schedule found at $n=11$ has $U_{11}>1$, so the old scalar-distortion route is not an all-n proof for $p_1=7$. Any new method must be checked against `RETRACTIONS.md`.

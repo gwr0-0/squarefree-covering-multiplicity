@@ -313,11 +313,36 @@ established the following authoritative status:
   [research/rstar11_n34_joint/REPORT.md](research/rstar11_n34_joint/REPORT.md),
   with `threshold_n34.py` and `verify_certificates.py` rerun by
   `scripts/verify_core.py`.
+- `[computer-assisted]` **Finite shape-class closure at $n=36$ (inherited
+  baseline).** The inherited $n=36$ classification has 37,258 shape classes.
+  Starting from the 37,250-class baseline of the earlier working chain,
+  rows $42,44,45,84,85,147,148,258$ are now closed by exact finite
+  certificates: rows 45 and 85 by 60 and 366 point-deletion-robust weights,
+  and the other six rows by finite filters followed by greedy nonnegative
+  integer master weights that remove every remaining bad five-line orbit.
+  The eight archived closure checks and the final accounting
+  `37,258/37,258` all pass (`[verified]` for these eight rows and the
+  arithmetic). Hence, conditional on the inherited exact baseline, no
+  5-admissible cover exists at $p_1=11,n=36$, and by lifting for every
+  $n\le36$:
+  \[
+  r_{11}^*(n)\ge6\quad(n\le36).
+  \]
+  The $n=36$ construction uses the inherited general-allocation
+  $G3_\Lambda$ bound and filling/disjunction lemmas; the small closure
+  scripts and their support modules are in
+  [research/rstar11_n35_n36/](research/rstar11_n35_n36/REPORT.md), with the
+  full working report at
+  `research/rstar11_n35_n36/n36/REPORT.md`. The preceding 37,250 classes are
+  inherited from the earlier exact working chain; its derivation reports are
+  copied to `evidence/`, but its full certificate arrays are not duplicated
+  in this commit. A separate $n=35$ check is unnecessary: a cover at
+  $n\le35$ would lift to $n=36$.
 
 The $r=5$ scalar result $n\le27$ (conditional on SCAL) is unaffected.
 The main bracket is now $5\le r^*_\infty(11)\le7$;
-$r_{11}^*(n)\ge6$ is proved unconditionally for $n\le34$, while the
-all-$n$ lower bound $r^*_\infty(11)\ge6$ remains `[open]`. $n=35$ is the
+Subject to the inherited baseline, $r_{11}^*(n)\ge6$ for $n\le36$, while the
+all-$n$ lower bound $r^*_\infty(11)\ge6$ remains `[open]`. $n=37$ is the
 next finite open case for excluding 5-admissible covers.
 
 <a id="s8"></a>
@@ -374,7 +399,15 @@ Every row satisfies $U_N^++\mathrm{trunc}^++\mathrm{tail}^+=T^+<1$ as an exact `
 A finite rooted forgoing tree is a restricted recursive structure for an $r$-admissible cover. It does not represent every general cover. The excluded results concern **only** this subclass.
 
 - No finite 4-admissible forgoing tree with at most 15 split primes. This combines all-n construction bounds with corrected MILP exclusions through n=15. See `docs/originals/erdos7-round74-forgoing-n15-result.md` and the round72/73 reports.
-- At n=16 (primes through 67), only root ranks 0, 1, 3 (primes 7, 11, 17) returned infeasible. Other roots were killed while their root LP was still running, or not attempted. n=16 is therefore open. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/n16_forgoing/REPORT.md`.
+- At the time of the round-75 report, n=16 (primes through 67) had only root ranks 0, 1, 3 (primes 7, 11, 17) returning infeasible; other roots were killed while their root LP was still running, or not attempted. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/n16_forgoing/REPORT.md`.
+- Later scratch runs with only the four unconditional valid cuts
+  (`reach,boundary,rootf4,second`) returned infeasible for root ranks
+  $4,\ldots,15$. Together with ranks 0, 1, 3 this excludes 15 of the 16 root
+  ranks; root rank 2 (root prime 13) remains `[open]`, and long runs remained
+  in the root LP. The search is paused. No feasible forgoing tree was found.
+  This is still only the forgoing subclass. See
+  [research/p7_recent_structural/REPORT.md](research/p7_recent_structural/REPORT.md)
+  and its archived working report `evidence/p7_forgoing16_REPORT.md`.
 - The earlier n=12–14 claims were initially affected by a saturation-encoding bug and were later rebuilt and rerun. Only the rebuilt results are cited. See `RETRACTIONS.md`.
 
 These results do **not** prove $r^*_\infty(7)\ge6$, do **not** prove no general 4-cover, and do **not** affect the upper bound 5 from the explicit cover.
@@ -385,6 +418,54 @@ These results do **not** prove $r^*_\infty(7)\ge6$, do **not** prove no general 
 **Status:** `[proved]` for the stated LP feasibility observation; the proposed all-$n$ conclusion remains `[open]`.
 
 At n=13 and root prime 7, the full compact base LP plus the six valid cuts has minimum objective 7 and a feasible point. Padding by zeros makes the base LP feasible for all larger $n$. Hence the current linear base plus those six cuts cannot give an all-$n$ Farkas obstruction. The reduced base LP has a fractional star with value 4, showing where integrality enters. See `docs/originals/erdos7-round75-n16-partial-result.md` and `research/forgoing_alln_theorem/REPORT.md`.
+
+<a id="s11"></a>
+## S11. Recent $p=7$ structural bounds and scope limits
+
+**Status:** intermediate results; the main bracket remains
+$4\le r^*_\infty(7)\le5$ `[open]`.
+
+The [recent structural report](research/p7_recent_structural/REPORT.md)
+collects the valid bounds and corrected boundaries from the 2026-12-28
+work. The main points are:
+
+- `[proved]` **Last-coordinate high-arity requirement.** At $n=13$ (where
+  $q_{13}=49>48$), every singleton-free 4-admissible cover of $Q_{13}$ uses
+  a direction of size at least three containing coordinate $n$. More
+  generally, the same argument applies at the least dimension $n\ge13$
+  admitting a cover with $q_n>4(n-1)$; it does not apply at a nonminimal $n$
+  obtained by lifting a lower-dimensional cover.
+- `[proved]` **Roof theorem.** At the minimal cover dimension, if $A$ is the
+  subfamily avoiding $n$ and $H$ its holes, every $x\in H$ is covered by at
+  least $d_n=p_n-4n\ge1$ projections of high-arity boxes containing $n$;
+  these projections form a 4-admissible family and, together with $A$, an
+  8-admissible cover of $Q_{n-1}$.
+- `[proved]` **Reload upper bounds.** With
+  $P_k=\prod_{i<n}(1+k/q_i)$, the hole density of $A$ obeys
+  $$
+  \frac{|H|}{|Q_{n-1}|}\le\frac{r(P_1-1)}{q_n},
+  \qquad
+  \frac{|H|}{|Q_{n-1}|}\le
+  \frac{r^2(P_3-2P_1+1)-r(P_1-1)}{q_n(q_n-1)}.
+  $$
+  At $n=13,r=4$ the second bound is $0.0459054093\ldots$. These are upper
+  bounds only; no matching lower bound is known.
+- `[proved]` **Block-lift obstruction.** If coordinate alphabets
+  are partitioned into blocks of size one or two with at least $i$ size-two
+  blocks at coordinate $i$, no singleton-free 4-admissible block-lifted
+  family covers. This excludes the standard fully paired value lifts, not
+  general covers.
+- **Correction of scope.** The statement that $Q_{12}$ has no general
+  4-admissible cover when singleton directions are allowed is trivially
+  false ($q_1=3$); conditional consequences formerly drawn from it are
+  withdrawn. The old scratch surface-charge bound
+  $L_{\mathrm{tot}}\le4\Pi S(w)$ also needs the prefix-empty correction
+  $+4W(\Pi-1)$; the negative conclusion for the 994 old tables is unchanged.
+
+The report also records finite conditional/search boundaries (cap-3 through
+$n=37$ under SCAL; exact fibre-union screening of relaxed $P(12,4)$
+candidates; CEGIS and $P(12,4)$ non-covers). None of these decides the main
+question. The official Erdős–Selfridge / Erdős #7 problem is separate.
 
 ## Related research through 2026-12-26
 

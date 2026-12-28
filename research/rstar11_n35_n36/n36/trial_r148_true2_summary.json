@@ -1,0 +1,25 @@
+{
+ "row": 148,
+ "orbit_file": "bad_line_orbits_ga52_r148.json",
+ "out_file": "trial_r148_true2.json",
+ "n_input": 2688,
+ "n_keep": 1129,
+ "n_drop": 1559,
+ "master_true_bad": [
+  1129,
+  1198
+ ],
+ "masters": [
+  [
+   "weights/w_tuned_row148.npz",
+   99,
+   40
+  ],
+  [
+   "weights/w_raw_row148.npz",
+   5,
+   2
+  ]
+ ],
+ "seconds": 9.648253917694092
+}
