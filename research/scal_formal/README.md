@@ -8,9 +8,11 @@ free-box normalization/recovery are proved in Lean.**
 `SquarefreeBoxCover.recovery_full_cover`,
 `SquarefreeBoxCover.exists_full_cover_iff_exists_free_cover`, and
 `SquarefreeBoxCover.scal_of_cover` are fully checked; there is no
-`sorry`/`admit`/custom axiom, and `lake build SCAL` succeeds.  This directory
-lives under `research/scal_formal/`; it does not change any evidence label in
-`STATUS.md`, `RETRACTIONS.md`, or the root `README.md`.
+`sorry`/`admit`/custom axiom, and `lake build SCAL` succeeds.  The separate
+[evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) (2026-12-29)
+withdraws the former "conditional on SCAL" qualification for S1, S3, S4,
+S6, S7 and S8; their `[proved]` labels remain.  This directory under
+`research/scal_formal/` is what makes that withdrawal possible.
 
 The independent review [../scal_review/REPORT.md](../scal_review/REPORT.md)
 (verdict **ACCEPT WITH CORRECTIONS**) supplies the mathematical route.  The
@@ -20,8 +22,9 @@ ingredients, and the free-box normalization of review §1.1 (from an arbitrary
 \(\prod_i[p_i-r]\), together with the converse and the resulting
 `scal_of_cover` corollary).  It does **not** formalize the consecutive-prime
 specialization, the lift to \(r^*_\infty(p)\), or the downstream rational
-certificates; see “What is not here” below.  The repository's evidence labels
-therefore remain unchanged.
+certificates; see “What is not here” below.  The evidence-status audit
+withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
+S7 and S8; the `[proved]` labels remain.
 
 ## Files
 
@@ -176,10 +179,12 @@ finite-coordinate comparison sufficient for SCAL:
   the paper's full Lemma 2.5.
 - **No stage-union/conditional-atom version (review §5.3).**  The measure-level
   stage-union conclusion used by some structural reports is not stated here.
-- **No change to the repository's conditional evidence labels.**  In
-  particular, `STATUS.md` S1–S8 remain labelled as using SCAL; the present
-  formalization closes the scalar normalization and comparison nodes G1/G0/G0F
-  but not the downstream prime specialization, lift, or certificates G3/G4.
+- **No evidence label is upgraded beyond the SCAL audit.**  The
+  [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws
+  the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8 but
+  leaves their `[proved]` labels unchanged.  The audit still does not cover
+  the downstream rational/analytic-tail certificates or the lift to
+  \(r^*_\infty(p)\) (G3/G4).
 
 ## How it was checked
 
@@ -209,7 +214,8 @@ No `sorryAx` appears.  See [CHECK.txt](CHECK.txt) for the recorded output.
 3. Instantiate SCAL for the repository's concrete fixed schedules and combine
    with certified rational arithmetic (G3/G4).
 
-Do not change `STATUS.md` or the `[proved] using SCAL` labels merely because the
-scalar normalization and comparison are now machine-checked.  The external
-attribution, the prime specialization/lift, and the remaining downstream
-certificates still need separate documentation.
+The [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) records
+the resulting status change.  Do not further upgrade the `[proved]` labels to
+"fully machine-checked": the prime-sequence/lift definitions and the remaining
+downstream certificates still need separate formalization.  The mathematical
+attribution to Dai–Li–Li–Yi remains.

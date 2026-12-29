@@ -2,9 +2,13 @@
 
 Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-29. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
 
-## Standing external input
+<a id="standing-external-input"></a>
+## Standing scalar comparison (SCAL)
 
-The scalar certificates use SCAL, an external comparison input derived from
+The scalar certificates use the scalar comparison theorem SCAL. It is proved
+in Lean 4.37.1 with Mathlib v4.37.1 in `research/scal_formal/` (no `sorry`;
+`#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`), so it
+is no longer an external assumption. Its mathematical source is
 Dai–Li–Li–Yi, *On the moduli of distinct covering systems*,
 arXiv:2611.15110v1, §2 (Lemma 2.1, Lemma 2.5, Theorem 2.6) together with the
 counting rewrite recorded in the independent review
@@ -27,21 +31,27 @@ $$
 
 where $B_i\sim\mathrm{Bernoulli}(c_i/q_i)$ independently, $K_{j-1}=B_1+\cdots+B_{j-1}$, $\delta_j=1-1/c_j$, and $1\le c_j\le q_j$.
 
-**Audit and formalization (2026-12-29).** The independent review supplies
+**Evidence-status audit (2026-12-29).** The independent review supplies
 the free-box normalization (its §1.1), the comparison proof for the
 $r$-version (its §3.1–3.3), the extension to all $1\le c_i\le q_i$ (its
 §3.2), and the full-box variant used by S1 (its §1.2). The normalized
 free-box inequality, the full-box inequality, the free-box
-normalization/recovery of §1.1 in both directions, the existence
-equivalence, and the direct `scal_of_cover` corollary for arbitrary
-`AdmissibleFull` covers of $B_n(p)$ are proved in Lean 4.37.1 with Mathlib
-v4.37.1 in `research/scal_formal/`; `#print axioms` contains only
-`propext`, `Classical.choice`, `Quot.sound` and no `sorryAx`. This still
-does **not** formalize the prime specialization, the lift to
-$r^*_\infty$, or the downstream rational certificates. The results below
-keep their existing conditional evidence labels; no evidence label is
-upgraded by the review or the Lean proof. See
-`research/scal_review/REPORT.md` and `research/scal_formal/README.md`.
+normalization/recovery in both directions, the existence equivalence, and
+the direct `scal_of_cover` corollary for arbitrary `AdmissibleFull` covers
+of $B_n(p)$ are proved in Lean 4.37.1 with Mathlib v4.37.1 in
+`research/scal_formal/`; `#print axioms` contains only `propext`,
+`Classical.choice`, `Quot.sound` and no `sorryAx`.
+The [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)
+therefore withdraws the former "conditional on SCAL" qualification for S1,
+S3, S4, S6, S7 and S8: in this file `using SCAL` now refers to the internal
+Lean-verified theorem, not an external assumption. The `[proved]` labels
+remain. This is **not** a claim that the downstream exact rational
+computations, analytic-tail certificates, or the lift to the limit
+$r^*_\infty(p)$ are formalized in Lean; those keep their individual
+evidence descriptions. The Lean theorem is stated for arbitrary finite
+coordinate sizes $p_i\ge r+2$, so the consecutive-prime instance is
+immediate. See `research/scal_review/REPORT.md` and
+`research/scal_formal/README.md`.
 
 <a id="s1"></a>
 ## S1. All-$n$ no-2 theorem
@@ -365,7 +375,7 @@ established the following authoritative status:
   in this commit. A separate $n=35$ check is unnecessary: a cover at
   $n\le35$ would lift to $n=36$.
 
-The $r=5$ scalar result $n\le27$ (conditional on SCAL) is unaffected.
+The $r=5$ scalar result $n\le27$ (using the Lean-verified SCAL) is unaffected.
 The main bracket is now $5\le r^*_\infty(11)\le7$;
 Subject to the inherited baseline, $r_{11}^*(n)\ge6$ for $n\le36$, while the
 all-$n$ lower bound $r^*_\infty(11)\ge6$ remains `[open]`. $n=37$ is the
@@ -374,7 +384,7 @@ next finite open case for excluding 5-admissible covers.
 <a id="s8"></a>
 ## S8. Certified prime staircase
 
-**Status:** `[proved]` conditional on SCAL, with exact rational certificate identities verified by script.
+**Status:** `[proved]` using the Lean-verified SCAL, with exact rational certificate identities verified by script.
 
 The latest envelope is in `artifacts/staircase_more/REPORT.md` and `artifacts/staircase_more/certificates2.json`. It has 35 certified record rows and implies:
 

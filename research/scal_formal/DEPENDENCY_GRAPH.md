@@ -76,16 +76,17 @@ both the free-box and full-box normalized statements.  In particular,
 directions of review §1.1, and `scal_of_cover` combines normalization with
 G0 to obtain the scalar inequality directly from an arbitrary
 `AdmissibleFull` cover of \(B_n(p)\).  The downstream rational certificates
-G3 and their prime specializations/lifts G4 remain outside Lean.
-Accordingly, `STATUS.md` S1–S8 keep their conditional labels; the
-machine-checked statements do not include the downstream arithmetic or the
-lift to \(r^*_\infty(p)\).
+G3 and their lift G4 remain outside Lean.  The 2026-12-29
+[evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) accordingly
+withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
+S7 and S8; their `[proved]` labels remain.  The machine-checked statements
+do not include the downstream arithmetic or the lift to
+\(r^*_\infty(p)\).
 
 ## Pinning
 
-- Repository baseline: formalization commit `fad5d1b` (2026-12-29), on top of
-  `a44225b`; the §1.1 normalization formalization is added in the current
-  (uncommitted) working tree.
+- Repository baseline: formalization commits `fad5d1b` and `da102db`
+  (2026-12-29), on top of `a44225b`.
 - External comparison paper: arXiv:2611.15110v1 (2026-11-11).
 - Review: `research/scal_review/REPORT.md` (2026-12-29), ACCEPT WITH CORRECTIONS.
 - Lean: 4.37.1 / Mathlib v4.37.1, as pinned in `lean-toolchain` and

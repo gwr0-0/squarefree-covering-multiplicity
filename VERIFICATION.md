@@ -106,10 +106,13 @@ $B_n(p)$, all with no `sorry`. `#print axioms` for these six theorems lists
 only `propext`, `Classical.choice`, `Quot.sound`. The proof route is the
 independent review [research/scal_review/REPORT.md](research/scal_review/REPORT.md)
 (ACCEPT WITH CORRECTIONS) and its formalization notes are in
-[research/scal_formal/](research/scal_formal/README.md). This check does
-**not** formalize consecutive-prime specialization, the lift to
-$r^*_\infty(p)$, or the downstream rational certificates; the repository's
-conditional evidence labels are unchanged.
+[research/scal_formal/](research/scal_formal/README.md). The
+[evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)
+withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
+S7 and S8; the `[proved]` labels remain. This check does **not** formalize
+the lift to $r^*_\infty(p)$ or the downstream rational/analytic-tail
+certificates, and does not claim the full numerical theorems are
+machine-checked.
 
 The [Revision 3 referee programs](research/strong_blockers_revision3_referee/README.md) are preserved for reproducibility. Read the [corrections](RETRACTIONS.md) before interpreting the historical output. The two follow-up programs verify 67,756 recovery comparisons and 424 matrix distances on finite inputs. The Revision 2 referee programs run in temporary directories. The independent counting verifier uses `--verify independent_certificate.json` and does not regenerate the certificate.
 

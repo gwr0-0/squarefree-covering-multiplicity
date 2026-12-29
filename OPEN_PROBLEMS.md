@@ -49,7 +49,7 @@ Targets:
 
 ## 3. Higher staircase
 
-The current certified staircase gives $r^*_\infty(p)\ge46$ for all $p\ge167$, conditional on SCAL. Extending to higher $r$ or studying the asymptotic slope is open. This is a secondary direction, not needed for the central p=7 question, and offers no direct route to the official problem.
+The current certified staircase gives $r^*_\infty(p)\ge46$ for all $p\ge167$, using the Lean-verified SCAL theorem (the former conditional-on-SCAL qualification was withdrawn by the 2026-12-29 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)). Extending to higher $r$ or studying the asymptotic slope is open. This is a secondary direction, not needed for the central p=7 question, and offers no direct route to the official problem.
 
 ## 4. General versus forgoing covers
 
@@ -61,7 +61,7 @@ The official problem allows distinct odd moduli with prime powers and includes a
 
 ## 6. Verification/formalization opportunities
 
-- The normalized free-box and full-box SCAL inequalities and the free-box normalization/recovery are now machine-checked in Lean 4.37.1 (`research/scal_formal`), including the `scal_of_cover` corollary for arbitrary $B_n(p)$ covers; remaining formal verification targets include the prime specialization/lift to $r^*_\infty(p)$, the general comparison/Lorentz–Tchen statement, and the finite DP certificates.
+- The normalized free-box and full-box SCAL inequalities and the free-box normalization/recovery are now machine-checked in Lean 4.37.1 (`research/scal_formal`), including the `scal_of_cover` corollary for arbitrary $B_n(p)$ covers; the 2026-12-29 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8. Remaining formal verification targets include the lift to $r^*_\infty(p)$, the general comparison/Lorentz–Tchen statement, and the finite DP certificates.
 - A standalone exact checker for the analytic-tail certificates (currently internal audit scripts, not a proof assistant).
 - A fully independent replay of the solver-assisted forgoing arguments (solver status alone is not a certificate).
 - A minimal, version-pinned container for the heavy certificate scripts.

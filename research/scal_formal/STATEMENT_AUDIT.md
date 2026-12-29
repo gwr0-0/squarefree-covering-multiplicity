@@ -116,6 +116,8 @@ and the declaration-to-review-section cross-reference.
 This verifies the normalized free-box inequality, the full-box inequality,
 the review §1.1 free-box normalization/recovery, the existence equivalence,
 and the direct `scal_of_cover` corollary from an arbitrary `AdmissibleFull`
-cover of `B_n(p)`.  It does **not** formalize the prime specialization, the
-lift to \(r^*_\infty(p)\), or the downstream rational certificates.  The
-repository's conditional evidence labels are unchanged.
+cover of `B_n(p)`.  It does **not** formalize the lift to
+\(r^*_\infty(p)\) or the downstream rational certificates.  The
+[evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws
+the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8; the
+`[proved]` labels remain.

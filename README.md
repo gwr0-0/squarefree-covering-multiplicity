@@ -28,7 +28,7 @@ A box fixes one residue on each coordinate in a nonempty set $S$, its **directio
 | 7 | $r_7^*(n)=5$ for $5\le n\le12$ and $4\le r^*_\infty(7)\le5$. The finite target $P(12,4)$ is excluded. | [All-dimension lower bound](STATUS.md#s4) · [5-cover](STATUS.md#s5) · [Obstruction through 12](STATUS.md#s6d) · [Recent structural bounds](research/p7_recent_structural/REPORT.md) · [Finite $P(12,4)$ exclusion](STATUS.md#s12) · [Repair of the all-fifteen census](research/rstar7_p12_exclusion_repair/REPORT.md) · [Further structural bounds](research/p7_structural_round2/REPORT.md) · [Isolated-hole and roof bounds](research/p7_structural_round3/REPORT.md) |
 | 11 and above | $5\le r^*_\infty(11)\le7$, with $r_{11}^*(5)\in\{7,8\}$, finite $r=5$ shape-class closure through $n=36$ (inherited baseline; see scope), and $r_{11}^*(n)\ge6$ for $n\le36$ subject to that baseline. The lower bound 5 holds for all $p\ge11$ and reaches 46 for $p\ge167$. | [Repaired certificate](STATUS.md#s7) · [Explicit r=7, n=9 cover](artifacts/p11r7n9/FINDINGS.md) · [Corrected finite sweep](research/rstar11_six_tuple/REPORT.md) · [Joint closure at n=33](research/rstar11_n33_joint/REPORT.md) · [Joint closure at n=34](research/rstar11_n34_joint/REPORT.md) · [n=36 closure](research/rstar11_n35_n36/REPORT.md) · [Prime staircase](STATUS.md#s8) |
 
-The all-dimension lower bounds above use the [scalar comparison theorem (SCAL)](STATUS.md#standing-external-input). The finite slice proof retains shared box positions across slices. A single 4-cover at any $n\ge13$ would settle the [main open question](OPEN_PROBLEMS.md) at 4. Proving 5 requires excluding arbitrary overlapping covers in all remaining dimensions. The finite target $P(12,4)$ is now completely excluded ([S12](STATUS.md#s12)), with the 2026-12-29 strict all-fifteen allocation repair archived in [research/rstar7_p12_exclusion_repair](research/rstar7_p12_exclusion_repair/REPORT.md); this closes the corresponding finite route to a 4-cover but does not prove the value is 5. [Solver exclusions through 15](STATUS.md#s9) apply only to forgoing trees. At \(n=16\), 15 of the 16 root ranks have been excluded in that subclass; root rank 2 remains open.
+The all-dimension lower bounds above use the [scalar comparison theorem (SCAL)](STATUS.md#standing-external-input), now proved in Lean 4.37.1. The finite slice proof retains shared box positions across slices. A single 4-cover at any $n\ge13$ would settle the [main open question](OPEN_PROBLEMS.md) at 4. Proving 5 requires excluding arbitrary overlapping covers in all remaining dimensions. The finite target $P(12,4)$ is now completely excluded ([S12](STATUS.md#s12)), with the 2026-12-29 strict all-fifteen allocation repair archived in [research/rstar7_p12_exclusion_repair](research/rstar7_p12_exclusion_repair/REPORT.md); this closes the corresponding finite route to a 4-cover but does not prove the value is 5. [Solver exclusions through 15](STATUS.md#s9) apply only to forgoing trees. At \(n=16\), 15 of the 16 root ranks have been excluded in that subclass; root rank 2 remains open.
 
 **SCAL audit and Lean formalization (2026-12-29).** The independent [SCAL
 review](research/scal_review/REPORT.md) verdict is ACCEPT WITH CORRECTIONS:
@@ -40,11 +40,15 @@ the existence equivalence, and the direct `scal_of_cover` corollary for
 arbitrary $r$-admissible $B_n(p)$ covers are machine-checked in Lean
 4.37.1 / Mathlib v4.37.1 in
 [research/scal_formal](research/scal_formal/README.md), with only the
-standard axioms `propext`, `Classical.choice`, `Quot.sound`. Prime
-specialization, the lift to $r^*_\infty$, and downstream rational
-certificates are not formalized; the resulting evidence labels remain
-conditional as recorded in [STATUS.md](STATUS.md), and no evidence label is
-upgraded by this formalization.
+standard axioms `propext`, `Classical.choice`, `Quot.sound`. The
+[evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)
+therefore withdraws the former "conditional on SCAL" qualification for
+S1, S3, S4, S6, S7 and S8; the `[proved]` labels remain. The Lean theorem
+is stated for arbitrary finite coordinate sizes, so the consecutive-prime
+instance is immediate. The downstream exact rational computations,
+analytic-tail certificates, and the lift to $r^*_\infty$ are not
+formalized in Lean and keep their individual evidence descriptions; this
+is not a claim that the full numerical theorems are machine-checked.
 
 ## Independent transversals
 

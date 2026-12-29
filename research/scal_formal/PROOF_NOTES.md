@@ -145,5 +145,7 @@ the rows above:
   (`SCAL-U`, review §5.3) statement are not separately formalized; the Lean
   comparison is the self-contained special case needed for SCAL.
 
-These omissions are stated so that no evidence label in `STATUS.md` is
-silently upgraded.
+The [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md)
+withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
+S7 and S8; their `[proved]` labels remain.  These omissions are stated so
+that no evidence label is silently upgraded to "fully machine-checked".
