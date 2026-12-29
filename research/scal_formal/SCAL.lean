@@ -2,6 +2,7 @@ module
 
 public import ScalFormal.Defs
 public import ScalFormal.Proof
+public import ScalFormal.Normalization
 
 open scoped BigOperators
 
@@ -36,6 +37,10 @@ theorem scal_full_statement
 
 #print axioms SquarefreeBoxCover.scal_statement
 #print axioms SquarefreeBoxCover.scal_full_statement
+#print axioms SquarefreeBoxCover.normalization_free_cover
+#print axioms SquarefreeBoxCover.recovery_full_cover
+#print axioms SquarefreeBoxCover.exists_full_cover_iff_exists_free_cover
+#print axioms SquarefreeBoxCover.scal_of_cover
 
 end
 

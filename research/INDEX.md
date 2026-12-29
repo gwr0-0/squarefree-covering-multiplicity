@@ -68,7 +68,7 @@
 - [Stroud 外部研究审计](stroud_audit/STROUD_AUDIT_REPORT.md)与[主张台账](stroud_audit/CLAIM_LEDGER.md)记录 [computer-assisted] 结论和原生求值信任边界。版本历史更正见后续研究第 1 节。Stroud 的 $\tau_7=6$ 限制仅模数 7 可以重复。这里没有把它赋给 $r^*_\infty(7)$。外部源码及 Lean 构建缓存不随仓库分发。
 - [旧研究审稿勘误](referee_audit/ERRATA_AND_REVISED_FINDINGS.md)和[复核](referee_followup/FINDINGS.md)说明逐历史估计出错的原因。[修正补证](referee_audit/REPAIRED_D_PROOF_v2.md)取代已标作废的 v1。
 - **2026-12-26 查新**：[平方自由盒覆盖查新报告](literature_squarefree/REPORT.md)（[查询日志](literature_squarefree/QUERIES.tsv) · [关键来源](literature_squarefree/SOURCES.tsv)）。211 组查询式覆盖 arXiv、Crossref、zbMATH、OpenAlex、GitHub 与公开网页；结论为 [searched]，绝对优先权仍 [open]。最接近的是 HSW 的 $\tau_p$ 单素数重复模型、KKL 的一般有界重数定理和 Balister–Walker Mackay 的 $M$-覆盖；未发现本仓库核心数值、区间和有限证书的公开先例。引用时必须继续区分 $r^*_\infty(p)$ 与 $\tau_p$，并写明 SCAL 外部输入。
-- **SCAL 审稿与 Lean 形式化（2026-12-29）**：[独立审稿报告](scal_review/REPORT.md)（ACCEPT WITH CORRECTIONS）和 [Lean 形式化目录](scal_formal/README.md)。审稿把 SCAL 归属于 arXiv:2611.15110v1 §2 的失真比较（Lemma 2.1、Lemma 2.5、Theorem 2.6）加 $r$-重复计数改写，不是原文直接定理；同时补出自由盒归一化、$c>2$ 延拓和 S1 所用整盒变体。归一化后的自由盒与整盒 SCAL 已在 Lean 4.37.1 中证明（无 `sorry`，公理仅 `propext`、`Classical.choice`、`Quot.sound`）。任意 $B_n(p)$ 覆盖到自由盒的归一化、素数特化、$r^*_\infty$ 提升和下游有理数证书**尚未形式化**；结论仍条件于 arXiv:2611.15110v1 Theorem 2.6，`using SCAL` 标签不升级。
+- **SCAL 审稿与 Lean 形式化（2026-12-29）**：[独立审稿报告](scal_review/REPORT.md)（ACCEPT WITH CORRECTIONS）和 [Lean 形式化目录](scal_formal/README.md)。审稿把 SCAL 归属于 arXiv:2611.15110v1 §2 的失真比较（Lemma 2.1、Lemma 2.5、Theorem 2.6）加 $r$-重复计数改写，不是原文直接定理；同时补出自由盒归一化、$c>2$ 延拓和 S1 所用整盒变体。归一化后的自由盒与整盒 SCAL、任意 $B_n(p)$ 覆盖到自由盒的归一化/恢复两个方向（§1.1）、存在性等价以及直接推论 `scal_of_cover` 已在 Lean 4.37.1 中证明（无 `sorry`，公理仅 `propext`、`Classical.choice`、`Quot.sound`）。素数特化、$r^*_\infty$ 提升和下游有理数证书**尚未形式化**；`using SCAL` 证据标签不升级，剩余条件见 `STATUS.md`。
 
 <a id="rough"></a>
 ## 大素因子覆盖

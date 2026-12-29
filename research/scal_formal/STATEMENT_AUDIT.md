@@ -23,6 +23,10 @@ corrections are recorded below.
 | free-box \(U_n^{(r)}(c)\) | `U q r c` | coefficient \(r(2^{K_{j-1}}-1)/q_j\) |
 | full-box \(\widetilde U_n^{(r)}(c)\) | `Ufull p r c` | coefficient \(r\,2^{K_{j-1}}/p_j\), used by the S1 no-2 theorem |
 | conclusion for all \(1\le c_i\le q_i\) | `scal_statement` / `scal_full_statement` | `hc : ∀ i, 1 ≤ c i ∧ c i ≤ ...` |
+| free-box normalization direction | `normalization_free_cover` | `AdmissibleFull r p F` ⇒ `Admissible r (p-r) G` with `Covers` |
+| recovery direction | `recovery_full_cover` | restores the `r` missing singleton boxes per coordinate |
+| cover-existence equivalence | `exists_full_cover_iff_exists_free_cover` | forward and backward normalization under `n>0`, `r≥1`, `p i ≥ r+2` |
+| SCAL from an arbitrary \(B_n(p)\) cover | `scal_of_cover` | derived from `normalization_free_cover` plus `scal_statement_proof` |
 
 ## Answers from the independent review
 
@@ -55,15 +59,29 @@ The questions raised in the previous draft are now answered as follows.
    does not imply the r-admissible statement directly. The Lean file now has
    `scal_full_statement` for this variant.
 
+## Normalization mapping (review §1.1)
+
+`normalization_free_cover` keeps, at each coordinate, the values not used by
+singleton directions (at most `r` of them) and selects `p i - r` of them; boxes
+whose fixed values lie outside the selected subset are discarded.  The
+converse `recovery_full_cover` embeds `Fin (p i - r)` as the first values and
+adds the `r` remaining singleton boxes at each coordinate.
+`exists_full_cover_iff_exists_free_cover` is the resulting equivalence, and
+`scal_of_cover` applies `normalization_free_cover` before
+`scal_statement_proof`.  The hypotheses `0 < n`, `1 ≤ r`, and `r + 2 ≤ p i` are
+retained explicitly; `p i ≥ r + 2` gives `q i = p i - r ≥ 2` for the scalar
+statement.
+
 ## Remaining scope differences / caution
 
 1. **Consecutive primes are not built in.** `scal_statement` takes arbitrary
    `q : Fin n → ℕ` with `q i ≥ 2`. This is the reviewed general form; the
    repository's \(q_i=p_i-r\) case is an immediate specialization.
-2. **Already normalized cover.** `Covers q F` is a cover of the full product
-   `∏ Fin (q i)` by boxes whose directions have size at least two. The
-   step from an arbitrary cover of \(B_n(p)\) is reviewed in §1.1 but not
-   formalized in Lean.
+2. **Already normalized cover in `scal_statement`.** `Covers q F` is a cover
+   of the full product `∏ Fin (q i)` by boxes whose directions have size at
+   least two. The step from an arbitrary `AdmissibleFull` cover of `B_n(p)`
+   is now formalized in `ScalFormal/Normalization.lean` and exposed as
+   `scal_of_cover`; the hypothesis of `scal_statement` itself is unchanged.
 3. **`F` is a list, not a set.** Direction multiplicity is the number of
    entries with that direction. Repeated identical boxes count; this only
    strengthens the assumption and is harmless for the cover implication.
@@ -89,13 +107,15 @@ The questions raised in the previous draft are now answered as follows.
 ## Current verification status
 
 As of 2026-12-29, `SCAL.lean` compiles under Lean 4.37.1 with Mathlib
-v4.37.1 and both theorems are fully proved (no `sorry`).  `#print axioms` for
-each theorem reports only `[propext, Classical.choice, Quot.sound]`; there is
+v4.37.1 and the normalized SCAL theorems plus the normalization/recovery
+theorems are fully proved (no `sorry`).  `#print axioms` for each of the six
+main theorems reports only `[propext, Classical.choice, Quot.sound]`; there is
 no `sorryAx`.  See [PROOF_NOTES.md](PROOF_NOTES.md) for the proof architecture
 and the declaration-to-review-section cross-reference.
 
-This verifies the normalized free-box inequality and the full-box inequality.
-It does **not** add a Lean proof of the review §1.1 free-box normalization
-from an arbitrary r-admissible cover of `B_n(p)`, nor of the downstream
-rational certificates.  The repository's conditional evidence labels are
-unchanged.
+This verifies the normalized free-box inequality, the full-box inequality,
+the review §1.1 free-box normalization/recovery, the existence equivalence,
+and the direct `scal_of_cover` corollary from an arbitrary `AdmissibleFull`
+cover of `B_n(p)`.  It does **not** formalize the prime specialization, the
+lift to \(r^*_\infty(p)\), or the downstream rational certificates.  The
+repository's conditional evidence labels are unchanged.

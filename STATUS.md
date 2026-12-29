@@ -31,15 +31,17 @@ where $B_i\sim\mathrm{Bernoulli}(c_i/q_i)$ independently, $K_{j-1}=B_1+\cdots+B_
 the free-box normalization (its §1.1), the comparison proof for the
 $r$-version (its §3.1–3.3), the extension to all $1\le c_i\le q_i$ (its
 §3.2), and the full-box variant used by S1 (its §1.2). The normalized
-free-box inequality and the full-box inequality are both proved in Lean
-4.37.1 with Mathlib v4.37.1 in `research/scal_formal/`; `#print axioms`
-contains only `propext`, `Classical.choice`, `Quot.sound` and no `sorryAx`.
-This does **not** formalize the free-box normalization from arbitrary
-$B_n(p)$ covers, the prime specialization, the lift to $r^*_\infty$, or the
-downstream rational certificates. The results below remain conditional on
-arXiv:2611.15110v1 Theorem 2.6; no evidence label is upgraded by the review
-or the Lean proof. See `research/scal_review/REPORT.md` and
-`research/scal_formal/README.md`.
+free-box inequality, the full-box inequality, the free-box
+normalization/recovery of §1.1 in both directions, the existence
+equivalence, and the direct `scal_of_cover` corollary for arbitrary
+`AdmissibleFull` covers of $B_n(p)$ are proved in Lean 4.37.1 with Mathlib
+v4.37.1 in `research/scal_formal/`; `#print axioms` contains only
+`propext`, `Classical.choice`, `Quot.sound` and no `sorryAx`. This still
+does **not** formalize the prime specialization, the lift to
+$r^*_\infty$, or the downstream rational certificates. The results below
+keep their existing conditional evidence labels; no evidence label is
+upgraded by the review or the Lean proof. See
+`research/scal_review/REPORT.md` and `research/scal_formal/README.md`.
 
 <a id="s1"></a>
 ## S1. All-$n$ no-2 theorem

@@ -1,28 +1,42 @@
 2026-12-29 — Lean 4.37.1 / Mathlib v4.37.1
-Environment: workspace-local elan toolchain; lakefile.toml and lake-manifest.json in this directory.
+Environment: workspace-local toolchain; lakefile.toml and lake-manifest.json in this directory.
 
 Command:
   lake build SCAL
 
 Result:
-  Build completed successfully (6676 jobs).
-  Both target theorems are proved without `sorry`.
+  Build completed successfully (6678 jobs).
+  The normalized SCAL statements and the free-box normalization/recovery are
+  proved without `sorry`.
   Final output:
     'SquarefreeBoxCover.scal_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SquarefreeBoxCover.scal_full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.normalization_free_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.recovery_full_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.exists_full_cover_iff_exists_free_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.scal_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Frozen-check:
   #print axioms SquarefreeBoxCover.scal_statement
     depends on axioms: [propext, Classical.choice, Quot.sound]
   #print axioms SquarefreeBoxCover.scal_full_statement
     depends on axioms: [propext, Classical.choice, Quot.sound]
+  #print axioms SquarefreeBoxCover.normalization_free_cover
+    depends on axioms: [propext, Classical.choice, Quot.sound]
+  #print axioms SquarefreeBoxCover.recovery_full_cover
+    depends on axioms: [propext, Classical.choice, Quot.sound]
+  #print axioms SquarefreeBoxCover.exists_full_cover_iff_exists_free_cover
+    depends on axioms: [propext, Classical.choice, Quot.sound]
+  #print axioms SquarefreeBoxCover.scal_of_cover
+    depends on axioms: [propext, Classical.choice, Quot.sound]
 
 There is no `sorryAx`.  A scan of all `.lean` files in this directory for
 `sorry`, `admit`, `native_decide`, `unsafe`, and `axiom` found none.
 
-Only the normalized free-box statement `scal_statement` and the full-box
-statement `scal_full_statement` are formalized here.  The §1.1 free-box
-normalization from arbitrary r-admissible covers of B_n(p), the downstream
-rational certificates, and the stage-union variant are not formalized; see
-README.md and PROOF_NOTES.md.  No evidence label in STATUS.md is changed by
-this directory.
+The normalized free-box statement `scal_statement`, the full-box statement
+`scal_full_statement`, the review §1.1 free-box normalization
+`normalization_free_cover` and recovery `recovery_full_cover`, the existence
+equivalence, and the combined corollary `scal_of_cover` are formalized here.
+The prime specialization, the downstream rational certificates, and the lift
+to r^*_\infty(p) are not formalized; see README.md and PROOF_NOTES.md.  No
+evidence label in STATUS.md is changed by this directory.

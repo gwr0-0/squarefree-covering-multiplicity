@@ -1,7 +1,8 @@
 # SCAL proof-obligation dependency graph
 
 Updated 2026-12-29 after the independent review
-[../scal_review/REPORT.md](../scal_review/REPORT.md) (ACCEPT WITH CORRECTIONS).
+[../scal_review/REPORT.md](../scal_review/REPORT.md) (ACCEPT WITH CORRECTIONS)
+and the subsequent Lean formalization of its §1.1 free-box normalization.
 This is a mathematical/formalization dependency map, not a verified proof DAG.
 "Reviewed" means the review supplies a written mathematical derivation;
 "Lean" describes what is machine-checked in this directory.
@@ -12,7 +13,7 @@ This is a mathematical/formalization dependency map, not a verified proof DAG.
 |---|---|---|---|
 | **G0** | `scal_statement`: normalized r-admissible cover ⇒ `1 ≤ U q r c` for all `1≤c≤q` | review §1, §3; repository SCAL | **formally proved (`scal_statement_proof`), no `sorry`** |
 | **G0F** | `scal_full_statement`: full-box version (singleton directions allowed) | review §1.2, coefficient \(r2^{K_{j-1}}/p_j\) | **formally proved (`scal_full_statement_proof`), no `sorry`** |
-| G1 | Free-box normalization/equivalence between `B_n(p)` covers and singleton-free covers of \(\prod_i\mathrm{Fin}(p_i-r)\) | review §1.1 | **not formalized in Lean** |
+| G1 | Free-box normalization/equivalence between `B_n(p)` covers and singleton-free covers of \(\prod_i\mathrm{Fin}(p_i-r)\) | review §1.1; Lean file `ScalFormal/Normalization.lean` | **formally proved (`normalization_free_cover`, `recovery_full_cover`, `exists_full_cover_iff_exists_free_cover`), no `sorry`; combined corollary `scal_of_cover`** |
 | G2 | From a normalized cover to \(1\le U\) | review §3.2–3.3; synthesis of G2a–G2d | **formalized for SCAL by a self-contained finite comparison** |
 | G2a | Distortion setup, conditional density bounds | Dai–Li–Li–Yi §2.1 (Lemma 2.1 and around; paper pp.4–5) | **formalized: `dist`, `dist_cond_le`, `dist_stage_mass`** |
 | G2b | Scalar convex comparison via nested indicators / Lorentz–Tchen rearrangement | Dai–Li–Li–Yi Lemma 2.5 (p.6) | **specialized chord/first-moment comparison `convex_step_indexed`; general Lemma 2.5 not formalized** |
@@ -21,13 +22,12 @@ This is a mathematical/formalization dependency map, not a verified proof DAG.
 | G2e | Joint directional-convexity comparison | Dai–Li–Li–Yi §3; **not needed for SCAL** according to review §2.2 | not needed (out of this target) |
 | G2f | Extend distortion algebra from the paper's illustrative \(c\le2\) to all \(1\le c\le q\) | review §3.2 | **formalized: all `1≤c≤q` via `delta_*`, `stepWeight_*`, `fiber_stage_sum`** |
 | G3 | Choose a specific admissible \(c\) and rigorously bound \(U_n(c)<1\) | repository certificates | not formalized in Lean |
-| G4 | Instantiate SCAL for specific \((p,r,n)\), combine with G3, lift to \(r^*_\infty\) | repository STATUS claims | not formalized |
+| G4 | Instantiate SCAL for specific \((p,r,n)\), combine with G3, lift to \(r^*_\infty\) | repository STATUS claims | **not formalized in Lean**; only the general implication `scal_of_cover` is formalized |
 
 ## Edges
 
 ```text
 G0 scal_statement (formally proved, no sorry)
- |- G1 free-box normalization                      [reviewed §1.1; NOT Lean]
  `- G2 normalized cover => 1 ≤ U                  [formalized for SCAL; see PROOF_NOTES]
     |- G2a distortion setup                       [formalized]
     |- G2b scalar convex order                    [specialized chord/first-moment comparison]
@@ -38,7 +38,13 @@ G0 scal_statement (formally proved, no sorry)
 G0F scal_full_statement (formally proved, no sorry)
  `- same route with directions nonempty and coefficient r·2^K/p_j  [formalized]
 
-G0 + G3 + G4  ──> selected STATUS conclusions marked "using SCAL"
+G1 free-box normalization/recovery                [formally proved in Normalization.lean, no sorry]
+ `- normalization_free_cover
+ `- recovery_full_cover
+ `- exists_full_cover_iff_exists_free_cover
+ `- combined with G0: scal_of_cover               [formally proved: arbitrary B_n(p) cover => 1≤U]
+
+G0/G0F + G1 + G3 + G4  ──> selected STATUS conclusions marked "using SCAL"
 ```
 
 G2e (the joint comparison from the paper's §3) is **not** a node on the SCAL
@@ -64,16 +70,22 @@ The review now:
 5. says G2e is not needed for SCAL and that overlaps/repeated directions do
    not introduce a hidden assumption.
 
-The formalization now closes G0, G0F and the specialized G2 route for both
-the free-box and full-box normalized statements.  G1 (the §1.1 normalization
-from arbitrary covers) and the downstream certificates G3–G4 remain outside
-Lean.  Accordingly, `STATUS.md` S1–S8 keep their conditional labels; the
-machine-checked statements are the normalized scalar inequalities, not the
-entire chain from arbitrary box covers and downstream arithmetic.
+The formalization now closes G1, G0, G0F and the specialized G2 route for
+both the free-box and full-box normalized statements.  In particular,
+`normalization_free_cover` and `recovery_full_cover` formalize the two
+directions of review §1.1, and `scal_of_cover` combines normalization with
+G0 to obtain the scalar inequality directly from an arbitrary
+`AdmissibleFull` cover of \(B_n(p)\).  The downstream rational certificates
+G3 and their prime specializations/lifts G4 remain outside Lean.
+Accordingly, `STATUS.md` S1–S8 keep their conditional labels; the
+machine-checked statements do not include the downstream arithmetic or the
+lift to \(r^*_\infty(p)\).
 
 ## Pinning
 
-- Repository: formalization commit `fad5d1b` (2026-12-29), on top of `a44225b`.
+- Repository baseline: formalization commit `fad5d1b` (2026-12-29), on top of
+  `a44225b`; the §1.1 normalization formalization is added in the current
+  (uncommitted) working tree.
 - External comparison paper: arXiv:2611.15110v1 (2026-11-11).
 - Review: `research/scal_review/REPORT.md` (2026-12-29), ACCEPT WITH CORRECTIONS.
 - Lean: 4.37.1 / Mathlib v4.37.1, as pinned in `lean-toolchain` and

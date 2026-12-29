@@ -1,31 +1,42 @@
 # SCAL formalization: definitions and machine-checked proofs
 
-2026-12-29. **Status: both normalized SCAL inequalities are proved in Lean.**
-`SquarefreeBoxCover.scal_statement` (free boxes) and
-`SquarefreeBoxCover.scal_full_statement` (singleton directions allowed) are
-fully checked; there is no `sorry`/`admit`/custom axiom, and
-`lake build SCAL` succeeds.  This directory lives under
-`research/scal_formal/`; it does not change any evidence label in
+2026-12-29. **Status: both normalized SCAL inequalities and the review §1.1
+free-box normalization/recovery are proved in Lean.**
+`SquarefreeBoxCover.scal_statement` (free boxes),
+`SquarefreeBoxCover.scal_full_statement` (singleton directions allowed),
+`SquarefreeBoxCover.normalization_free_cover`,
+`SquarefreeBoxCover.recovery_full_cover`,
+`SquarefreeBoxCover.exists_full_cover_iff_exists_free_cover`, and
+`SquarefreeBoxCover.scal_of_cover` are fully checked; there is no
+`sorry`/`admit`/custom axiom, and `lake build SCAL` succeeds.  This directory
+lives under `research/scal_formal/`; it does not change any evidence label in
 `STATUS.md`, `RETRACTIONS.md`, or the root `README.md`.
 
 The independent review [../scal_review/REPORT.md](../scal_review/REPORT.md)
 (verdict **ACCEPT WITH CORRECTIONS**) supplies the mathematical route.  The
-Lean proof formalizes the normalized comparison and its distortion/counting
-ingredients.  It does **not** formalize the free-box normalization of review
-§1.1 (from an arbitrary \(r\)-admissible cover of \(B_n(p)\) to a singleton-free
-cover of \(\prod_i[p_i-r]\)); see “What is not here” below.  Consequently this
-directory must not be cited as an unconditional formal verification of the
-repository's original-box-cover statements.
+Lean proof formalizes the normalized comparison, its distortion/counting
+ingredients, and the free-box normalization of review §1.1 (from an arbitrary
+\(r\)-admissible cover of \(B_n(p)\) to a singleton-free cover of
+\(\prod_i[p_i-r]\), together with the converse and the resulting
+`scal_of_cover` corollary).  It does **not** formalize the consecutive-prime
+specialization, the lift to \(r^*_\infty(p)\), or the downstream rational
+certificates; see “What is not here” below.  The repository's evidence labels
+therefore remain unchanged.
 
 ## Files
 
-- [SCAL.lean](SCAL.lean): final declarations of the two target theorems, their
-  proofs, and `#print axioms` checks.
+- [SCAL.lean](SCAL.lean): final declarations of the two normalized SCAL
+  theorems, their proofs, the imported normalization results, and
+  `#print axioms` checks.
 - [ScalFormal/Defs.lean](ScalFormal/Defs.lean): the original `Point`, `Box`,
   `Covers`, `Admissible`, `AdmissibleFull`, `bernWeight`, `K`, `delta`, `U`, and
   `Ufull` definitions, unchanged in content.
 - [ScalFormal/Proof.lean](ScalFormal/Proof.lean): all helper definitions,
-  lemmas and proofs.  It is the proof-bearing file.
+  lemmas and proofs for the normalized SCAL inequalities.  It is the
+  proof-bearing file for G0/G0F and G2.
+- [ScalFormal/Normalization.lean](ScalFormal/Normalization.lean): the Lean
+  proof of review §1.1, including both directions of the free-box
+  normalization, their equivalence, and the direct `scal_of_cover` corollary.
 - [PROOF_NOTES.md](PROOF_NOTES.md): short proof explanation and a
   lemma-to-review-section cross-reference.
 - [DEPENDENCY_GRAPH.md](DEPENDENCY_GRAPH.md): mathematical/formalization
@@ -70,6 +81,32 @@ coefficient becomes \(r\,2^{K_{j-1}}/p_j\):
 The Lean statements are exactly the ones in `SCAL.lean`; no hypothesis was
 removed and no special case was substituted.
 
+### Free-box normalization and recovery (review §1.1)
+
+For `p : Fin n → ℕ` with `p i ≥ r + 2` and `q i = p i - r` (so `q i ≥ 2`), the
+file [ScalFormal/Normalization.lean](ScalFormal/Normalization.lean) proves:
+
+- **Normalization.** If `F : List (Box p)` satisfies `Covers p F` and
+  `AdmissibleFull r p F` (nonempty directions, each direction at most `r`
+  times), then there is `G : List (Box q)` with `Covers q G` and
+  `Admissible r q G` (`normalization_free_cover`).
+- **Recovery.** Conversely, from `G : List (Box q)` with `Covers q G` and
+  `Admissible r q G`, there is `F : List (Box p)` with `Covers p F` and
+  `AdmissibleFull r p F` (`recovery_full_cover`).
+- **Equivalence.** The two existence statements are equivalent under
+  `n > 0`, `r ≥ 1`, and `p i ≥ r + 2`
+  (`exists_full_cover_iff_exists_free_cover`).
+- **Direct corollary.** For every `F` on `B_n(p)` satisfying `Covers p F` and
+  `AdmissibleFull r p F`, and every `1 ≤ c i ≤ q i`,
+  `1 ≤ U q r c` (`scal_of_cover`).  This theorem is obtained by applying
+  `normalization_free_cover` and the already-proved
+  `scal_statement_proof`; it does not re-prove SCAL.
+
+The hypotheses `0 < n`, `1 ≤ r`, and `r + 2 ≤ p i` are kept explicitly in
+these Lean statements.  The combinatorial normalization argument itself uses
+only the singleton-direction count bound and the selection of `p i - r`
+remaining values; `r + 2 ≤ p i` supplies `q i ≥ 2` for the SCAL corollary.
+
 ## Proof architecture
 
 The proof follows the review's distortion construction and finite counting,
@@ -96,13 +133,27 @@ finite-coordinate comparison sufficient for SCAL:
    `one_le_sum_stage_mass` give \(1\le\sum_j c_j\mathbb E[(\alpha_j-\delta_j)_+]\).
    Combining with step 4 gives the two target theorems via
    `scal_statement_proof` and `scal_full_statement_proof`.
+6. **Free-box normalization.** At each coordinate, `singletonValues` records
+   the values fixed by singleton directions (at most `r` of them, by
+   `AdmissibleFull`).  `goodValues` is the complement, whose cardinality is at
+   least `p i - r`; `exists_embedding_goodValues` selects the required subset.
+   `pullBox` restricts boxes to that sub-box and discards boxes missing it;
+   `pullBox_some_and_contains` proves coverage and
+   `pullBox_some_card_two` proves singleton directions disappear.  The
+   converse `recovery_full_cover` uses `firstEmbedding` and adds the `r`
+   missing singleton boxes at every coordinate.  The resulting
+   `scal_of_cover` theorem combines normalization with `scal_statement_proof`.
 
 ## What is here
 
 - **Full proof of the normalized free-box SCAL** (`scal_statement`).
 - **Full proof of the full-box SCAL** (`scal_full_statement`), including the
   empty predecessor direction.
-- A self-contained finite-probability comparison argument for these two
+- **Full proof of the review §1.1 free-box normalization in both directions**
+  (`normalization_free_cover`, `recovery_full_cover`), the cover-existence
+  equivalence, and the combined corollary `scal_of_cover` for arbitrary
+  \(r\)-admissible full-box covers of \(B_n(p)\).
+- A self-contained finite-probability comparison argument for the two
   inequalities.  It does not rely on the paper's Lemma 2.5/Theorem 2.6 as a
   black box, and it covers all \(1\le c_i\le q_i\), not only \(c_i\le2\).
 - No `sorry`, no `admit`, no `unsafe`, no custom `axiom`, and no
@@ -110,18 +161,14 @@ finite-coordinate comparison sufficient for SCAL:
 
 ## What is not here
 
-- **No Lean proof of the review §1.1 free-box normalization.**  The target
-  `scal_statement` takes the singleton-free cover of
-  \(\prod_i\mathrm{Fin}(q_i)\) as a hypothesis.  The equivalence with an
-  arbitrary \(r\)-admissible cover of \(B_n(p)\), with \(q_i=p_i-r\), is
-  mathematically reviewed but remains a paper step.  A future file can add
-  this normalization without changing the statements in `SCAL.lean`.
 - **No consecutive-prime specialization or lift.**  `q`/`p` are arbitrary
-  finite coordinate sizes; the prime sequence is a specialization outside
-  these Lean files.
-- **No downstream arithmetic certified to Lean.**  Repo exact rational
+  finite coordinate sizes; the prime sequence and the limit
+  \(r^*_\infty(p)\) are specializations outside these Lean files.
+- **No downstream arithmetic certified to Lean (G3/G4).**  Repo exact rational
   computations and tail bounds are separate checks; formalizing the
-  instantiation from `U<1` to a particular finite exclusion is another task.
+  instantiation from `U<1` to a particular finite exclusion, and combining it
+  with the normalization to obtain the stated all-\(n\) results, is another
+  task.
 - **No general Lorentz–Tchen/Lemma 2.5 statement.**  `convex_step_indexed`
   proves exactly the chord inequality needed for the increasing convex
   function \(\Phi(t)=(t-\delta)_+\); the general rearrangement lemma is not
@@ -131,8 +178,8 @@ finite-coordinate comparison sufficient for SCAL:
   stage-union conclusion used by some structural reports is not stated here.
 - **No change to the repository's conditional evidence labels.**  In
   particular, `STATUS.md` S1–S8 remain labelled as using SCAL; the present
-  formalization verifies the normalized scalar inequalities, not the whole
-  chain from arbitrary box covers and downstream certificates.
+  formalization closes the scalar normalization and comparison nodes G1/G0/G0F
+  but not the downstream prime specialization, lift, or certificates G3/G4.
 
 ## How it was checked
 
@@ -143,14 +190,9 @@ On 2026-12-29, with Lean 4.37.1 and Mathlib v4.37.1 (pinned in
 lake build SCAL
 ```
 
-The build completes successfully.  The final `SCAL.lean` contains:
-
-```lean
-#print axioms SquarefreeBoxCover.scal_statement
-#print axioms SquarefreeBoxCover.scal_full_statement
-```
-
-Both report:
+The build completes successfully.  The final `SCAL.lean` contains
+`#print axioms` checks for `scal_statement`, `scal_full_statement`, and the
+four normalization/corollary theorems; all report:
 
 ```text
 depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -160,17 +202,14 @@ No `sorryAx` appears.  See [CHECK.txt](CHECK.txt) for the recorded output.
 
 ## Next formalization steps
 
-1. Formalize the review §1.1 free-box normalization/equivalence with
-   `q i = p i - r` and connect it to `scal_statement` (and the converse adding
-   singleton boxes).
-2. Formalize the specialization to consecutive primes and the lift to
+1. Formalize the specialization to consecutive primes and the lift to
    \(r^*_\infty(p)\).
-3. Formalize the general Lemma 2.5/Lorentz–Tchen comparison and the
+2. Formalize the general Lemma 2.5/Lorentz–Tchen comparison and the
    stage-union version if those structural applications are needed.
-4. Instantiate SCAL for the repository's concrete fixed schedules and combine
-   with certified rational arithmetic.
+3. Instantiate SCAL for the repository's concrete fixed schedules and combine
+   with certified rational arithmetic (G3/G4).
 
 Do not change `STATUS.md` or the `[proved] using SCAL` labels merely because the
-normalized scalar theorem is now machine-checked.  The external attribution and
-the remaining paper-level normalization/downstream steps still need separate
-documentation.
+scalar normalization and comparison are now machine-checked.  The external
+attribution, the prime specialization/lift, and the remaining downstream
+certificates still need separate documentation.

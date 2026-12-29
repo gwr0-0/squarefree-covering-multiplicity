@@ -8,7 +8,7 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "ScalFormal"
-roots = ["ScalFormal.Defs", "ScalFormal.Proof"]
+roots = ["ScalFormal.Defs", "ScalFormal.Proof", "ScalFormal.Normalization"]
 
 [[lean_lib]]
 name = "SCAL"

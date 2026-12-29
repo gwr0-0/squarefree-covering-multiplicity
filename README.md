@@ -35,12 +35,16 @@ review](research/scal_review/REPORT.md) verdict is ACCEPT WITH CORRECTIONS:
 the $r$-version is a derived consequence of Dai–Li–Li–Yi
 arXiv:2611.15110v1 §2 (Lemma 2.1, Lemma 2.5, Theorem 2.6), not a verbatim
 theorem of that paper. The normalized free-box and full-box SCAL
-inequalities are machine-checked in Lean 4.37.1 / Mathlib v4.37.1 in
+inequalities, the §1.1 free-box normalization/recovery in both directions,
+the existence equivalence, and the direct `scal_of_cover` corollary for
+arbitrary $r$-admissible $B_n(p)$ covers are machine-checked in Lean
+4.37.1 / Mathlib v4.37.1 in
 [research/scal_formal](research/scal_formal/README.md), with only the
-standard axioms `propext`, `Classical.choice`, `Quot.sound`. The free-box
-normalization from arbitrary $B_n(p)$ covers, prime specialization, lifts
-and downstream rational certificates are not formalized; the results
-remain conditional on the arXiv preprint and no evidence label is upgraded.
+standard axioms `propext`, `Classical.choice`, `Quot.sound`. Prime
+specialization, the lift to $r^*_\infty$, and downstream rational
+certificates are not formalized; the resulting evidence labels remain
+conditional as recorded in [STATUS.md](STATUS.md), and no evidence label is
+upgraded by this formalization.
 
 ## Independent transversals
 
@@ -91,8 +95,9 @@ python3 scripts/verify_core.py
 
 Expect `CHECKPOINT VERIFICATION: PASS`. The [verification record](VERIFICATION.md) lists the tests and the heavy analytic-tail computations omitted from the routine replay.
 
-The normalized SCAL inequalities have a separate Lean check (not part of
-`verify_core.py`). With Lean 4.37.1 and Mathlib v4.37.1:
+The normalized SCAL inequalities and the free-box normalization/recovery
+have a separate Lean check (not part of `verify_core.py`). With Lean 4.37.1
+and Mathlib v4.37.1:
 
 ```sh
 cd research/scal_formal

@@ -2,10 +2,12 @@
 
 2026-12-29.  This note records how the Lean proof works and how its
 declarations relate to [../scal_review/REPORT.md](../scal_review/REPORT.md).
-The target theorems are `scal_statement` (free boxes, review §1) and
-`scal_full_statement` (full boxes, review §1.2).  Both are proved in
-[SCAL.lean](SCAL.lean) using the lemmas in
-[ScalFormal/Proof.lean](ScalFormal/Proof.lean).
+The target theorems are `scal_statement` (free boxes, review §1),
+`scal_full_statement` (full boxes, review §1.2), and the free-box
+normalization/recovery of review §1.1 with its corollary `scal_of_cover`.
+They are proved in [SCAL.lean](SCAL.lean) using the lemmas in
+[ScalFormal/Proof.lean](ScalFormal/Proof.lean) and
+[ScalFormal/Normalization.lean](ScalFormal/Normalization.lean).
 
 ## 1. Relationship to the reviewed proof
 
@@ -42,6 +44,10 @@ Lemma 2.5/Theorem 2.6:
 |---|---|---|
 | `scal_statement_proof` | free-box normalized SCAL | §1, §3.1–3.3 |
 | `scal_full_statement_proof` | full-box SCAL (singleton directions allowed) | §1.2, §3.1–3.3 |
+| `normalization_free_cover` | `AdmissibleFull` cover of `B_n(p)` ⇒ singleton-free cover of `∏ Fin (p i - r)` | §1.1 |
+| `recovery_full_cover` | singleton-free cover of `∏ Fin (p i - r)` ⇒ `AdmissibleFull` cover of `B_n(p)` | §1.1 |
+| `exists_full_cover_iff_exists_free_cover` | existence equivalence of the two cover formats | §1.1 |
+| `scal_of_cover` | direct SCAL conclusion for an arbitrary `B_n(p)` cover, via normalization plus `scal_statement_proof` | §1.1 + §1 |
 | `stage_count_le` | free-box count `N_j ≤ r(2^{|A|}-1)` | §3.3 steps 5–6 |
 | `stage_count_le_full` | full-box count `N_j ≤ r 2^{|A|}` | §1.2, §3.3 |
 | `K_eq_card` | `K_{j-1} = |{i<j : B_i=true}|` | §3.3, `K` definition |
@@ -54,6 +60,25 @@ Lemma 2.5/Theorem 2.6:
 | `alpha_le_active` | `α_j ≤ N_j/q_j` | §3.3 (10) |
 | `comp_lhs_eq` | weighted reference sum equals active-box count over `q_j` | §3.3 step 3–4 |
 | `fiber_stage_sum` | fibre contribution equals `q_j c_j (α_j−δ_j)_+` | §3.2 (Lemma 2.1 algebra) |
+
+### Normalization proof (review §1.1)
+
+`normalization_free_cover` keeps the `p i - r` values at coordinate `i` not
+occupied by a singleton direction.  There are at most `r` singleton values by
+`AdmissibleFull`, so `goodValues_card` gives at least `p i - r` remaining
+values and `exists_embedding_goodValues` selects an embedding of
+`Fin (p i - r)` into them.  `pullBox` restricts a box whose fixed values all
+lie in the selected images and discards all others; the selected images miss
+every singleton value, so `pullBox_some_card_two` shows that the retained
+directions still have size at least two.  `pullBox_some_and_contains` proves
+coverage and the counting lemma
+`countP_filterMap_le_of_preserves` preserves the direction multiplicity bound.
+
+`recovery_full_cover` uses `firstEmbedding` and `firstEmbedding_apply_val`,
+lifts every box, and restores the `r` missing values at each coordinate via
+`singletonBox`/`singletonBoxes`.  The direction-count bound is
+`countP_singletonPart_le`.  The hypotheses `0 < n`, `1 ≤ r`, and
+`r + 2 ≤ p i` are retained explicitly in the main statements.
 
 The remaining declarations are finite-measure/algebra infrastructure used by
 the rows above:
@@ -108,14 +133,14 @@ the rows above:
 
 ## 3. What remains outside these Lean files
 
-- The free-box normalization of review §1.1 is **not** formalized.  In
-  particular there is no Lean lemma turning an arbitrary \(r\)-admissible cover
-  of \(B_n(p)\) into a singleton-free cover of
-  \(\prod_i\mathrm{Fin}(p_i-r)\), nor the converse that adds at most \(r\)
-  singleton boxes per coordinate.
+- The free-box normalization of review §1.1 **is now formalized** in both
+  directions (`normalization_free_cover`, `recovery_full_cover`) and as an
+  existence equivalence (`exists_full_cover_iff_exists_free_cover`); hence the
+  scalar inequality for an arbitrary `AdmissibleFull` cover of `B_n(p)` is
+  available as `scal_of_cover`.
 - The consecutive-prime specialization, the lift to
-  \(r^*_\infty(p)\), and the repository's exact rational certificates are not
-  formalized in this directory.
+  \(r^*_\infty(p)\), and the repository's exact rational certificates (G3/G4)
+  are not formalized in this directory.
 - The paper's full Lemma 2.5/Theorem 2.6 and the stage-union
   (`SCAL-U`, review §5.3) statement are not separately formalized; the Lean
   comparison is the self-contained special case needed for SCAL.
