@@ -30,6 +30,18 @@ A box fixes one residue on each coordinate in a nonempty set $S$, its **directio
 
 The all-dimension lower bounds above use the [scalar comparison theorem (SCAL)](STATUS.md#standing-external-input). The finite slice proof retains shared box positions across slices. A single 4-cover at any $n\ge13$ would settle the [main open question](OPEN_PROBLEMS.md) at 4. Proving 5 requires excluding arbitrary overlapping covers in all remaining dimensions. The finite target $P(12,4)$ is now completely excluded ([S12](STATUS.md#s12)), with the 2026-12-29 strict all-fifteen allocation repair archived in [research/rstar7_p12_exclusion_repair](research/rstar7_p12_exclusion_repair/REPORT.md); this closes the corresponding finite route to a 4-cover but does not prove the value is 5. [Solver exclusions through 15](STATUS.md#s9) apply only to forgoing trees. At \(n=16\), 15 of the 16 root ranks have been excluded in that subclass; root rank 2 remains open.
 
+**SCAL audit and Lean formalization (2026-12-29).** The independent [SCAL
+review](research/scal_review/REPORT.md) verdict is ACCEPT WITH CORRECTIONS:
+the $r$-version is a derived consequence of Dai–Li–Li–Yi
+arXiv:2611.15110v1 §2 (Lemma 2.1, Lemma 2.5, Theorem 2.6), not a verbatim
+theorem of that paper. The normalized free-box and full-box SCAL
+inequalities are machine-checked in Lean 4.37.1 / Mathlib v4.37.1 in
+[research/scal_formal](research/scal_formal/README.md), with only the
+standard axioms `propext`, `Classical.choice`, `Quot.sound`. The free-box
+normalization from arbitrary $B_n(p)$ covers, prime specialization, lifts
+and downstream rational certificates are not formalized; the results
+remain conditional on the arXiv preprint and no evidence label is upgraded.
+
 ## Independent transversals
 
 **[Minimum counts and stability for independent transversals under pairwise density bounds](research/strong_blockers_revision4/output/pdf/transversals.pdf)** · [LaTeX](research/strong_blockers_revision4/transversals.tex) · [Review and corrections](research/strong_blockers_revision3_referee/README.md) · [Revision notes](research/strong_blockers_revision4/RESPONSE.md)
@@ -78,6 +90,17 @@ python3 scripts/verify_core.py
 ```
 
 Expect `CHECKPOINT VERIFICATION: PASS`. The [verification record](VERIFICATION.md) lists the tests and the heavy analytic-tail computations omitted from the routine replay.
+
+The normalized SCAL inequalities have a separate Lean check (not part of
+`verify_core.py`). With Lean 4.37.1 and Mathlib v4.37.1:
+
+```sh
+cd research/scal_formal
+lake build SCAL
+```
+
+See [research/scal_formal/README.md](research/scal_formal/README.md) and
+[CHECK.txt](research/scal_formal/CHECK.txt).
 
 ## Evidence and archive
 

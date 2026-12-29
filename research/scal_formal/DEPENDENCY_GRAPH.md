@@ -73,7 +73,7 @@ entire chain from arbitrary box covers and downstream arithmetic.
 
 ## Pinning
 
-- Repository: after commit `a44225b` (2026-12-29) plus this `research/scal_formal/` directory.
+- Repository: formalization commit `fad5d1b` (2026-12-29), on top of `a44225b`.
 - External comparison paper: arXiv:2611.15110v1 (2026-11-11).
 - Review: `research/scal_review/REPORT.md` (2026-12-29), ACCEPT WITH CORRECTIONS.
 - Lean: 4.37.1 / Mathlib v4.37.1, as pinned in `lean-toolchain` and

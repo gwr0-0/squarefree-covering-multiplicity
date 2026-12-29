@@ -6,6 +6,7 @@ Choose the question before choosing a verifier. The [research index](research/IN
 
 - [Independent transversals, Revision 4](research/strong_blockers_revision4/README.md) · [Revision 3 review](research/strong_blockers_revision3_referee/README.md) · [Follow-up checks](research/strong_blockers_revision3_followup/FOLLOWUP.md) · [Response](research/strong_blockers_revision4/RESPONSE.md). Run `python3 -B scripts/verify_research.py --counts`. The [0.2815 recovery proof](research/overlap_02815_followup/revision/PROOF.md) is an additional input beyond the self-contained range.
 - [Coverings with large prime factors](research/theorem_d_revision1/README.md) · [Second-order improvement](research/second_order_revision1/README.md). Run `python3 -B scripts/verify_research.py --all` to include both packages.
+- [SCAL review](research/scal_review/REPORT.md) · [Lean 4.37.1 formalization](research/scal_formal/README.md). Run `cd research/scal_formal && lake build SCAL` (separate from `verify_core.py`). The normalized free-box/full-box inequalities are machine-checked; the free-box normalization, prime specialization, lift and downstream certificates are not.
 
 ## Checkpoint in one paragraph
 

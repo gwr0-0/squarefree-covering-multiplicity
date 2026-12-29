@@ -1,10 +1,20 @@
 # Status of claims
 
-Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-28. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
+Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-29. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
 
 ## Standing external input
 
-The scalar certificates use the independent-exponent comparison theorem (SCAL) of Dai–Li–Li–Yi for squarefree moduli as an external input. The prefix and slice arguments in S6a–S6e use the finite comparison proved in S6a. All arithmetic certificates downstream of SCAL are checked separately where indicated.
+The scalar certificates use SCAL, an external comparison input derived from
+Dai–Li–Li–Yi, *On the moduli of distinct covering systems*,
+arXiv:2611.15110v1, §2 (Lemma 2.1, Lemma 2.5, Theorem 2.6) together with the
+counting rewrite recorded in the independent review
+`research/scal_review/REPORT.md` (2026-12-29, ACCEPT WITH CORRECTIONS). It is
+not a verbatim theorem of that paper: the paper treats distinct moduli, and
+replacing "each subset at most one" by "each direction at most $r$" supplies
+the factor $r$; removing singleton directions supplies the $-1$. The prefix
+and slice arguments in S6a–S6e use the finite comparison proved in S6a. All
+arithmetic certificates downstream of SCAL are checked separately where
+indicated.
 
 For the free-box normalization, removing at most $r$ singleton boxes per coordinate leaves directions of size at least two and at most $r$ boxes per direction. Put $q_i=p_i-r$. The scalar inequality used is
 
@@ -17,10 +27,24 @@ $$
 
 where $B_i\sim\mathrm{Bernoulli}(c_i/q_i)$ independently, $K_{j-1}=B_1+\cdots+B_{j-1}$, $\delta_j=1-1/c_j$, and $1\le c_j\le q_j$.
 
+**Audit and formalization (2026-12-29).** The independent review supplies
+the free-box normalization (its §1.1), the comparison proof for the
+$r$-version (its §3.1–3.3), the extension to all $1\le c_i\le q_i$ (its
+§3.2), and the full-box variant used by S1 (its §1.2). The normalized
+free-box inequality and the full-box inequality are both proved in Lean
+4.37.1 with Mathlib v4.37.1 in `research/scal_formal/`; `#print axioms`
+contains only `propext`, `Classical.choice`, `Quot.sound` and no `sorryAx`.
+This does **not** formalize the free-box normalization from arbitrary
+$B_n(p)$ covers, the prime specialization, the lift to $r^*_\infty$, or the
+downstream rational certificates. The results below remain conditional on
+arXiv:2611.15110v1 Theorem 2.6; no evidence label is upgraded by the review
+or the Lean proof. See `research/scal_review/REPORT.md` and
+`research/scal_formal/README.md`.
+
 <a id="s1"></a>
 ## S1. All-$n$ no-2 theorem
 
-**Status:** `[proved]` using SCAL.
+**Status:** `[proved]` using the full-box SCAL inequality (SCAL-full; see the standing input and `research/scal_review/REPORT.md` §1.2).
 
 For every $n$ and all distinct odd primes $p_1<\cdots<p_n$ with $p_1\ge5$, no 2-admissible family covers $B_n$. Equivalently,
 
@@ -59,7 +83,7 @@ $$
 <a id="s4"></a>
 ## S4. All-$n$ no-3 theorem at $p_1=7$
 
-**Status:** `[proved]` with an exact directed-arithmetic certificate.
+**Status:** `[proved]` using SCAL, with an exact directed-arithmetic certificate.
 
 For primes starting at $p=7$, no 3-admissible squarefree box cover exists for any $n$. Hence $r^*_\infty(7)\ge4$. The certificate uses a capped scalar schedule and evaluates
 

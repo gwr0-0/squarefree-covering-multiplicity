@@ -93,6 +93,22 @@ Run from the repository root. Keep assertions enabled. The core verifier and the
 | `python3 -B research/p7_structural_round3/verify_fullr6_toy.py` and `python3 -B research/p7_structural_round3/pg_fullr6.py` | Reconstruct the full-R6 toy (104 A-boxes, 86 top boxes, 49 labels), verify TLD/R6/TI, and exhaust all 2^18 top-direction subsets for the PG obstruction. Run by `scripts/verify_core.py`. |
 | `python3 scripts/update_manifest.py --check` | In a Git checkout, compares the root manifest with all tracked paths except the manifest itself and their working-tree bytes. Requires no write. |
 
+### Lean check of the normalized SCAL inequalities
+
+Separate from `verify_core.py`: with Lean 4.37.1 and Mathlib v4.37.1,
+`cd research/scal_formal && lake build SCAL` proves
+`SquarefreeBoxCover.scal_statement` (free boxes) and
+`SquarefreeBoxCover.scal_full_statement` (singleton directions allowed)
+with no `sorry`. `#print axioms` for both lists only `propext`,
+`Classical.choice`, `Quot.sound`. The proof route is the independent review
+[research/scal_review/REPORT.md](research/scal_review/REPORT.md)
+(ACCEPT WITH CORRECTIONS) and its formalization notes are in
+[research/scal_formal/](research/scal_formal/README.md). This check does
+**not** formalize the free-box normalization from arbitrary $B_n(p)$
+covers, consecutive-prime specialization, the lift to
+$r^*_\infty(p)$, or the downstream rational certificates; those remain
+conditional on arXiv:2611.15110v1 Theorem 2.6 for the all-$n$ results.
+
 The [Revision 3 referee programs](research/strong_blockers_revision3_referee/README.md) are preserved for reproducibility. Read the [corrections](RETRACTIONS.md) before interpreting the historical output. The two follow-up programs verify 67,756 recovery comparisons and 424 matrix distances on finite inputs. The Revision 2 referee programs run in temporary directories. The independent counting verifier uses `--verify independent_certificate.json` and does not regenerate the certificate.
 
 The original `research/rstar7_p12_exclusion/verify_p12.py` is retained for
@@ -101,4 +117,4 @@ any-allocation depth-four quantifier and is not part of the repaired proof
 or the current `scripts/verify_core.py` replay. See
 [`research/rstar7_p12_exclusion_repair/REPORT.md`](research/rstar7_p12_exclusion_repair/REPORT.md).
 
-The research replay compares expected outputs, including some numerical diagnostics. Investigate platform differences in floating-point output or seeded streams before interpreting a mismatch. Neither verifier builds external Lean projects, repeats literature searches or validates asymptotic arguments. See the [research index](research/INDEX.md) for proof and review history.
+The research replay compares expected outputs, including some numerical diagnostics. Investigate platform differences in floating-point output or seeded streams before interpreting a mismatch. Neither the core nor the research verifier builds the separate Lean project in `research/scal_formal`, repeats literature searches or validates asymptotic arguments. See the [research index](research/INDEX.md) for proof and review history.

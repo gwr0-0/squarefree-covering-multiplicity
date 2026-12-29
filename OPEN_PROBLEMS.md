@@ -61,8 +61,8 @@ The official problem allows distinct odd moduli with prime powers and includes a
 
 ## 6. Verification/formalization opportunities
 
+- The normalized free-box and full-box SCAL inequalities are now machine-checked in Lean 4.37.1 (`research/scal_formal`); remaining formal verification targets include the free-box normalization from arbitrary $B_n(p)$ covers, the prime specialization/lift to $r^*_\infty(p)$, the general comparison/Lorentz–Tchen statement, and the finite DP certificates.
 - A standalone exact checker for the analytic-tail certificates (currently internal audit scripts, not a proof assistant).
-- Formal verification of the free-box normalization and finite DP in Lean or another proof assistant.
 - A fully independent replay of the solver-assisted forgoing arguments (solver status alone is not a certificate).
 - A minimal, version-pinned container for the heavy certificate scripts.
 
