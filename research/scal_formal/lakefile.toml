@@ -1,0 +1,14 @@
+name = "scal_formal"
+defaultTargets = ["SCAL"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ScalFormal"
+roots = ["ScalFormal.Defs", "ScalFormal.Proof"]
+
+[[lean_lib]]
+name = "SCAL"
