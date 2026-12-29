@@ -3,6 +3,19 @@
 **Date:** 2026-12-28. **Scope:** the squarefree box-cover checkpoint,
 \(p_1=7,\ r=4\), not the official Erdős–Selfridge / Erdős #7 problem.
 
+> **Superseding note (2026-12-29).** A strict audit found that the
+> depth-four closure in this package's `verify_p12.py` accepts a branch
+> when **any** first-stage \(x4\)-allocation has a robust table, whereas
+> the accepted S6d reduction requires **all fifteen** allocations. Thus
+> the `verify_p12.py` output below is not an all-fifteen proof. The
+> exclusion has been repaired in
+> [`research/rstar7_p12_exclusion_repair/`](../rstar7_p12_exclusion_repair/REPORT.md)
+> using a valid refined first-stage inequality and a strict all-fifteen
+> census. The data in this directory remain the source tables for that
+> repair; use the repaired package and
+> [`STATUS.md` §S12](../../STATUS.md#s12), not this verifier, as the final
+> proof.
+
 ## 0. Result
 
 \[

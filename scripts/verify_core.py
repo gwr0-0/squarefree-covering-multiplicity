@@ -363,15 +363,27 @@ def main() -> None:
     ], "n34 kappa2 certificates")
 
     out = run(
-        "complete robust-only exclusion of P(12,4)",
-        [sys.executable, "research/rstar7_p12_exclusion/verify_p12.py"],
+        "P(12,4) repair: refined S6d tables cover all count pairs",
+        [sys.executable, "research/rstar7_p12_exclusion_repair/verify_refined_tables.py"],
     )
     need(out, [
-        "robust table records: 1302 (published 746 + h5 113 + accepted-root 4 + new 439)",
-        "all 458 roots / 53,626 (E,q) candidates",
-        "missing: 0",
-        "PASS exact finite P(12,4) exclusion",
-    ], "P(12,4) exclusion")
+        "valid refined tables 20",
+        "PASS refined S6d tables: 20 q-robust integer tables cover all 103950 (b,c) pairs",
+    ], "P(12,4) refined tables")
+
+    out = run(
+        "P(12,4) repair: strict all-fifteen allocation census",
+        [sys.executable, "research/rstar7_p12_exclusion_repair/verify_census.py"],
+    )
+    need(out, [
+        "baseline strict all-15 perq: {'empty': 50779, 'singletons': 1946, "
+        "'deeper': 795, 'missing_all15': 106} missing_all15 106",
+        "refined strict all-15 perq: {'empty': 50779, 'singletons': 1946, "
+        "'deeper': 901} missing_all15 0",
+        "refined strict all-15 robust: {'empty': 50743, 'singletons': 1965, "
+        "'deeper': 918} missing_all15 0",
+        "PASS strict all-15 P(12,4) repair census",
+    ], "P(12,4) repair census")
 
     out = run(
         "second-round all-n structural arithmetic and boundaries",
@@ -383,6 +395,34 @@ def main() -> None:
         "292-box Hall-negative family (all-used, containment, hole, H13, no low-load 2-orientation, roof failure, capacity): PASS",
         "PASS all-n structural round-2 arithmetic and boundary checks",
     ], "round-2 structural bounds")
+
+    out = run(
+        "isolated-hole lower bound: optimized S6b certificates and nodes",
+        [sys.executable, "research/p7_structural_round3/verify_isoholes.py"],
+    )
+    need(out, [
+        "all 1243 integer certificates verified",
+        "nodes 1380",
+        "PASS S6b integer certificates; new lower bound 485406225",
+    ], "isolated-hole lower bound")
+
+    out = run(
+        "full-R6 toy roof pair: structure, TLD, private points and TI",
+        [sys.executable, "research/p7_structural_round3/verify_fullr6_toy.py"],
+    )
+    need(out, [
+        "F-private: top boxes 86 /86; A boxes 104 /104  => R6 OK",
+        "PASS full-R6 toy structure, TLD, F-private and TI checks",
+    ], "full-R6 toy")
+
+    out = run(
+        "full-R6 toy roof pair: the PG obstruction to M1",
+        [sys.executable, "research/p7_structural_round3/pg_fullr6.py"],
+    )
+    need(out, [
+        "H-covering subsets 260993 PG failure mask None",
+        "PASS full-R6 toy PG0 certificate: no H-covering S is patchable",
+    ], "full-R6 toy PG")
 
     print()
     print("Not rerun here: full p7 no-3 and shifted no-4 analytic-tail generators.")

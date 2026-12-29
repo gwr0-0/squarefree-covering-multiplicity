@@ -487,29 +487,37 @@ covering \(Q_{12}\setminus Z_4\), with
 **Theorem.** No such family exists.
 
 The accepted S6b/S6d reduction leaves 458 four-edge classes in
-`artifacts/joint_prefix/levels.txt`, of which the 25 residual h=2/3 roots
-carried 2,676 open \((E,q)\) pairs under the complete-transport adaptive
-census. The archive supplies 439 new **robust** exact S6d specified-point
-tables (343 of size 1, 79 of size 2, and 17 of size 4), every one satisfying
-\[
-\operatorname{gap}_{S6d}(w,f)>\frac D9\max w.
-\]
-Together with 863 robust base table codes (746 published + 113 promoted h=5
-+ 4 earlier accepted root tables), the robust-only adaptive recursion over
-all 458 roots and all 53,626 valid \((E,q)\) candidates gives **zero
-missing**. Hence \(P(12,4)\) is impossible. The full exact verifier and
-certificate data are in
-[research/rstar7_p12_exclusion/](research/rstar7_p12_exclusion/REPORT.md);
-it reruns all robust margins and the complete robust-only census.
+`artifacts/joint_prefix/levels.txt`, with 53,626 valid \((E,q)\) candidates.
+The original package
+[research/rstar7_p12_exclusion/](research/rstar7_p12_exclusion/REPORT.md)
+supplies the table data (including 439 robust S6d specified-point tables and
+the 863 robust base codes).
 
-An independent clean-context audit reproduced the base count 2,676 and the
-zero final census on all 458 roots, verified all 439 robust tables with
-independent integer arithmetic, and checked the transport/recursion code.
-The audit is archived with the package. The four earlier accepted root tables
-are necessary; the 35 old cleanup records and all non-robust base records are
-not needed. The 439 accepts are not inclusion-minimal (a greedy subset of 420
-also closes everything); three further exploratory targeted tables are
-non-robust and are excluded from the final certificate.
+**Allocation-quantifier repair (2026-12-29).** A strict audit found that the
+original final verifier `verify_p12.py` closed a depth-four branch if **any
+one** first-stage \(x4\)-allocation had a robust table, while the S6d
+reduction requires **all fifteen**. Under strict all-fifteen semantics the
+original 1,550-record table set leaves 106 \((E,q)\) branches open (109 with
+robust-only filtering), all at root \(\texttt{1111222244454647}\) and
+canonical witness \(Q_0=\{040,041,042,043\}\). After four supplementary
+robust rows, the remaining obstruction is allocation \((1,3,0)\). An exact
+rational dual certificate shows the old first-stage bound has no closing
+weight at \(q=(0,4,8)\).
+
+The proof is repaired in
+[research/rstar7_p12_exclusion_repair/](research/rstar7_p12_exclusion_repair/REPORT.md):
+a valid stronger S6d first-stage bound averages over the actual \(y4,z4\)
+counts; 20 \(q\)-robust integer tables cover all
+\(210\cdot495=103{,}950\) count pairs; the strict all-fifteen census then
+has **zero missing** on all 458 roots and all 53,626 \((E,q)\) candidates
+(per-\(q\): empty 50,779, singletons 1,946, deeper 901; robust: 50,743,
+1,965, 918). The independent audit is in
+[AUDIT.md](research/rstar7_p12_exclusion_repair/AUDIT.md).
+
+The original package remains the source of the historical tables, but
+`research/rstar7_p12_exclusion/verify_p12.py` is **not** the repaired proof.
+The old robust-only any-allocation closure and citations of it are
+superseded by the repair package and this section.
 
 **Consequences and limits.** The implication
 \[
@@ -586,6 +594,50 @@ excludes a general 4-admissible cover at \(n\ge13\).
 All structural claims above are independent of the \(P(12,4)\) question.
 Independent audits, exact optima, and boundary checks are archived in the
 package and its `evidence/` directory.
+
+<a id="s14"></a>
+## S14. Isolated-hole bounds and roof-selection boundaries (2026-12-29)
+
+**Status:** intermediate `[proved]`/`[verified]` bounds; the main bracket
+remains \(4\le r^*_\infty(7)\le5\) `[open]`.
+
+The package [research/p7_structural_round3/](research/p7_structural_round3/REPORT.md)
+collects the following results. They do not determine \(r^*_\infty(7)\).
+
+- `[proved]` **Isolated-hole lower bound (conditional on S6b/S6a and the
+  repaired \(P(12,4)\) S6d census).** Every singleton-free 4-admissible
+  family on \(Q_{12}\) has at least
+  \[
+  485{,}406{,}225
+  \]
+  holes. The S6a tail law gives atom probability at most \(1/D\), so an
+  isolated hole costs at most \(M\) in the scaled S6b/S6d weight
+  inequalities; optimizing the S6b integer tables and the 1,380-node union
+  accounting gives the bound \(485{,}406{,}224.444\ldots\). The root
+  `11112222` contribution is at least \(D/9=2{,}787{,}159{,}375\) after
+  the repair. The main value does not follow: the point-hole weight class
+  has absolute cap \((D-H)|G|=4{,}627{,}561{,}309{,}875\approx0.3109h^*\),
+  where \(h^*=0.015377636|Q_{12}|\approx14{,}883{,}055{,}198{,}920\) is
+  the compressed reload threshold. Label moments give only upper bounds
+  and do not close the gap.
+- `[proved]` **Scope correction.** The bound is for singleton-free
+  \(Q_{12}\) families. For arbitrary families allowing singleton
+  directions it is false: with \(q_1=3\), the three singleton boxes
+  \(x_1=0,1,2\) cover \(Q_{12}\).
+- `[verified]` **Full-R6 toy counterexample.** On the toy alphabet
+  \(Q_5=(5^5)\), with \(x=(0,0,0,0,0)\), \(y=(1,1,1,0,0)\), \(c=2\), there
+  is a singleton-free 4-admissible \(A\) (104 boxes, all A-private, holes
+  \(\{x,y\}\)) and a 86-box/49-label roof satisfying label rigidity, TLD,
+  support closure, direction capacity, and (TI) with equality \(98=98\);
+  all 190 boxes are F-private. Nevertheless M1 is impossible (exact
+  enumeration of all \(2^{18}\) top-direction subsets verifies the
+  private-region obstruction \((\mathrm{PG}_0)\)). Thus full R6 plus the
+  abstract roof conditions do not imply M1; the actual \(q\) arithmetic is
+  needed.
+- **Consequences.** The \(h=2\) roof cases are empty (indeed all
+  \(h\le485{,}406{,}224\) are). The actual \(M1^{\mathrm{ext}}\), E1/E2, and
+  general \(4\)-covers for \(n\ge13\) remain `[open]`; see the package for
+  exact verification scripts.
 
 
 ## Related research through 2026-12-26

@@ -279,3 +279,44 @@ session. None was previously an accepted tracked claim.
   structural bridge, other four-coordinate slab targets, and a genuinely new
   all-\(n\) obstruction. The official Erdős–Selfridge / Erdős #7 problem
   remains separate and open.
+
+## 24. Session 2026-12-29: S12 allocation repair, hole-bound scope, and prefix tests
+
+- **Original P12 any-allocation closure is insufficient.** The final
+  verifier in `research/rstar7_p12_exclusion/` closed a depth-four branch when
+  any one first-stage \(x4\)-allocation had a robust table. The S6d reduction
+  requires all fifteen. Under strict all-fifteen semantics the original
+  1,550-record table set leaves 106 \((E,q)\) branches open (109 robust-only);
+  the old first-stage bound has no closing weight at the remaining allocation
+  \((1,3,0)\) and \(q=(0,4,8)\). The exclusion is repaired in
+  [research/rstar7_p12_exclusion_repair/](research/rstar7_p12_exclusion_repair/REPORT.md)
+  by a valid \(y4/z4\)-count averaged first-stage inequality and 20 q-robust
+  integer tables covering all 103,950 count pairs; the strict all-fifteen,
+  all-458-root census has zero missing. Cite the repair package and
+  [STATUS S12](STATUS.md#s12), not the old verifier. The old package remains
+  the source of the historical tables and its report carries a superseding
+  note.
+- **Isolated-hole lower bound is singleton-free only.** The bound
+  \(|H|\ge485{,}406{,}225\) for \(Q_{12}\) applies to singleton-free
+  4-admissible families (or \(B_{12}\) after singleton deletion/free-box
+  normalization). The literal statement for arbitrary families allowing
+  singleton directions is false: with \(q_1=3\), the three boxes of direction
+  \(\{1\}\) with \(x_1=0,1,2\) cover \(Q_{12}\) and have no holes. The bound
+  is conditional on accepted S6b/S6a and the repaired P12 S6d census; its
+  point-hole weight class has absolute cap
+  \((D-H)|G|=4{,}627{,}561{,}309{,}875< h^*\), so it does not reach the
+  compressed reload threshold. See [STATUS S14](STATUS.md#s14) and
+  [research/p7_structural_round3/](research/p7_structural_round3/REPORT.md).
+- **Full-R6 toy is not an actual-\(q\) counterexample.** The toy on
+  \(Q_5=(5^5)\) satisfies full R6, label rigidity, TLD, support closure and
+  TI but fails M1; it shows that abstract roof conditions alone are
+  insufficient. It is not a counterexample on actual \(Q_{12}\), and actual
+  \(h=2\) is excluded by the hole lower bound above.
+- **Four-coordinate prefix comparisons require normalization.** In the
+  exploratory prefix work, \(\operatorname{gap}/M\) grows linearly with the
+  artificial scale \(c\) and is not the normalized quantity; only
+  \(\operatorname{gap}/(cM)\) is comparable to \(h^*\). The unfilled ideal
+  \(3.65h^*\) is not a certificate; after filling the required directions the
+  searched cases gave at best about \(0.6839h^*\) and remained below \(h^*\).
+  All-shape optimality is `[open]`; no threshold-crossing certificate is
+  claimed.
