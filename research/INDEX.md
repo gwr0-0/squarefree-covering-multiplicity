@@ -1,4 +1,4 @@
-# 研究交接总览 · 2026-12-29
+# 研究交接总览 · 2026-12-30
 
 [独立横截集](#counting) · [平方自由覆盖](#squarefree) · [大素因子覆盖](#rough) · [复现](#replay)
 
@@ -60,6 +60,10 @@
 
 <a id="squarefree"></a>
 ## 平方自由覆盖与单个例外模数
+
+- **2026-12-30 更新（有限上界）：** 新包 [rstar13_rstar17_finite](rstar13_rstar17_finite/README.md) 归档显式覆盖与精确有限值：$p=13$ 的 42 盒四维覆盖给出 \(r^*_\infty(13)\le10\)，$p=17$ 的 52 盒三维覆盖给出 \(r^*_\infty(17)\le13\)；同时证明 \(r_{13}^*(3)=11\) 和 \(r_{17}^*(3)=13\)。下界仍来自阶梯记录，故 \(6\le r^*_\infty(13)\le10\)、\(7\le r^*_\infty(17)\le13\)。包内含见证、独立穷举验证器与报告；CP-SAT 的可/不可行状态和阶梯 $H$ 网格探测只列为搜索边界，不作为排除结论。
+- **2026-12-30 更新（$p=11$ 构造种子）：** [rstar11_r6_base](rstar11_r6_base/REPORT.md) 归档一个经独立精确枚举核对的 \(r=6,n=7\) 部分覆盖：720 盒、6,481,571 个洞（自由盒 48,923,875 点），每个非单点方向恰六盒。它仍不是覆盖，不改变上界。
+- **2026-12-30 更新：** 新包 [p7_allslab_threshold](p7_allslab_threshold/README.md) 归档条件性 all-slab 阈值结果：若 \(9s_T\le p_T\)，则 \(P_T(12,4)\) 不存在。这覆盖全部 495 个四坐标目标与 106/220 个三坐标目标；再用精确和 S6b 与固定 S6d 支撑补排 10 个纯尾三元组和 33 个单前缀坐标三元组，共 **149/220** 个三坐标目标被排除，余 71 个。包内包含证明、独立审计（PASS WITH CORRECTIONS）与可复算脚本；依赖已接受的 S6b/S6d、严格 all-15 修复的 S12 census 与 refined stage-4 transfer。独立审计确认以上论证不使用被撤回的 all-220 填充选择，并记录了 4 项精确修正（含 \(\{3,4,9\}\) 的等号情形和 5 个依赖 S14 的 \(k=1\) 三元组）。主问题仍为 \(4\le r^*_\infty(7)\le5\) `[open]`，没有一般 \(Q_{13}\) 4-覆盖的排除。
 
 - **2026-12-29 更新：** $P(12,4)$ 的原 robust-only 验证器在 depth-4 使用了不足的 any-allocation 量词；严格全十五 allocation 审计发现 106 个 $(E,q)$ 分支未闭合。基于合法的 $y4/z4$ 计数精化第一阶 S6d 不等式、20 张合法整数表和 4 张补充稳健表，严格全十五、全 458-root census 重新得到 `missing=0`。见[P12 修复包](../research/rstar7_p12_exclusion_repair/REPORT.md)与独立的[审计](../research/rstar7_p12_exclusion_repair/AUDIT.md)；旧包 [rstar7_p12_exclusion](../research/rstar7_p12_exclusion/REPORT.md) 仅保留为历史数据/证明。新的结构边界见[第三轮结构包](../research/p7_structural_round3/REPORT.md)：任意 singleton-free $Q_{12}$ 4-可容许族至少有 $485{,}406{,}225$ 个洞（只在 singleton-free 作用域内；见 [S14](../STATUS.md#s14)），并在 $Q_5=(5^5)$ 上给出满足完整 R6、TLD、支撑闭和 TI 但 M1 不可行的 toy 反例。主问题仍为 $4\le r^*_\infty(7)\le5$ `[open]`。
 - **2026-12-28 更新：** 有限的四坐标平板目标 $P(12,4)$ 的首次 robust-only census 声称完全排除（439 张 robust exact S6d 指定点表、458 个四边根、`missing=0`）；该验证器的 any-allocation 量词已由 2026-12-29 修复包取代，主结论在修复后仍成立。新的全 $n$ 必要条件——一元 Hall 负载、残余松弛与高元支撑传播、二元多项式 orientation——及其非容量含义/边界见[第二轮结构包](../research/p7_structural_round2/REPORT.md)。

@@ -320,3 +320,36 @@ session. None was previously an accepted tracked claim.
   searched cases gave at best about \(0.6839h^*\) and remained below \(h^*\).
   All-shape optimality is `[open]`; no threshold-crossing certificate is
   claimed.
+
+## 25. Session 2026-12-30: full-capacity fills, slice tests, and selection rules
+
+- **The all-220 codimension-three fill claim is invalid.** It treated the
+  \(yz,xyz\) fillings \(E,Q\) as choices that could be optimized even when a
+  direction already has four boxes. Filling is additive only; a full
+  direction cannot be extended by a fifth box or have a pattern replaced.
+  For \(T=\{1,2,3\}\), saturation fixes the four \(xyz\) patterns away from
+  the slab pattern, so the claimed "put the slab pattern in \(Q\)" step is
+  impossible. The withdrawn claims are the all-220 exclusion,
+  \(|C(H)|\le2\), and 58/66 codimension-two closures. The valid result is
+  **149/220** excluded and 71 remaining; see [STATUS S15](STATUS.md#s15)
+  and [research/p7_allslab_threshold](research/p7_allslab_threshold/README.md).
+- **Bare coordinate-1 slice maxima are insufficient.** The condition
+  "some slice has \(M_v=\max_T(a_T+b_{v,T})\le5\)" (or \(\le4\)) does not
+  by itself contradict the \(p=11\) full-box no-5/no-4 theorems, because
+  lifting to a full box adds four singleton boxes per tail coordinate. The
+  corrected criteria require conditions on singleton tail directions; they
+  are logically equivalent to the open nonexistence statement. Exact
+  analogous systems, including the verified \(p=5,r=3,n=8\) cover, show the
+  bare slice condition is not a consequence of the available structure.
+- **Canonical M1 selection rules fail on a full-R6 toy.** On the
+  \(Q_5=(5^5)\), \(c=2\) toy, \(S=G^{\mathrm{hi}}\) covers \(H\) but no
+  subset among all \(2^{18}\) high-box subsets satisfies
+  \(|\mathcal E_T(S)|\ge|S_T|\) for every selected direction. This does not
+  refute an actual-\(q\) theorem; it rules out proving one from the
+  qualitative roof axioms alone.
+- **The S14 hole lower bound is not an actual roof obstruction.** A
+  full-R6 toy with actual prefix \(q_1,q_2,q_3=(3,7,9)\), but
+  \(q_4=q_5=5\) instead of \(13,15\), has \(c=2\) and, after adding free
+  coordinates, \(h\ge H_0\). It is not an actual-\(Q_{12}\) counterexample,
+  but shows that any proof of \(C(H)=\varnothing\) must use the true tail
+  arithmetic.

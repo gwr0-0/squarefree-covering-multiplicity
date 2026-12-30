@@ -1,0 +1,9 @@
+mode base k0 failures 37 ['00170223', '00172222', '00330115']
+mode base_new k0 failures 0 []
+mode all k0 failures 0 []
+mode base k1 closed 0 of 76
+  time base 0.0047533512115478516
+mode base_new k1 closed 28 of 76
+  time base_new 0.6690731048583984
+mode all k1 closed 33 of 76
+  time all 1.209822177886963

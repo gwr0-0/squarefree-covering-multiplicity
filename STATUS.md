@@ -1,6 +1,6 @@
 # Status of claims
 
-Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-29. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
+Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-30. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
 
 <a id="standing-external-input"></a>
 ## Standing scalar comparison (SCAL)
@@ -282,6 +282,13 @@ The earlier explicit $r=8,n=4$ witness remains valid and archived in
 superseded as an upper bound. At $n=4$ the value is exactly 8, since the
 exact union-bound capacity is $2779/2880<1$ for $r=7$ (and smaller for
 $r<7$).
+
+A stronger partial $r=6,n=7$ construction base is archived in
+[research/rstar11_r6_base/](research/rstar11_r6_base/REPORT.md). It has 720
+boxes, six in every non-singleton direction, and 6,481,571 holes out of
+48,923,875 free-box points. Its exact finite counts are `[verified]`; the
+ILS that found it is `[searched]`. It is not a cover and does not change
+the bound \(r^*_\infty(11)\le7\).
 
 **Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through $n=27$ gives
 
@@ -675,6 +682,105 @@ collects the following results. They do not determine \(r^*_\infty(7)\).
   general \(4\)-covers for \(n\ge13\) remain `[open]`; see the package for
   exact verification scripts.
 
+<a id="s15"></a>
+## S15. Conditional all-slab thresholds and codimension-three census (2026-12-30)
+
+**Status:** `[proved]` conditional on the accepted S6b/S6d inputs and the
+strict all-fifteen repaired \(P(12,4)\) census, including the four
+supplementary rows, the twenty refined stage-4 tables and the refined
+stage-4 transfer; the additional \(k=1\) exclusions also use the S14
+re-optimized S6b rows. The finite arithmetic is `[verified]`, with an
+independent audit verdict **PASS WITH CORRECTIONS**. The main question is
+unchanged:
+\[
+4\le r^*_\infty(7)\le5,\qquad r^*_\infty(7)\ \texttt{[open]}.
+\]
+
+The package [research/p7_allslab_threshold/](research/p7_allslab_threshold/README.md)
+contains the proof, audits, scripts and small inputs. For \(T\subseteq[12]\)
+put
+\[
+q=(3,7,9,13,15,19,25,27,33,37,39,43),\qquad
+d=(9,11,15,13,15,21,25,11,15),
+\]
+\[
+s_T=\prod_{i\in\{1,2,3\}\setminus T}q_i,\qquad
+p_T=\prod_{j\in T\setminus\{1,2,3\}}d_j.
+\]
+
+- `[proved]` **Slab-threshold extension.** If \(9s_T\le p_T\), no
+  singleton-free 4-admissible family covers \(Q_{12}\setminus Z_T(a)\).
+  This includes all 495 four-coordinate targets and 106 of the 220
+  three-coordinate targets. The four-set equality case is
+  \(T=\{1,2,3,4\}\); among all subsets, \(\{3,4,9\}\) is the additional
+  three-set equality case.
+- `[proved]` **Exact-sum and fixed-support additions.** Exact-sum S6b
+  closures at \(p_T=1089\) exclude all ten tail-only bad triples; the fixed
+  S6d support bound \(|R|\le121\) closes their S6d branch. A \(k=1\)
+  exact-sum scan excludes 33 of the 76 bad triples with one prefix
+  coordinate; five of these,
+  \((1,6,10),(1,8,10),(1,10,12),(3,4,7),(3,5,11)\), use the S14
+  re-optimized S6b rows. Thus **149 of 220** three-coordinate targets are
+  excluded; the remaining 71 are 43 with \(k=1\), 27 with \(k=2\), and
+  \(\{1,2,3\}\) with \(k=3\). All 71 meet \(\{1,2,3\}\).
+- `[proved]` **Roof consequence.** If \(A\) is the part of a hypothetical
+  compressed minimal singleton-free 4-admissible \(Q_{13}\) cover avoiding
+  coordinate 13, \(H\ne\varnothing\) its hole set, and \(C(H)\) its common
+  coordinates, then \(|C(H)|\le3\); if \(|C(H)|=3\), then \(C(H)\) must be
+  one of the 71 remaining triples. This does not exclude a \(Q_{13}\)
+  4-cover.
+
+The independent audit also records the following precision corrections:
+the refined-table threshold is a per-\((b,c)\) existence statement, not a
+statement about every table at its stored pair; the twenty refined tables
+are additional refined-oracle rows, not additional robust table codes; and
+the five S6b closures listed above require S14. The main bracket and all
+\(n\ge13\) questions remain `[open]`.
+
+<a id="s16"></a>
+## S16. Finite upper bounds at \(p=13\) and \(p=17\) (2026-12-30)
+
+**Status:** the two limit upper bounds and the two finite \(n=3\) values
+below are `[verified]` by exact enumeration and elementary exact checks;
+the lower bounds are the accepted S8 staircase bounds. The package
+[research/rstar13_rstar17_finite/](research/rstar13_rstar17_finite/README.md)
+contains the witnesses, the standalone verifier and the full report. The
+main question and the other open problems are unchanged.
+
+- **\(p=13\).** `[verified]` \(r^*_\infty(13)\le10\). The witness covers
+  the \(n=4\) free box \(q=(3,7,9,13)\) with 42 boxes in five directions
+  (at most 10 per direction); exact enumeration of all 2,457 free-box
+  points has 0 holes, and adding the ten singleton boxes per coordinate
+  gives a full \(B_4(13)\) cover of all 96,577 points with 0 holes.
+  `[proved]` \(r_{13}^*(3)=11\): a 19-box, \(n=3,r=11\) cover exists on
+  \(q=(2,6,8)\), while at \(r=10\) an integer count of the \(\{1,2\}\),
+  \(\{1,3\}\), \(\{2,3\}\) and \(\{1,2,3\}\) boxes leaves at least 11
+  uncovered points after any ten full-direction boxes (exhaustive finite
+  check). Together with S8,
+  \[
+  6\le r^*_\infty(13)\le10.
+  \]
+  The search-boundary statements \(r=9,n=4\) (solver infeasible) and
+  \(r=9,n=5\) (solver unknown), and the unsuccessful staircase probe at
+  \((r=6,p_0=13)\), are not used in these claims.
+- **\(p=17\).** `[verified]` \(r^*_\infty(17)\le13\). The witness covers the
+  \(n=3\) free box \(q=(4,6,10)\) with 52 boxes, 13 in each of the four
+  non-singleton directions; exact enumeration of 240 free-box points has
+  0 holes, and the full \(B_3(17)\) cover has 0 holes on 7,429 points.
+  `[proved]` \(r_{17}^*(3)=13\): the exact union-bound capacity at
+  \(r=12\) is
+  \[
+  12\left(\frac1{35}+\frac1{55}+\frac1{77}+\frac1{385}\right)
+  =\frac{288}{385}<1,
+  \]
+  and the same bound holds for smaller \(r\). Together with S8,
+  \[
+  7\le r^*_\infty(17)\le13.
+  \]
+  The CP-SAT boundary results at \(p=17,n=4\) (infeasible at \(r=11\);
+  unknown at \(r=12\)) and the staircase probe at \((r=7,p_0=17)\) are
+  search boundaries only.
+
 
 ## Related research through 2026-12-26
 
@@ -701,7 +807,10 @@ $$
 \boxed{r^*_\infty(5)=3},\qquad
 \boxed{r^*_\infty(7)\in\{4,5\}},
 \qquad
-\boxed{r^*_\infty(11)\in[5,7]}.
+\boxed{r^*_\infty(11)\in[5,7]},
+\qquad
+\boxed{r^*_\infty(13)\in[6,10]},\qquad
+\boxed{r^*_\infty(17)\in[7,13]}.
 $$
 
 The official Erdős–Selfridge problem remains open.

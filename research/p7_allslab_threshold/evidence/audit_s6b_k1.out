@@ -1,0 +1,85 @@
+bad k=1 triples: 76
+(1, 4, 5) p 99 coord 1 False (0, 0, '00172222')
+(1, 4, 6) p 135 coord 1 False (0, 0, '00334444')
+(1, 4, 7) p 117 coord 1 False (0, 0, '00334444')
+(1, 4, 8) p 135 coord 1 False (0, 0, '00334444')
+(1, 4, 9) p 189 coord 1 False (0, 0, '00334444')
+(1, 4, 10) p 225 coord 1 False (0, 0, '00334444')
+(1, 4, 11) p 99 coord 1 False (0, 0, '00172222')
+(1, 4, 12) p 135 coord 1 False (0, 0, '00334444')
+(1, 5, 6) p 165 coord 1 False (0, 0, '00334444')
+(1, 5, 7) p 143 coord 1 False (0, 0, '00334444')
+(1, 5, 8) p 165 coord 1 False (0, 0, '00334444')
+(1, 5, 9) p 231 coord 1 False (0, 0, '01134444')
+(1, 5, 10) p 275 coord 1 False (0, 1, '01134444')
+(1, 5, 11) p 121 coord 1 False (0, 0, '00334444')
+(1, 5, 12) p 165 coord 1 False (0, 0, '00334444')
+(1, 6, 7) p 195 coord 1 False (0, 0, '00334444')
+(1, 6, 8) p 225 coord 1 False (0, 0, '00334444')
+(1, 6, 9) p 315 coord 1 False (0, 1, '11112224')
+(1, 6, 10) p 375 coord 1 True None
+(1, 6, 11) p 165 coord 1 False (0, 0, '00334444')
+(1, 6, 12) p 225 coord 1 False (0, 0, '00334444')
+(1, 7, 8) p 195 coord 1 False (0, 0, '00334444')
+(1, 7, 9) p 273 coord 1 False (0, 1, '01134444')
+(1, 7, 10) p 325 coord 1 False (0, 1, '11112224')
+(1, 7, 11) p 143 coord 1 False (0, 0, '00334444')
+(1, 7, 12) p 195 coord 1 False (0, 0, '00334444')
+(1, 8, 9) p 315 coord 1 False (0, 1, '11112224')
+(1, 8, 10) p 375 coord 1 True None
+(1, 8, 11) p 165 coord 1 False (0, 0, '00334444')
+(1, 8, 12) p 225 coord 1 False (0, 0, '00334444')
+(1, 9, 10) p 525 coord 1 True None
+(1, 9, 11) p 231 coord 1 False (0, 0, '01134444')
+(1, 9, 12) p 315 coord 1 False (0, 1, '11112224')
+(1, 10, 11) p 275 coord 1 False (0, 1, '01134444')
+(1, 10, 12) p 375 coord 1 True None
+(1, 11, 12) p 165 coord 1 False (0, 0, '00334444')
+(2, 4, 5) p 99 coord 2 False (1, 0, '00334444')
+(2, 4, 6) p 135 coord 2 False (1, 0, '01134444')
+(2, 4, 7) p 117 coord 2 False (1, 0, '01134444')
+(2, 4, 8) p 135 coord 2 False (1, 0, '01134444')
+(2, 4, 9) p 189 coord 2 True None
+(2, 4, 10) p 225 coord 2 True None
+(2, 4, 11) p 99 coord 2 False (1, 0, '00334444')
+(2, 4, 12) p 135 coord 2 False (1, 0, '01134444')
+(2, 5, 6) p 165 coord 2 True None
+(2, 5, 7) p 143 coord 2 False (1, 6, '11112224')
+(2, 5, 8) p 165 coord 2 True None
+(2, 5, 9) p 231 coord 2 True None
+(2, 5, 11) p 121 coord 2 False (1, 0, '01134444')
+(2, 5, 12) p 165 coord 2 True None
+(2, 6, 7) p 195 coord 2 True None
+(2, 6, 8) p 225 coord 2 True None
+(2, 6, 11) p 165 coord 2 True None
+(2, 6, 12) p 225 coord 2 True None
+(2, 7, 8) p 195 coord 2 True None
+(2, 7, 11) p 143 coord 2 False (1, 6, '11112224')
+(2, 7, 12) p 195 coord 2 True None
+(2, 8, 11) p 165 coord 2 True None
+(2, 8, 12) p 225 coord 2 True None
+(2, 9, 11) p 231 coord 2 True None
+(2, 11, 12) p 165 coord 2 True None
+(3, 4, 5) p 99 coord 3 False (2, 0, '11110226')
+(3, 4, 6) p 135 coord 3 True None
+(3, 4, 7) p 117 coord 3 True None
+(3, 4, 8) p 135 coord 3 True None
+(3, 4, 11) p 99 coord 3 False (2, 0, '11110226')
+(3, 4, 12) p 135 coord 3 True None
+(3, 5, 6) p 165 coord 3 True None
+(3, 5, 7) p 143 coord 3 True None
+(3, 5, 8) p 165 coord 3 True None
+(3, 5, 11) p 121 coord 3 True None
+(3, 5, 12) p 165 coord 3 True None
+(3, 6, 11) p 165 coord 3 True None
+(3, 7, 11) p 143 coord 3 True None
+(3, 8, 11) p 165 coord 3 True None
+(3, 11, 12) p 165 coord 3 True None
+SUMMARY k1 total 76 closed 33 open 43 elapsed 14.169198036193848
+closed == reported 33: True
+closed: [(1, 6, 10), (1, 8, 10), (1, 9, 10), (1, 10, 12), (2, 4, 9), (2, 4, 10), (2, 5, 6), (2, 5, 8), (2, 5, 9), (2, 5, 12), (2, 6, 7), (2, 6, 8), (2, 6, 11), (2, 6, 12), (2, 7, 8), (2, 7, 12), (2, 8, 11), (2, 8, 12), (2, 9, 11), (2, 11, 12), (3, 4, 6), (3, 4, 7), (3, 4, 8), (3, 4, 12), (3, 5, 6), (3, 5, 7), (3, 5, 8), (3, 5, 11), (3, 5, 12), (3, 6, 11), (3, 7, 11), (3, 8, 11), (3, 11, 12)]
+open: [(1, 4, 5), (1, 4, 6), (1, 4, 7), (1, 4, 8), (1, 4, 9), (1, 4, 10), (1, 4, 11), (1, 4, 12), (1, 5, 6), (1, 5, 7), (1, 5, 8), (1, 5, 9), (1, 5, 10), (1, 5, 11), (1, 5, 12), (1, 6, 7), (1, 6, 8), (1, 6, 9), (1, 6, 11), (1, 6, 12), (1, 7, 8), (1, 7, 9), (1, 7, 10), (1, 7, 11), (1, 7, 12), (1, 8, 9), (1, 8, 11), (1, 8, 12), (1, 9, 11), (1, 9, 12), (1, 10, 11), (1, 11, 12), (2, 4, 5), (2, 4, 6), (2, 4, 7), (2, 4, 8), (2, 4, 11), (2, 4, 12), (2, 5, 7), (2, 5, 11), (2, 7, 11), (3, 4, 5), (3, 4, 11)]
+S6d-passing k=1 triples (true threshold): 38
+closed by S6b & S6d: 33
+S6d-pass but S6b-fail: [(2, 4, 6), (2, 4, 8), (2, 4, 12), (2, 5, 7), (2, 7, 11)]
+PASS AUDIT S6B K1 EXACT-SUM CLOSURE

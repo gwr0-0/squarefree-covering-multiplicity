@@ -356,6 +356,11 @@ def main():
 
     uncovered = sum(1 for row in cov for v in row if v == 0)
     cover_hist = Counter(v for row in cov for v in row)
+    assert uncovered == 0, (
+        "refined S6d tables do not cover all y4/z4 count pairs: "
+        f"{uncovered} uncovered"
+    )
+    assert min(cover_hist) > 0, min(cover_hist)
     Bsup = [sum(1 for x in b if x) for b in Bs]
     Csup = [sum(1 for x in c if x) for c in Cs]
     by_support = {}

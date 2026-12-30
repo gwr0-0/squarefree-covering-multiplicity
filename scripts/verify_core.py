@@ -386,6 +386,43 @@ def main() -> None:
     ], "P(12,4) repair census")
 
     out = run(
+        "independent codimension-three slab audit",
+        ["bash", "research/p7_allslab_threshold/run_audit.sh"],
+    )
+    need(out, ["run_all complete"], "codimension-three slab audit")
+
+    out = run(
+        "p=13 and p=17 finite upper bounds",
+        [sys.executable, "research/rstar13_rstar17_finite/verify.py"],
+    )
+    need(
+        out,
+        [
+            "p=13 n=4 r=10: free N=2457 holes=0 max=3",
+            "p=13 n=4 r=10: full N=96577 holes=0 max=4",
+            "p=13 n=3 r=11: full N=4199 holes=0 max=3",
+            "p=13 n=3 r=10 obstruction: min guaranteed uncovered",
+            "p=17 n=3 r=13: full N=7429 holes=0 max=3",
+            "p=17 n=3 r=12 capacity 288/385 < 1",
+            "PASS rstar13_rstar17_finite",
+        ],
+        "rstar13 rstar17 finite bounds",
+    )
+
+    out = run(
+        "p=11 r=6 n=7 construction base",
+        [sys.executable, "research/rstar11_r6_base/verify_base.py"],
+    )
+    need(
+        out,
+        [
+            "N 48923875 marks 58224708 holes 6481571",
+            "PASS independent exact enumeration of r=6,n=7 base",
+        ],
+        "rstar11 r6 base",
+    )
+
+    out = run(
         "second-round all-n structural arithmetic and boundaries",
         [sys.executable, "research/p7_structural_round2/verify_structural.py"],
     )
