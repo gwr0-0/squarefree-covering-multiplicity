@@ -21,6 +21,8 @@
 
 审查程序的 400 个恢复样例均无禁边，调平函数还用终矩阵与自身计算了距离。补查加入实际禁边，冻结初始矩阵，在 5,313 个系统上核对 67,756 次恢复比较，并重放 424 个调平输入 [verified]。这些是有限测试，渐近结论依赖书面证明。
 
+- **形式化基础（2026-12-30）：** [有限避让概率演算](transversal_formal/README.md)形式化了 `System`、`Z(S)`、逐对禁配预算、单调性、条件化恒等式、任意原子分裂（精化）不变性、并集界，以及条件化后其余部对的预算不变性。构建命令为 `cd research/transversal_formal && lake build TransversalFormal`；公理审计见 [CHECK.txt](transversal_formal/CHECK.txt)（[AxiomsAll.lean](transversal_formal/AxiomsAll.lean) 覆盖全部 29 条 theorem/lemma），与第四稿的对应见 [STATEMENT_AUDIT.md](transversal_formal/STATEMENT_AUDIT.md)。这只是有限底座，**没有**形式化恢复比、比较引理、标签族或 Theorem 1–3，也不改变任何论文证据标签。两轮独立干净上下文复核（含第二轮敌对性复核）均给出 **PASS WITH CORRECTIONS**（仅文档/归档精度），报告与处理见 [REVIEW.md](transversal_formal/REVIEW.md)、[RESPONSE.md](transversal_formal/RESPONSE.md)、[ADVERSARIAL_REVIEW.md](transversal_formal/ADVERSARIAL_REVIEW.md)、[ADVERSARIAL_RESPONSE.md](transversal_formal/ADVERSARIAL_RESPONSE.md)。
+
 设 $h(c)=(1+\sqrt{1-2c})/2$，$c_*=2e/(1+e)^2$。下列结论均针对固定 $c$。
 
 | 结果 | 适用范围与边界 |

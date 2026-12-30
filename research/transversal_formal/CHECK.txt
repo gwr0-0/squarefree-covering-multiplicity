@@ -1,0 +1,54 @@
+2026-12-30 — Lean 4.37.1 / Mathlib v4.37.1
+Environment: workspace-local project; `lean-toolchain` pins Lean 4.37.1,
+`lake-manifest.json` pins Mathlib v4.37.1.  The untracked `.lake/packages`
+link in this working copy points to the shared Mathlib cache in
+`.work/scal37/.lake/packages`; it is not part of the distribution.
+
+Command (from this directory):
+
+  lake build TransversalFormal
+
+Result:
+
+  Build completed successfully (6673 jobs).
+
+Axiom report (from `TransversalFormal.lean`, `#print axioms`):
+
+  'IndependentTransversal.System.Z_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.Z_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.Z_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.Z_atom_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.Z_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.pairProb_pin_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IndependentTransversal.System.budget_pin_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All-declaration check (2026-12-30, from this directory):
+
+  lake env lean AxiomsAll.lean
+
+  Exit 0. All 29 theorem/lemma declarations in
+  `TransversalFormal/Basic.lean`, including `System.Budget.budgetOn`, print
+  exactly:
+    depends on axioms: [propext, Classical.choice, Quot.sound]
+  The script is `AxiomsAll.lean` in this directory.
+
+There is no `sorryAx`; all proofs in `TransversalFormal/Basic.lean` are checked
+in the same build.
+
+Forbidden-declaration scan (run in this directory; the printed line is empty
+and the command exits 1 because no match was found):
+
+  grep -nE '^\s*(private\s+|protected\s+)?(axiom|unsafe)\b|\bsorry\b|\badmit\b|\bnative_decide\b' \
+    TransversalFormal/Basic.lean TransversalFormal.lean
+
+Both files contain no `sorry`, no `admit`, no `native_decide`, no `unsafe`
+and no custom `axiom` declaration.  The only "#print axioms" output is the
+standard three axioms listed above.
+
+Scope:
+  This check covers the finite avoidance-probability calculus in
+  `TransversalFormal/Basic.lean` only.  It does not cover the paper's
+  recovery lemma, comparison lemma, balanced label systems, asymptotic
+  theorems, or the finite arithmetic checks in `../strong_blockers_revision4`.
+  It does not change any evidence label in `STATUS.md`.

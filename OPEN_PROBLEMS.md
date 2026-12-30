@@ -71,6 +71,7 @@ The official problem allows distinct odd moduli with prime powers and includes a
 ## 6. Verification/formalization opportunities
 
 - The normalized free-box and full-box SCAL inequalities and the free-box normalization/recovery are now machine-checked in Lean 4.37.1 (`research/scal_formal`), including the `scal_of_cover` corollary for arbitrary $B_n(p)$ covers; the 2026-12-29 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8. Remaining formal verification targets include the lift to $r^*_\infty(p)$, the general comparison/Lorentz–Tchen statement, and the finite DP certificates.
+- The finite avoidance-probability calculus for independent transversals—definitions, monotonicity, conditioning, arbitrary atom-splitting (refinement) invariance, union bound, and preservation of the budget on the remaining parts after conditioning—is now machine-checked in [`research/transversal_formal`](research/transversal_formal/README.md). Remaining targets on this line are the recovery ratio and `Lemma half`, the deletion/comparison lemma, balanced label systems, and the asymptotic theorems.
 - A standalone exact checker for the analytic-tail certificates (currently internal audit scripts, not a proof assistant).
 - A fully independent replay of the solver-assisted forgoing arguments (solver status alone is not a certificate).
 - A minimal, version-pinned container for the heavy certificate scripts.
