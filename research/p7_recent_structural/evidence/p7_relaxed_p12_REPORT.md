@@ -4,8 +4,7 @@
 `.work/p7_relaxed_p12/`. No Git-tracked file was modified, staged, committed
 or pushed. Inputs were the authorised reports and npz candidates of
 `.work/p12_construct_round4/` and `.work/p7_highh_round4/`. This is the
-squarefree repeated-modulus box-cover checkpoint, not the official
-Erdős–Selfridge / Erdős #7 problem.*
+squarefree repeated-modulus box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -273,8 +272,7 @@ attempting B.
 * `[searched]`: the fixed-A full-fibre CEGIS schedule and the 11-candidate
   screening sample selection.
 * `[open]`: P(12,4); any A that passes the fibre filter; any Q13 4-cover;
-  `r*∞(7)∈{4,5}`. The official Erdős–Selfridge / Erdős #7 problem is
-  unrelated and remains open.
+  `r*∞(7)∈{4,5}`.
 
 Files (all under `.work/p7_relaxed_p12/`):
 

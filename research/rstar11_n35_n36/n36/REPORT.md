@@ -12,8 +12,7 @@
 
 Date 2026-12-28. Fresh-context subagent `p11-rem8`. All new files are under
 `.work/p11_rem8/`. No Git-tracked file was modified, staged, added, committed
-or pushed. Nothing here concerns the official Erdős–Selfridge / Erdős #7
-problem.
+or pushed.
 
 ## 0. Headline
 
@@ -212,5 +211,4 @@ the `n36/` directory. The support modules and mask data are in the sibling
   37,258/37,258.
 * `[computer-assisted]` / `[numerical]`: HiGHS residual-LP proposals and
   inherited weight-construction LPs; never used as proofs.
-* `[open]`: n=35 and the all-`n` statement `r^*_infty(11) >= 6`; official
-  Erdős–Selfridge / Erdős #7 remains a different open problem.
+* `[open]`: n=35 and the all-`n` statement `r^*_infty(11) >= 6`.

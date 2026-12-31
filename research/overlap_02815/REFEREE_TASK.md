@@ -4,7 +4,7 @@
 
 工作目录为当前 squarefree-covering-multiplicity 仓库根目录。先确认 pwd 和 git remote -v，依次读 START_HERE.md、STATUS.md、OPEN_PROBLEMS.md、RETRACTIONS.md，再读本次主证明。完成规定阅读后运行 python3 scripts/verify_core.py，记录退出码与末行。若缺依赖按项目说明建虚拟环境。禁止修改原件、审稿包、已有工作树和历史材料，不要进入旧仓库。所有新文件只放在 .work/overlap_02815_referee/ 下。不得提交、推送、公开或向外部服务发送未发表文本及代码。查新只使用公开名称、公开文献编号和通用关键词。
 
-本次对象为有限独立概率空间的逐对禁配、完全图 Density Turán 与独立横截集计数。没有把该问题与固定素数 7 的平方自由覆盖问题或官方 Erdős–Selfridge / Erdős #7 等同。
+本次对象为有限独立概率空间的逐对禁配、完全图 Density Turán 与独立横截集计数。没有把该问题与固定素数 7 的平方自由覆盖问题等同。
 
 ## 固定版本
 

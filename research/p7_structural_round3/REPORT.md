@@ -1,6 +1,6 @@
 # Isolated-hole bounds and roof-selection boundaries at \(p=7,\ r=4\)
 
-**Date:** 2026-12-29. **Scope:** squarefree box-cover checkpoint, \(p_1=7,r=4\). This is not the official Erdős–Selfridge / Erdős #7 problem.
+**Date:** 2026-12-29. **Scope:** squarefree box-cover checkpoint, \(p_1=7,r=4\).
 
 \[
 r_7^*(n)=5\ (5\le n\le12),\qquad

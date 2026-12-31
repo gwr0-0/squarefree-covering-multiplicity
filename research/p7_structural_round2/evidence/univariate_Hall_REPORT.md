@@ -8,8 +8,7 @@
 
 *独立理论子代理 `theory-univariate-hall`，2026-12-28。所有新文件只位于
 `.work/theory_univariate_hall/`；没有修改 tracked 文件，没有 commit/push。
-这是 squarefree box-cover checkpoint，不是官方 Erdős–Selfridge / Erdős #7
-奇覆盖问题。*
+这是 squarefree box-cover checkpoint。*
 
 ## 0. 结论摘要
 
@@ -712,7 +711,6 @@ OR-Tools 版本会有若干 deprecation warnings（`NewBoolVar`、`Add` 等）�
 | \(n=13,14\) 的 2-orientation LP 上界 \(0.15821,0.16228\) | `[numerical]`（导入 `theory_algebra` / audit；尾部为精确 Fraction） |
 | roof 条件在标定 family 上失败 | `[verified]`（`roof_check.py`） |
 | 主问题 \(r_\infty^*(7)\)、\(Q_{13}\) 覆盖存在性、P(12,4) | `[open]` |
-| 官方 Erdős–Selfridge / Erdős #7 奇覆盖问题 | 与本 checkpoint 无关，仍开放 |
 
 **最终判断.** 一元投影负载/Hall 定理是一个正确、非平凡、且不被一阶
 容量或二元 2-orientation 条件蕴含的新必要条件；其 box-weighted 形式

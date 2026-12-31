@@ -30,8 +30,7 @@
 
 *Independent scratch subagent `p7-alln-round3`, 2026-12-28. All new files are
 in `.work/p7_alln_round3/`. No Git-tracked file was modified, staged, committed
-or pushed. This concerns the squarefree repeated-modulus box-cover checkpoint,
-not the official Erdős–Selfridge / Erdős #7 problem.*
+or pushed. This concerns the squarefree repeated-modulus box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -550,5 +549,3 @@ value.
 * `[open]` A lower bound on the hole density of a singleton-free 4-admissible
   family on \(Q_{12}\) exceeding \(0.0459054\ldots\); \(P(12,4)\); any
   all-\(n\) obstruction; \(r^*_\infty(7)\in\{4,5\}\).
-
-The official Erdős–Selfridge / Erdős #7 problem is unrelated and remains open.

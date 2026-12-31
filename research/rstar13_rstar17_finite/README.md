@@ -1,7 +1,6 @@
 # Finite upper bounds at \(p=13\) and \(p=17\)
 
-**Date:** 2026-12-30. **Scope:** squarefree box-cover checkpoint. This is
-not the official Erdős–Selfridge / Erdős #7 problem.
+**Date:** 2026-12-30. **Scope:** squarefree box-cover checkpoint.
 
 This package records two explicit finite-dimension upper bounds and two
 small exact \(n=3\) values:

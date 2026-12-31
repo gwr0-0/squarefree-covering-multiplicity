@@ -35,7 +35,6 @@ The object is $r^*_\infty(p)$, the limiting minimum direction multiplicity for s
 - Do not upgrade `[computer-assisted]` to `[proved]` without an independent certificate or a written derivation.
 - Do not label numerical optimizer output as a rigorous lower bound.
 - A finite cover is proved by exact enumeration of every point, not by sampling or estimated coverage.
-- The official Erdős–Selfridge / Erdős #7 problem is not this problem; never claim it has been solved.
 - Add new material without silently editing historical originals. Record new claims in `STATUS.md`, new dead ends in `RETRACTIONS.md`, and raw runs outside tracked source files.
 
 ## Working convention for new work

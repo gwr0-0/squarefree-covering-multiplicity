@@ -223,6 +223,3 @@ general \(Q_{13}\) structure/roof relations, other four-coordinate slab
 targets, or a genuinely new all-\(n\) lower bound. See the finite exclusion record in
 [`research/rstar7_p12_exclusion/REPORT.md`](../rstar7_p12_exclusion/REPORT.md)
 and the current route list in [`OPEN_PROBLEMS.md`](../../OPEN_PROBLEMS.md).
-
-The official Erdős–Selfridge / Erdős #7 problem is unrelated and remains
-open.

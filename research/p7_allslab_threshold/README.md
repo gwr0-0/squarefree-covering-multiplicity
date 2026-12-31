@@ -1,7 +1,7 @@
 # Conditional slab-threshold exclusions
 
 **Date:** 2026-12-30. **Scope:** the squarefree box-cover checkpoint
-\((p_1=7,r=4)\), not the official Erdős–Selfridge / Erdős #7 problem.
+\((p_1=7,r=4)\).
 
 ## Result
 

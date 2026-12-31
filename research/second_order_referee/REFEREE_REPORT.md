@@ -119,7 +119,6 @@
   \]
 - \(R_{\rm pair}\ge R_{\rm all}\) 给下界 0；上界由
   \(R_{\rm pair}-R_{\rm all}=\lambda(D_{R_{\rm all}}-D_{R_{\rm pair}})\le0.997\lambda+o(\lambda)\)。`[proved]`
-- 与官方 Erdős–Selfridge/Erdős #7 问题无涉，报告和稿件均未宣称解决它。`[proved]`（范围）
 
 ## 三、问题分级与证据
 

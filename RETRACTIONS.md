@@ -277,8 +277,7 @@ session. None was previously an accepted tracked claim.
 - **Goal scope.** The P(12,4) finite target is now closed and frozen.
   Remaining priorities are general \(Q_n\), \(n\ge13\), the general-\(Q_{13}\)
   structural bridge, other four-coordinate slab targets, and a genuinely new
-  all-\(n\) obstruction. The official Erdős–Selfridge / Erdős #7 problem
-  remains separate and open.
+  all-\(n\) obstruction.
 
 ## 24. Session 2026-12-29: S12 allocation repair, hole-bound scope, and prefix tests
 

@@ -2,8 +2,7 @@
 
 *Independent scratch subagent `p7-obstruction-weight`, 2026-12-28. All new
 files are in `.work/p7_obstruction_weight/`. No Git-tracked file was modified,
-staged, committed or pushed. This is the squarefree box-cover checkpoint, not
-the official Erdős–Selfridge / Erdős #7 problem.*
+staged, committed or pushed. This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -448,5 +447,3 @@ python3 .work/p7_obstruction_weight/slice_thresholds.py
 * `[open]` An all-\(n\) obstruction, any new finite exclusion, a lower bound on
   hole densities sufficient to use (SH), and the main question
   \(r_\infty^*(7)\in\{4,5\}\).
-
-The official Erdős–Selfridge problem is unrelated and remains open.

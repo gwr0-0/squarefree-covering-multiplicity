@@ -29,8 +29,7 @@ At the n=34 KSTAR schedule (Q,K below):
   strictly positive.
 * **Conclusion:** no 5-admissible squarefree box cover exists for
   p1=11 at n=34; by lifting, none exists for any n<=34.  Hence
-  `r_{11}^*(n) >= 6` for n<=34.  This says nothing about n>=35 or about
-  the official Erdos-Selfridge / Erdos #7 problem.
+  `r_{11}^*(n) >= 6` for n<=34.  This says nothing about n>=35.
 
 ## 1. Schedule and exact coefficients
 
@@ -219,8 +218,7 @@ relabeling.
    does not increase), a contradiction.  So no such cover exists for any
    n<=34, and `r_{11}^*(n) >= 6` for n<=34.
 
-**Not claimed:** n>=35, the all-n bound, or anything about the official
-Erdos-Selfridge / Erdos #7 problem.
+**Not claimed:** n>=35 or the all-n bound.
 
 ## 5. Files and reproduction
 

@@ -2,7 +2,9 @@
 
 ## Scope
 
-This repository concerns squarefree box covers and the critical multiplicity \(r^*_\infty(p)\). It is distinct from the official Erdős–Selfridge / Erdős #7 odd-covering problem. Never describe the checkpoint as resolving that official problem.
+This repository concerns squarefree box covers and the critical multiplicity \(r^*_\infty(p)\). It began as an attempt at the official Erdős–Selfridge / Erdős #7 odd-covering problem, but the accepted checkpoint is a distinct problem. Never describe the checkpoint as resolving that official problem.
+
+Current guidance states this distinction here and in `README.md`. Do not repeat a scope disclaimer as boilerplate in every report or summary; mention the official problem only where it is actually discussed. Historical reports may retain their original wording.
 
 ## Authoritative reading order
 

@@ -2,8 +2,7 @@
 
 *Independent scratch work continuing `.work/p7_relaxed_p12/` (round 5).
 All new round-6 files are under `.work/p7_relaxed_p12/round6/`. No
-Git-tracked file was modified. This is the squarefree box-cover checkpoint,
-not the official Erdős–Selfridge / Erdős #7 problem.*
+Git-tracked file was modified. This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 

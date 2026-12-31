@@ -83,7 +83,7 @@
 - 平均度 Theorem 7.2 的“\(δd\) 邻接数”限制是在无权等行模型中对每个 label 到另一个部的邻居数；\(δ=δ(c,ε)>0\) 独立于 \(n,r,d\)，不是普适绝对常数，也不是本稿任意实权模型的下降。文中这一层已经说清；不要把 δ 写成一个常数就称其为 pair budget 的直接推论。
 - Hexagon URL 版本号、PDF 内部 Version、publication date 与 GitHub commit 已在第三稿参考文献分开写。当前 GitHub HEAD `e0293ec...` 比论文钉住的 `dfcb392...` 新；按日期/commit 看，第三稿的“Version 7/6/13”等对应固定 PDF，未混写。
 - 文献细目仍可更准确：Sinity load Theorem 1 的原文是“almost every value”而不是字面逐点（有限正原子下等价）；Tang–Zhao 已有 Forum Math. Sigma 14 (2026) e157 的正式出处；Haxell–Wdowinski 的定理 11 号码核对的是 arXiv v1，最好固定版次或改成内容描述。这些均不改变主结论。
-- 没有必要引用其他项目对固定素数 7 的平方自由覆盖、Nagy 猜想或官方 Erdős–Selfridge/Erdős #7 的结论；它们不解决本问题，也不被本稿解决。
+- 没有必要引用其他项目对固定素数 7 的平方自由覆盖或 Nagy 猜想的结论；它们不解决本问题，也不被本稿解决。
 
 ## 4. 独立计算与作者证据
 

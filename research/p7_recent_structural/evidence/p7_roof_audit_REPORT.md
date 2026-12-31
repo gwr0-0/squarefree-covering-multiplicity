@@ -8,7 +8,7 @@
 > to prove \(G_1\) is superseded. The roof theorem, conditional fibre-average
 > inequality and p=5 calibration remain confirmed.
 
-*独立敌意审计子代理 `p7-roof-audit`，2026-12-28。只读 tracked 文件；本审计的全部新文件只在 `.work/p7_roof_audit/`。没有修改、staged、commit 或 push 任何 Git-tracked 文件。这是 squarefree box-cover checkpoint，不是官方 Erdős–Selfridge / Erdős #7 问题。*
+*独立敌意审计子代理 `p7-roof-audit`，2026-12-28。只读 tracked 文件；本审计的全部新文件只在 `.work/p7_roof_audit/`。没有修改、staged、commit 或 push 任何 Git-tracked 文件。这是 squarefree box-cover checkpoint。*
 
 ## 0. 快照与结论摘要
 

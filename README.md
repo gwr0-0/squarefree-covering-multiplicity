@@ -10,7 +10,7 @@ How much repetition is needed to cover a product of residue spaces? How many cho
 | Independent transversals | Exact minimum exponential rate and stability under pairwise density bounds for fixed $0<c\le 1/4$. | [Revision 4 PDF](research/strong_blockers_revision4/output/pdf/transversals.pdf) · [Source and checks](research/strong_blockers_revision4/README.md) |
 | Coverings with large prime factors | Three models share the leading saving and bounds on its next term. | [Asymptotic bounds](research/theorem_d_revision1/output/pdf/rough_coverings.pdf) · [Strict improvement](research/second_order_revision1/output/pdf/two_sided.pdf) |
 
-The official Erdős–Selfridge / Erdős #7 problem remains open. None of the results here settles it.
+**Scope.** The project began as an attempt at the official Erdős–Selfridge / Erdős #7 odd-covering problem; the results here concern the distinct squarefree repeated-modulus problem and do not settle the official one.
 
 ## Squarefree box covers
 

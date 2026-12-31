@@ -1,7 +1,6 @@
 # Report: finite upper bounds at \(p=13\) and \(p=17\)
 
-**Date:** 2026-12-30. **Scope:** squarefree box-cover checkpoint. This is
-not the official Erdős–Selfridge / Erdős #7 problem. The main question
+**Date:** 2026-12-30. **Scope:** squarefree box-cover checkpoint. The main question
 \(r^*_\infty(7)\in\{4,5\}\) is unchanged.
 
 ## 1. Summary

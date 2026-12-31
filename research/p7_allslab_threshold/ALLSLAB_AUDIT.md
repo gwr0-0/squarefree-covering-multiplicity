@@ -7,9 +7,7 @@ the originating scratch workspace.*
 `.work/p0a_round2_allslab_second_audit/`. No tracked file was modified;
 no `git add`/`commit`/`push`.*
 
-**Scope.** Squarefree box-cover checkpoint \(p_1=7,r=4,n=12\). This is not
-the official Erdős–Selfridge / Erdős #7 problem, and nothing here settles
-it.
+**Scope.** Squarefree box-cover checkpoint \(p_1=7,r=4,n=12\).
 
 ## 0. Verdict
 
@@ -694,8 +692,7 @@ the proof uses only the integer tables.
 - the round-23 theorem 3.1 as written (it invoked SAT-T for \(k<3\) and
   used the false single-point \(w(q)\));
 - \(|C(H)|\le3\) or the \(h=2,c\ge4\) exclusion without the repaired
-  robust census/refined input;
-- any statement about the official Erdős–Selfridge / Erdős #7 problem.
+  robust census/refined input.
 
 **`[open]`:** \(h=2\) non-slab case (B), \(c\le3\); \(h\ge3\) non-slab
 PATCH configurations; general \(Q_{13}\) 4-covers; the main bracket

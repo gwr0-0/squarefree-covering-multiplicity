@@ -7,8 +7,7 @@ this directory.*
 *Scratch audit, 2026-12-29. Only writes under `.work/p0a_round2_allslab_theory/`.
 No tracked file was modified; no `git add`/`commit`/`push`.*
 
-**Scope.** The squarefree box-cover checkpoint \(p_1=7,r=4,n=12\). This is not
-the official Erdős–Selfridge / Erdős #7 problem, and nothing here settles it.
+**Scope.** The squarefree box-cover checkpoint \(p_1=7,r=4,n=12\).
 
 ## 0. Verdict
 
@@ -549,8 +548,7 @@ checkpoint programme:
 
 The all-slab theorem would restore the round23 corollary \(|C(H)|\le3\)
 and the exclusion of \(h=2,c\ge4\), conditional on the repaired census.
-It does not prove \(r_\infty^*(7)=5\) and does not address the official
-Erdős–Selfridge / Erdős #7 problem.
+It does not prove \(r_\infty^*(7)=5\).
 
 ---
 
@@ -582,7 +580,7 @@ Erdős–Selfridge / Erdős #7 problem.
     all with the single bad allocation \((1,3,0)\).
 
 - **`[open]`:** \(h=2\) case (B), \(h\ge3\) non-slab, general \(Q_{13}\),
-  \(r_\infty^*(7)\); official Erdős–Selfridge / Erdős #7 is unrelated.
+  \(r_\infty^*(7)\).
 
 - **`[computer-assisted]`:** no new solver infeasibility is used. The
   finite strict census is a finite enumeration with exact integer

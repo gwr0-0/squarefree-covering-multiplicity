@@ -8,7 +8,7 @@ the originating scratch workspace.*
 `git add`/`commit`/`push` was performed.*
 
 **Scope.** This is the squarefree box-cover checkpoint \((p_1=7,r=4)\) and its
-\(Q_{12}/Q_{13}\) roof, not the official Erdős–Selfridge / Erdős #7 problem.
+\(Q_{12}/Q_{13}\) roof.
 Nothing here decides \(r_\infty^*(7)\); the accepted bracket
 \(4\le r_\infty^*(7)\le5\) is unchanged.
 
@@ -467,8 +467,7 @@ distribution, or a substantially stronger finite certificate, is required.
   (`refined_coverage_K.py`); and the finite exact-sum S6b test for all 189
   \(a\) (`s6b_exactsum_T123.py`).
 - **`[open]`:** all \(P_C(12,c)\) not covered by Theorem 2.1, all remaining
-  (LC) cases, the actual roof, \(Q_{13}\), and \(r_\infty^*(7)\). The official
-  Erdős–Selfridge / Erdős #7 problem is unrelated.
+  (LC) cases, the actual roof, \(Q_{13}\), and \(r_\infty^*(7)\).
 
 ### 6.2 Reproduction
 
@@ -535,5 +534,4 @@ actual single-point sum. Codimension two and one would need ratios \(9\) and
 finite/geometric strengthening. The concrete open targets (L3-bad), (L2),
 and (L1) are recorded in §5.
 
-No main statement about \(r_\infty^*(7)\) or the official
-Erdős–Selfridge / Erdős #7 problem is changed.
+No main statement about \(r_\infty^*(7)\) is changed.

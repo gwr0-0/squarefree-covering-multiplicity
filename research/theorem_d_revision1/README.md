@@ -32,4 +32,4 @@ tectonic --untrusted --only-cached --outdir build rough_coverings.tex
 
 `revision.patch` 以旧稿 TeX 为基准。若需核对补丁，在另一个空目录放置名为 `rough_coverings.tex` 的旧稿副本，执行 `patch -p1 -o rebuilt.tex < /path/to/revision.patch`，将结果与本版源码比较。复核本版所有数学内容和四个程序无需旧稿。
 
-本包未经过正式同行评审，未对外提交。它不决定 \(r^*_\infty(7)\)，也不处理官方 Erdős–Selfridge 问题的解答。
+本包未经过正式同行评审，未对外提交。它不决定 \(r^*_\infty(7)\)。

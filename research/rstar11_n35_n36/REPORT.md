@@ -1,7 +1,6 @@
 # Finite \(r=5\) obstruction for \(p_1=11\) through \(n=36\)
 
-**Date:** 2026-12-28. **Scope:** the squarefree repeated-modulus checkpoint,
-not the official Erdős–Selfridge / Erdős #7 problem.
+**Date:** 2026-12-28. **Scope:** the squarefree repeated-modulus checkpoint.
 
 ## 0. Headline
 
@@ -121,6 +120,3 @@ scratch logs are intentionally not part of the repository.
   archived `check_row*.py` and `recheck_greedy_chain.py` scripts.
 - `evidence/`: read-only archived reports of the inherited inequalities and
   prior row closures.
-
-Nothing in this package concerns the official Erdős–Selfridge / Erdős #7
-problem.

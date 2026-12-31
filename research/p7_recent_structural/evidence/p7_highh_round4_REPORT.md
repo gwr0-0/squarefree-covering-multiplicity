@@ -2,8 +2,7 @@
 
 *独立研究子代理 `p7-highh-r4b`，2026-12-28。所有新文件仅位于
 `.work/p7_highh_round4/`。没有修改、stage、commit 或 push 任何 Git-tracked
-文件。这里研究的是 squarefree repeated-modulus box-cover checkpoint，不是
-官方 Erdős–Selfridge / Erdős #7 问题。*
+文件。这里研究的是 squarefree repeated-modulus box-cover checkpoint。*
 
 ## 0. 结论摘要
 

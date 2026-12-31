@@ -2,8 +2,7 @@
 
 Date 2026-12-28. Fresh-context subagent `p11-rem10`. All new files are in
 `.work/p11_rem10/`. No Git-tracked file was modified, staged, added, committed
-or pushed. Nothing here concerns the official Erdős–Selfridge / Erdős #7
-problem.
+or pushed.
 
 ## 0. Headline
 

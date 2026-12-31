@@ -7,7 +7,7 @@ Copy the following text into a session opened in this repository.
 
 遵守 AGENTS.md，依次阅读 START_HERE.md、STATUS.md、OPEN_PROBLEMS.md、RETRACTIONS.md 和所选方向的证明或证书，再运行 python3 scripts/verify_core.py，确认末行 CHECKPOINT VERIFICATION: PASS。核心验证检查档案完整性及指定的平方自由覆盖计算。研究稿另有复现入口。
 
-按用户当前指定的方向工作。未指定时优先研究 r*_infty(7) 等于 4 还是 5。一般 4-覆盖排除至维数 12，维数 13 起开放。forgoing-tree 的求解器结果仅限该子类。显式覆盖须逐点精确验证。这里没有解决官方 Erdős–Selfridge 或 Erdős #7 问题。
+按用户当前指定的方向工作。未指定时优先研究 r*_infty(7) 等于 4 还是 5。一般 4-覆盖排除至维数 12，维数 13 起开放。forgoing-tree 的求解器结果仅限该子类。显式覆盖须逐点精确验证。
 
 若研究独立横截集计数，先读 research/INDEX.md 和 research/strong_blockers_revision4/README.md，运行 python3 -B scripts/verify_research.py --counts。第三稿审查须与作者补查合读。区分论文的自足定理、依赖额外恢复比的推论和允许删部的结论。若研究大素因子覆盖，先看索引中的两份修订稿。全部登记程序用 python3 -B scripts/verify_research.py --all 重放。
 

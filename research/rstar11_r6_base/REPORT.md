@@ -109,5 +109,3 @@ python3 research/rstar11_r6_base/verify_base.py
 ```
 The verifier defaults to the sibling witness and exits 0 with
 `PASS independent exact enumeration of r=6,n=7 base`.
-
-Nothing here concerns the official Erdős--Selfridge / Erdős #7 problem.

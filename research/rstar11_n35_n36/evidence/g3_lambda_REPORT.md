@@ -2,8 +2,7 @@
 
 Date 2026-12-27. Fresh-context subagent `n36-generalalloc`. All new files are
 in `.work/n36_generalalloc/`. No Git-tracked file was modified, staged,
-committed or pushed. Nothing here concerns the official Erdos--Selfridge /
-Erdos #7 problem.
+committed or pushed.
 
 ## 0. Headline
 

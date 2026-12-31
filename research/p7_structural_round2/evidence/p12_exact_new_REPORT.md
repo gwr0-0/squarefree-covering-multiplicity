@@ -8,8 +8,7 @@
 
 *Independent scratch research, 2026-12-28. All new files are in
 `.work/p12_exact_new/`. No Git-tracked file was modified, staged, committed or
-pushed. This is the squarefree box-cover checkpoint, not the official
-Erdős–Selfridge / Erdős #7 problem.*
+pushed. This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -520,5 +519,3 @@ timing claim is made for the killed LLL run):
   no numerical optimizer output is a witness or a proved global optimum.
 - `[open]`: P(12,4); the exact maximum prefix union and the exact maximum
   k-good counts; the global feasibility of (★); any complete P12 obstruction.
-  The official Erdős–Selfridge / Erdős #7 problem is unrelated and remains
-  open.

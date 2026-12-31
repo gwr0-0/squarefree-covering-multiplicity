@@ -35,7 +35,7 @@ kappa=2 joint inequality.
 No n=33, p_1=11, 5-admissible squarefree box cover exists. A cover at any
 n<33 would lift to n=33 by leaving the extra coordinates free (degree stays
 <=5), so the same statement holds for all n<=33. This says nothing about
-n>=34 or about the official Erdos-Selfridge problem.
+n>=34.
 
 ## 1. Setup and exact coefficients
 

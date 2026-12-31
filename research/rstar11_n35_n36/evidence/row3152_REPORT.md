@@ -3,8 +3,7 @@
 Date 2026-12-28. Fresh-context subagent `p11-row3152`. All new files are in
 `.work/p11_row3152/`. No Git-tracked file was modified, staged, added,
 committed or pushed (`git status --short --branch` showed only the branch
-line). Nothing here concerns the official Erdos--Selfridge / Erdos #7
-problem.
+line).
 
 ## 0. Headline
 

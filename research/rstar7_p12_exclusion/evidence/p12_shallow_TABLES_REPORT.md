@@ -3,7 +3,7 @@
 *Independent scratch subagent `p12-shallow-tables`, 2026-12-28. All new files are
 under `.work/p12_shallow_tables/`. No Git-tracked file was modified, staged,
 committed, or pushed. This is the squarefree box-cover checkpoint model for
-P(12,4), not the official Erdős–Selfridge / Erdős #7 problem.*
+P(12,4).*
 
 ## 0. Bottom line
 
@@ -484,8 +484,6 @@ uses only these robust tables plus the base records, through the exact
   status/certificate files, and any re-verification of upstream components not
   repeated here. This work does not prove `r*_infty(7)=5`, does not produce a
   cover, and does not resolve the general `Q_13` problem.
-- The official Erdős–Selfridge / Erdős #7 odd-covering problem is unrelated and
-  remains open.
 
 ## 9. Files
 

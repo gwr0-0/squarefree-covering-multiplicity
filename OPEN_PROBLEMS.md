@@ -50,7 +50,7 @@ Targets:
 
 ## 3. Higher staircase and the next finite values
 
-The current certified staircase gives $r^*_\infty(p)\ge46$ for all $p\ge167$, using the Lean-verified SCAL theorem (the former conditional-on-SCAL qualification was withdrawn by the 2026-12-29 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)). Extending to higher $r$ or studying the asymptotic slope is open. This is a secondary direction, not needed for the central p=7 question, and offers no direct route to the official problem.
+The current certified staircase gives $r^*_\infty(p)\ge46$ for all $p\ge167$, using the Lean-verified SCAL theorem (the former conditional-on-SCAL qualification was withdrawn by the 2026-12-29 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)). Extending to higher $r$ or studying the asymptotic slope is open. This is a secondary direction, not needed for the central p=7 question.
 
 The explicit finite covers in [S16](STATUS.md#s16) give the first bounded ranges beyond $p=11$:
 
@@ -64,11 +64,7 @@ with the exact finite values $r_{13}^*(3)=11$ and $r_{17}^*(3)=13$. The lower bo
 
 The general obstruction reaches dimension 12. The exclusions through 15 and partial results at 16 apply only to forgoing trees. The verified n=8,p=5 3-cover is nonlaminar: it contains crossing compatible boxes, so general covers cannot be assumed to be laminar or forgoing. Any claim that the forgoing-tree MILP excludes "all 4-covers" is invalid.
 
-## 5. Official Erdős–Selfridge / Erdős #7
-
-The official problem allows distinct odd moduli with prime powers and includes additional reduction/bookkeeping beyond this squarefree repeated-modulus model. Nothing here solves it. If this topic is revisited, the distinction must be stated in every summary.
-
-## 6. Verification/formalization opportunities
+## 5. Verification/formalization opportunities
 
 - The normalized free-box and full-box SCAL inequalities and the free-box normalization/recovery are now machine-checked in Lean 4.37.1 (`research/scal_formal`), including the `scal_of_cover` corollary for arbitrary $B_n(p)$ covers; the 2026-12-29 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8. Remaining formal verification targets include the lift to $r^*_\infty(p)$, the general comparison/Lorentz–Tchen statement, and the finite DP certificates.
 - The finite avoidance-probability calculus for independent transversals—definitions, monotonicity, conditioning, arbitrary atom-splitting (refinement) invariance, union bound, and preservation of the budget on the remaining parts after conditioning—is now machine-checked in [`research/transversal_formal`](research/transversal_formal/README.md). Remaining targets on this line are the recovery ratio and `Lemma half`, the deletion/comparison lemma, balanced label systems, and the asymptotic theorems.
@@ -77,7 +73,7 @@ The official problem allows distinct odd moduli with prime powers and includes a
 - A minimal, version-pinned container for the heavy certificate scripts.
 
 <a id="related"></a>
-## 7. Related research
+## 6. Related research
 
 - The [minimum-count and stability theorems](STATUS.md#transversal-counts) settle the earlier question $F_n(1/4)\to(2+\sqrt2)/4$ and identify the near-minimizers. Is the cubic lower bound in Theorem 2 sharp? Can the uniform error be bounded effectively? See [Revision 4, Theorem 2](research/strong_blockers_revision4/output/pdf/transversals.pdf).
 - For independent transversals, extend the uniform recovery bound beyond the [reviewed 0.2815 range](research/overlap_02815_followup/revision/PROOF.md) toward $c_*=2e/(1+e)^2$, or find counterexamples. Check the separate [0.2835 draft](research/blocker_tails/APPLICATION.md) for $n\ge23000$. The hypothesis in [§6.1](research/strong_blockers_revision4/transversals.tex) must hold over all admissible systems and all subsets for the §8 comparison to apply.

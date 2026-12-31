@@ -205,5 +205,4 @@ The accepted finite dimension-12 obstruction and the bracket
 4\le r^*_\infty(7)\le5
 \]
 are unchanged. No new 4-admissible cover at any \(n\ge13\) was constructed,
-and no all-\(n\) obstruction for general covers was proved. The official
-Erdős–Selfridge / Erdős #7 problem remains a different open problem.
+and no all-\(n\) obstruction for general covers was proved.

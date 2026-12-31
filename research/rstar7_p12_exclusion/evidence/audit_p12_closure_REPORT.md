@@ -2,8 +2,7 @@
 
 *Independent subagent `audit-p12-closure`, 2026-12-28. All new files are under
 `.work/audit_p12_closure/`. No Git-tracked file was modified, staged, committed
-or pushed. This is the squarefree box-cover checkpoint model, not the official
-Erdős–Selfridge / Erdős #7 odd-covering problem.*
+or pushed. This is the squarefree box-cover checkpoint model.*
 
 ## 0. Verdict
 
@@ -304,8 +303,7 @@ correctness check on the tested code.
    shared-hole configurations not lying in a codimension-4 slab. Therefore
    `r*_infty(7)` remains in `{4,5}` (equivalently
    `4 <= r*_infty(7) <= 5`). In particular P(12,4) impossibility alone does
-   not imply `r*_infty(7) = 5`. Nothing here addresses the official
-   Erdős–Selfridge / Erdős #7 problem.
+   not imply `r*_infty(7) = 5`.
 
 ## 6. Required/recommended corrections to the evidence description
 
@@ -341,8 +339,7 @@ result is quoted:
 - `[numerical]` LP discovery of the tables only; not used for any positive
   conclusion.
 - `[open]` `r*_infty(7)` in `{4,5}`, equivalently the general n>=13 r=4
-  problem and the shared-hole route. The official Erdős–Selfridge / Erdős #7
-  problem is unrelated and remains open.
+  problem and the shared-hole route.
 
 ## 8. Reproduction
 

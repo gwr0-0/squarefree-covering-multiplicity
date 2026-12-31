@@ -8,8 +8,7 @@
 
 *独立理论子代理 `theory-residual-coupling`，2026-12-28。所有新文件只在
 `.work/theory_residual_coupling/`；没有修改任何 tracked 文件，没有 commit/push。
-研究对象是 squarefree repeated-modulus box-cover checkpoint，不是官方
-Erdős–Selfridge / Erdős #7 问题。*
+研究对象是 squarefree repeated-modulus box-cover checkpoint。*
 
 ## 0. 最强结论
 

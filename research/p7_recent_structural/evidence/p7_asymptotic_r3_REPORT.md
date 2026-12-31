@@ -2,8 +2,7 @@
 
 *Independent scratch subagent `p7-asymptotic-r3`, 2026-12-28. All new files are in
 `.work/p7_asymptotic_r3/`. No Git-tracked file was modified, staged, committed, or pushed.
-This is the squarefree box-cover checkpoint, not the official Erdős–Selfridge / Erdős #7
-problem.*
+This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -674,5 +673,4 @@ python3 -B .work/p7_asymptotic_r3/cegis_u1_block_continue.py
 ```
 Dependencies: the static verification scripts use Python 3 only (standard library);
 the optional toy search scripts additionally require OR-Tools CP-SAT. No tracked file
-was changed; `git status --short` was empty after the run. The official Erdős–Selfridge / Erdős #7 problem is
-unrelated and remains open.
+was changed; `git status --short` was empty after the run.

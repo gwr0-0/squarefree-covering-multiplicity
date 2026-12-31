@@ -1,8 +1,7 @@
 # Independent audit of the \(P(12,4)\) repair
 
 **Date:** 2026-12-29. Scope: `[proved]` conditional on accepted S6b/S6a and
-saturation; finite integer checks `[verified]`. No official
-Erdős–Selfridge / Erdős #7 claim is involved.
+saturation; finite integer checks `[verified]`.
 
 ## 1. Audit verdict
 

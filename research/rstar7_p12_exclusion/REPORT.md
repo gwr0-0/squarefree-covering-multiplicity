@@ -1,7 +1,7 @@
 # Complete finite exclusion of \(P(12,4)\)
 
 **Date:** 2026-12-28. **Scope:** the squarefree box-cover checkpoint,
-\(p_1=7,\ r=4\), not the official Erdős–Selfridge / Erdős #7 problem.
+\(p_1=7,\ r=4\).
 
 > **Superseding note (2026-12-29).** A strict audit found that the
 > depth-four closure in this package's `verify_p12.py` accepts a branch
@@ -130,7 +130,6 @@ The audit's full report and logs are in [`evidence/`](evidence/).
   positive verification; all final decisions are exact integer arithmetic.
 - `[open]`: \(r^*_\infty(7)\in\{4,5\}\), all general 4-covers at \(n\ge13\),
   and any claim that the present result gives valuation 5.
-- The official Erdős–Selfridge / Erdős #7 problem is unrelated.
 
 The 439 tables are robust-exact, not inclusion-minimal; the audit's greedy
 subset of 420 is available for a shorter proof but the full 439 set is

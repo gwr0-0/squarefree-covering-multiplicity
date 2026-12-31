@@ -1,6 +1,6 @@
 # Repair of the \(P(12,4)\) exclusion: strict all-fifteen allocation census
 
-**Date:** 2026-12-29. **Scope:** the squarefree box-cover checkpoint, \(p_1=7,r=4\), at \(n=12\). This is not the official Erdős–Selfridge / Erdős #7 problem.
+**Date:** 2026-12-29. **Scope:** the squarefree box-cover checkpoint, \(p_1=7,r=4\), at \(n=12\).
 
 ## 0. Result
 
@@ -114,8 +114,7 @@ all allocation coverage and the strict census; see [AUDIT.md](AUDIT.md).
   \]
   is closed again.
 - The result does not prove \(r^*_\infty(7)=5\), does not exclude general
-  \(Q_n\) 4-covers for \(n\ge13\), and does not address the official
-  Erdős–Selfridge / Erdős #7 problem.
+  \(Q_n\) 4-covers for \(n\ge13\).
 - The four supplementary rows and the 20 refined tables are new tracked
   certificate data in this package; the historical package still contains
   the original tables used by the census.

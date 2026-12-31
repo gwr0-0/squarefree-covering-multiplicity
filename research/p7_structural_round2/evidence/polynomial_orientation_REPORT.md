@@ -8,8 +8,7 @@
 
 *Scratch subagent `theory-algebra`, 2026-12-28. All new files are in
 `.work/theory_algebra/`. No Git-tracked file was modified, staged, committed
-or pushed. This is the squarefree box-cover checkpoint, not the official
-Erdos--Selfridge / Erdos #7 odd-covering problem.*
+or pushed. This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 

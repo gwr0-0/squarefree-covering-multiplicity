@@ -2,8 +2,7 @@
 
 Date 2026-12-28. Fresh-context subagent `p11-rem11`. All new files are in
 `.work/p11_rem11/`. No Git-tracked file was modified, staged, added, committed
-or pushed (`git status --short` showed nothing). Nothing here concerns the
-official Erdos--Selfridge / Erdos #7 problem.
+or pushed (`git status --short` showed nothing).
 
 ## 0. Headline
 

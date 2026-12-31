@@ -8,8 +8,7 @@
 
 *独立理论子代理 `theory-structure`，2026-12-28。所有新文件仅位于
 `.work/theory_structure/`；没有修改 tracked 文件，没有 commit/push。研究的是
-squarefree repeated-modulus box-cover checkpoint，不是官方 Erdős–Selfridge /
-Erdős #7 问题。*
+squarefree repeated-modulus box-cover checkpoint。*
 
 ## 0. 摘要
 

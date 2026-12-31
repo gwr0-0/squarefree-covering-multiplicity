@@ -5,8 +5,7 @@ scratch; this copy is archived with its reproducible scripts in
 `research/p7_allslab_threshold/`. The substantive verdict is unchanged.*
 
 **Scope.** Squarefree box-cover checkpoint \(p_1=7,r=4,n=12\), specifically the
-incremental codimension-three exclusions of P0-B round 2 and round 3. This is not
-the official Erdős–Selfridge / Erdős #7 problem, and nothing here settles it.
+incremental codimension-three exclusions of P0-B round 2 and round 3.
 
 ## Verdict
 

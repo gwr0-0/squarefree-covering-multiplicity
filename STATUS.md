@@ -508,8 +508,7 @@ work. The main points are:
 The report also records finite conditional/search boundaries (cap-3 through
 $n=37$ under SCAL; exact fibre-union screening of relaxed $P(12,4)$
 candidates; CEGIS and $P(12,4)$ non-covers). These are retained as boundaries;
-the finite target itself is now excluded in S12. The official Erdős–Selfridge /
-Erdős #7 problem is separate.
+the finite target itself is now excluded in S12.
 
 <a id="s12"></a>
 ## S12. Complete finite exclusion of $P(12,4)$
@@ -571,8 +570,7 @@ is closed. The main bracket remains
 4\le r^*_\infty(7)\le5,\qquad r^*_\infty(7)\ \texttt{[open]}.
 \]
 This result does **not** prove \(r^*_\infty(7)=5\), does not exclude general
-\(Q_n\) covers for \(n\ge13\), and does not address the official
-Erdős–Selfridge / Erdős #7 problem. The chain uses S6b/S6d and exact finite
+\(Q_n\) covers for \(n\ge13\). The chain uses S6b/S6d and exact finite
 arithmetic; it does not use SCAL.
 
 <a id="s13"></a>
@@ -812,5 +810,3 @@ $$
 \boxed{r^*_\infty(13)\in[6,10]},\qquad
 \boxed{r^*_\infty(17)\in[7,13]}.
 $$
-
-The official Erdős–Selfridge problem remains open.

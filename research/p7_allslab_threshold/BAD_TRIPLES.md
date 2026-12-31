@@ -7,8 +7,8 @@ the originating scratch workspace.*
 `.work/p0b_round3_badtriples/` were written. No tracked file was modified;
 no `git add`/`commit`/`push` was performed.*
 
-**Scope.** This is the squarefree box-cover checkpoint \((p_1=7,r=4)\), not
-the official Erdos--Selfridge / Erdos #7 problem. Nothing here decides
+**Scope.** This is the squarefree box-cover checkpoint \((p_1=7,r=4)\).
+Nothing here decides
 \(r_\infty^*(7)\); the accepted bracket \(4\le r_\infty^*(7)\le5\) is
 unchanged.
 
@@ -501,8 +501,7 @@ specific tail sizes/arithmetic.
   exact enumeration.
 - **`[open]`:** all \(c\le2\) actual-\(Q_{12}\) slab targets; the 71
   remaining codimension-three triples; the actual-\(Q_{12}\) roof;
-  \(Q_{13}\) covers; \(r_\infty^*(7)\). The official
-  Erdos--Selfridge / Erdos #7 problem is unrelated.
+  \(Q_{13}\) covers; \(r_\infty^*(7)\).
 
 ### 7.2 Reproduction
 
@@ -572,5 +571,4 @@ holes) shows why the two-hole roof cannot be transported to the actual
 fourth and fifth coordinates. The actual
 \(Q_{12}\) roof, lower-codimension targets, and \(Q_{13}\) remain open.
 
-No statement about \(r_\infty^*(7)\) or the official Erdos--Selfridge /
-Erdos #7 problem is changed.
+No statement about \(r_\infty^*(7)\) is changed.

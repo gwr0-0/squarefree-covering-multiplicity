@@ -10,7 +10,7 @@
 *Independent scratch subagent `p7-n13-higharity`, 2026-12-28. All new files are
 in `.work/p7_n13_higharity/`. No Git-tracked file was modified, staged,
 committed or pushed. This concerns the squarefree repeated-modulus box-cover
-checkpoint, not the official Erdős–Selfridge / Erdős #7 problem.*
+checkpoint.*
 
 ## 0. Bottom line
 

@@ -10,8 +10,7 @@
 
 *Independent scratch subagent `p7-obstruction-slice`, 2026-12-28. All new files
 are in `.work/p7_obstruction_slice/`. No Git-tracked file was modified, staged,
-committed, or pushed. This is the squarefree box-cover checkpoint, not the
-official Erdős–Selfridge / Erdős #7 problem.*
+committed, or pushed. This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -776,5 +775,3 @@ python3 .work/p7_obstruction_slice/lift5_attempt.py
 * **`[open]`** The main existence/nonexistence at \(n\ge13\); G1; the two-family
   roof exclusion; the all-\(n\) lower bound on hole density; and
   \(r^*_\infty(7)\in\{4,5\}\).
-
-The official Erdős–Selfridge / Erdős #7 problem is unrelated and remains open.

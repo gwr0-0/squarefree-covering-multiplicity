@@ -2,8 +2,7 @@
 
 *Independent scratch subagent `p7-cap3-construct`, 2026-12-28. All new files
 are in `.work/p7_cap3_construct/`. No Git-tracked file was modified, staged,
-committed, or pushed. This is the squarefree box-cover checkpoint, not the
-official Erdős–Selfridge / Erdős #7 problem.*
+committed, or pushed. This is the squarefree box-cover checkpoint.*
 
 ## 0. Bottom line
 
@@ -220,5 +219,3 @@ python3 .work/p7_cap3_construct/check_scalar_exact.py 13 33 34
 
 The only external input is the accepted SCAL comparison as recorded in
 `STATUS.md` (and its arbitrary-q form in `artifacts/smallprime_audit/`).
-The official Erdős–Selfridge / Erdős #7 problem is unrelated and remains
-open.
