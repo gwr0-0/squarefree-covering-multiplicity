@@ -31,22 +31,27 @@ The largest resolved finite value is $r^*_7(12)=5$. The [slice proof](artifacts/
 - **All-$n$ LP idea:** the reduced base LP is infeasible for many n=12 roots, but feasible at n=13 for root 7. The conjecture "a minimal counterexample uses all primes; add the allused constraint" is open. Existing cuts do not produce an all-$n$ Farkas obstruction (S10).
 - **Recent structural bounds:** see [STATUS S11](STATUS.md#s11) and [research/p7_recent_structural/REPORT.md](research/p7_recent_structural/REPORT.md) for the last-coordinate high-arity and roof theorems, moment reload upper bounds, the all-pairs block-lift obstruction, and the corrected scope limits. The newer [S13](STATUS.md#s13) and [research/p7_structural_round2/REPORT.md](research/p7_structural_round2/REPORT.md) add the univariate Hall theorem, residual-slack/support-propagation bounds, and the polynomial 2-orientation condition. [S14](STATUS.md#s14) and [research/p7_structural_round3/REPORT.md](research/p7_structural_round3/REPORT.md) add a singleton-free $Q_{12}$ hole lower bound of 485,406,225 and a full-R6 toy showing that the abstract roof conditions do not imply M1. [S15](STATUS.md#s15) adds the conditional four- and selected three-coordinate slab exclusions. None decides the bracket.
 
-## 2. First shifted value: $r^*_\infty(11)$
+## 2. First shifted value at $p=11$
 
-Known:
+The [shifted obstruction](STATUS.md#s7) and [nine-dimensional 7-cover](artifacts/p11r7n9/FINDINGS.md) give
 
 $$
 \boxed{5\le r^*_\infty(11)\le7.}
 $$
 
-The lower bound is the repaired shifted obstruction. The upper bound 7 is the explicit 7-admissible cover at $n=9$ (primes through 41) recorded in [artifacts/p11r7n9/FINDINGS.md](artifacts/p11r7n9/FINDINGS.md) and verified by exact layered enumeration; lifting gives $r_{11}^*(n)\le7$ for all $n\ge9$. The earlier explicit 8-admissible cover at $n=4$ remains valid (and gives $r_{11}^*(5)\le8$), but is superseded as an upper bound. At $n=4$ the value is exactly 8 by the union bound. The corrected six-tuple sweep gives no 6-cover at $n=5$, hence $r_{11}^*(5)\in\{7,8\}$. On the inherited exact baseline, the finite closures now reach $n=36$: the eight final rows are exact-checked in the new package, while the preceding 37,250 classes are inherited from the earlier working chain. See [research/rstar11_n33_joint/](research/rstar11_n33_joint/REPORT.md), [research/rstar11_n34_joint/](research/rstar11_n34_joint/REPORT.md), and [research/rstar11_n35_n36/](research/rstar11_n35_n36/REPORT.md) for the packaging scope. The old six-exception argument remains withdrawn. No explicit 5- or 6-admissible cover at $p_1=11$ is known, so $r^*_\infty(11)\in\{5,6,7\}$ remains `[open]`. The r=5 SCAL certificate covers $n\le27$; its adaptive scalar infimum crosses 1 at $n=28$ numerically, so the old scalar route is not expected to prove an all-$n$ lower bound of 6.
+| Dimension | Known values of $r_{11}^*(n)$ | Evidence |
+|---|---|---|
+| 4 | 8 | [Explicit cover](artifacts/p11r8n4/FINDINGS.md) and the union bound for $r=7$ |
+| 5 through 8 | 7 or 8 | Lift the 8-cover and use the [exclusion of 6-covers through dimension 10](research/rstar11_r6_boundary/PROOF.md). |
+| 9 and 10 | 7 | The 7-cover lifts from dimension 9. The [weighted lower bounds](research/rstar11_r6_boundary/PROOF.md) allow arbitrary overlaps. |
+| 11 through 36 | 6 or 7 on the inherited baseline | The [finite exclusion of 5-covers](research/rstar11_n35_n36/REPORT.md) rechecks eight final rows and inherits the preceding 37,250 classes. |
 
-Targets:
+### Next questions
 
-- determine $r^*_\infty(11)\in\{5,6,7\}$ (the upper bound is now 7);
-- find an explicit 5- or 6-admissible cover at primes starting 11;
-- decide the remaining value $r_{11}^*(5)\in\{7,8\}$;
-- prove a new all-$n$ lower bound beyond 5; the finite closures now reach $n=36$ on the inherited baseline, and $n=37$ is the next finite open case.
+- **Can six boxes per direction suffice?** Dimension 11 is the first open case. A [specific three-coordinate prefix](research/rstar11_r6_boundary/LIMIT.md) survives the stated comparison for every nonzero nonnegative weight table, tail order and fixed real schedule. A stronger test could retain actual positions in the fourth coordinate or the incidences between lines and centres.
+- **Can the archived base be completed?** Keeping the [720 boxes](research/rstar11_r6_base/REPORT.md) fixed requires [at least 15 dimensions](research/rstar11_r6_boundary/PROOF.md#4-指定七维前缀的延拓). The general search at dimensions 11 through 14 must allow different seven-dimensional boxes.
+- **When does 7 first suffice?** Determine the first dimension in $\{5,6,7,8,9\}$ admitting a 7-cover. Lifting then determines all four unknown values at dimensions 5 through 8.
+- **Can five boxes per direction suffice?** On the inherited baseline the next finite target is 37. The [scalar certificate](research/rstar11/scalar_n27_exact.json) reaches 27. The crossing at 28 is `[numerical]`. For the subsequent joint arguments see the [dimension 33](research/rstar11_n33_joint/REPORT.md) and [dimension 34](research/rstar11_n34_joint/REPORT.md) reports. The [old six-exception argument](RETRACTIONS.md#21-三值-degree-向量枚举错误) remains withdrawn. A 5-cover or a stronger all-dimension obstruction would narrow or decide the limit.
 
 ## 3. Higher staircase and the next finite values
 

@@ -180,6 +180,20 @@ def main() -> None:
         "PASS exact layered enumeration: n=9 free box q=(4,6,10,12,16,22,24,30,34), r=7",
     ], "p11 r7 n9")
 
+    # Exact integer checks of the finite r=6 bounds and their scope.
+    for script, label, expected in (
+        ("check_n9.py", "general n=9 obstruction", "gap 47099867"),
+        ("check_n10.py", "general n=10 obstruction", "uncovered points >= 101630015"),
+        ("check_limit.py", "three-coordinate limitation", "minimum = 4506625895/4460795053"),
+        ("check_frozen.py", "fixed 720-box base through n=14",
+         "PASS no completion through n=14 for the specified 720 boxes"),
+    ):
+        out = run(
+            f"p=11 r=6 {label}",
+            [sys.executable, "-B", f"research/rstar11_r6_boundary/{script}"],
+        )
+        need(out, [expected, "PASS"], f"p11 r6 {label}")
+
     out = run(
         "exact rational U_10^(4) value",
         [sys.executable, "artifacts/p7r4dist/exact_n10.py"],

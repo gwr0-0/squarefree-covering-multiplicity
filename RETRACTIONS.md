@@ -352,3 +352,13 @@ session. None was previously an accepted tracked claim.
   coordinates, \(h\ge H_0\). It is not an actual-\(Q_{12}\) counterexample,
   but shows that any proof of \(C(H)=\varnothing\) must use the true tail
   arithmetic.
+
+## 26. Limit of the three-coordinate test at p=11, r=6
+
+The [dimension-10 proof](research/rstar11_r6_boundary/PROOF.md) cannot
+be extended uniformly by varying only weights, tail order or fixed real
+thresholds. For $n\ge11$ a [specific prefix](research/rstar11_r6_boundary/LIMIT.md)
+forces even the single joint maximum in equation (1) there above 1.
+The obstruction concerns that particular comparison with separate line
+charges. It does not supply an eleven-dimensional cover or rule out
+stronger tests using where the tail boxes occur.

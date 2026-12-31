@@ -1,6 +1,6 @@
 # Status of claims
 
-Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-30. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
+Squarefree checkpoint of 2026-12-24. Research archive updated 2026-12-31. This file is the authority for what the project currently accepts. The original reports under `docs/originals/` are preserved verbatim; earlier status statements in them do not override this file.
 
 <a id="standing-external-input"></a>
 ## Standing scalar comparison (SCAL)
@@ -289,6 +289,32 @@ boxes, six in every non-singleton direction, and 6,481,571 holes out of
 48,923,875 free-box points. Its exact finite counts are `[verified]`; the
 ILS that found it is `[searched]`. It is not a cover and does not change
 the bound \(r^*_\infty(11)\le7\).
+
+**Finite r=6 obstruction at p=11 (2026-12-31).** The
+[weighted comparison and deletion argument](research/rstar11_r6_boundary/PROOF.md)
+gives at least 47,099,867 and 101,630,015 uncovered points on the respective
+normalized free boxes at dimensions 9 and 10, for arbitrary 6-admissible
+families. Together with the nine-dimensional witness and lifting,
+$$
+\boxed{r_{11}^*(9)=r_{11}^*(10)=7}.
+$$
+These values are `[proved]` with `[verified]` integer certificates. The ten-dimensional
+check rebuilds all 44,100 ordered five-entry degree pairs, enumerates the
+pair patterns and checks 114,478 integer tables, including all children of
+the 82 split nodes. No inherited shape exclusions or solver statuses are
+needed. General six-covers require $n\ge11$.
+Together with the four-dimensional 8-cover, this also gives
+$r_{11}^*(n)\in\{7,8\}$ for $5\le n\le8$.
+
+The [comparison limit](research/rstar11_r6_boundary/LIMIT.md) is `[proved]`
+with `[verified]` arithmetic. One admissible prefix on $[5]\times[7]\times[11]$
+forces the specified comparison value to be at least
+$4506625895/4460795053>1$ at every $n\ge11$, for all nonzero nonnegative residual weights,
+tail orders and fixed real schedules. Whether this prefix can be
+completed remains open. Separately, [§4](research/rstar11_r6_boundary/PROOF.md#4-指定七维前缀的延拓)
+excludes completion of the specific 720-box free-box family through
+dimension 14, even with boxes involving multiple new coordinates.
+General dimensions 11 through 14 remain `[open]`.
 
 **Finite r=5 certification at p=11.** With the same SCAL input and an exact rational Poisson-binomial DP, the recorded schedule through $n=27$ gives
 
