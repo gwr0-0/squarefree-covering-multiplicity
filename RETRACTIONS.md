@@ -76,6 +76,12 @@ does not imply the existence of a cover.
 
 ## 15. Limitation of fixed three-coordinate tests for larger tails
 
+The [S6f boundary](research/rstar7_n13/LIMIT.md) now gives a single
+prefix at $p=7,r=4$ from dimension 13 onward defeating every fixed
+uncapped test defined there, also with different tail orders and real
+thresholds on each fibre. It leaves tests chosen after observing tail
+locations open. The earlier S6c result below concerns every residual set.
+
 [S6c](STATUS.md#s6c) gives a rigorous obstruction to bounding the uncapped
 matching-box cost uniformly over all tail placements for $n\ge23$, in
 increasing tail order with tests chosen before seeing the placement.

@@ -276,6 +276,53 @@ def main() -> None:
         "< 49322514848/948191619375",
     ], "general slice obstruction")
 
+    frontier = "research/rstar7_n13"
+    for script, label, expected in [
+        ("check_shapes.py", "p=7 n=13 prefix restrictions", [
+            "All roots 1085 rows 13339 tables 12214 minimum 746647845131073728020500",
+            "Remaining unfilled 01112222 01130222 01130444 11110023 11110026 "
+            "11110122 11110222 11110224 11120222",
+            "PASS Q13: excluded 244/326 full shapes, at least 7 distinct xy,xz patterns",
+        ]),
+        ("check12.py", "p=7 n=12 fixed test on the last prefix", [
+            "PASS n=12: 62 rays x 19683 configurations, upper bound 50601552688958/50675594594625",
+        ]),
+        ("check13.py", "p=7 n>=13 fixed test limitation with arbitrary tail orders", [
+            "PASS n>=13: 17 orbits x 326876 schedules, minimum "
+            "2206557041089781248/2197971578952820125",
+        ]),
+    ]:
+        out = run(label, [sys.executable, "-B", f"{frontier}/{script}"])
+        need(out, expected, label)
+
+    out = run(
+        "p=7 dimension-13 alphabet obstructions",
+        [sys.executable, "-B", "research/rstar7_alphabets/check.py"],
+    )
+    need(out, [
+        "Last prefix 13 simple allocations, direct checks 40 special gap 11304268360098667",
+        "Last prefix 15 allocations, upper bound 5867492363106114886/5871342502569009375",
+        "Last prefix 15 allocations, upper bound 3228489796877499983/3232470136698928125",
+        "Verified 9798 weight tables",
+        "PASS Q13: first eleven primes required, at least 27 of 28 classes",
+    ], "p=7 alphabet obstructions")
+
+    out = run(
+        "p=7 dimension-13 seven-pattern reduction",
+        [sys.executable, "-B", "research/rstar7_seven/check.py"],
+    )
+    need(out, [
+        "01112222 maximum block cost 4308266911784446537/4309961044257618750",
+        "Split quadruples 480 labelled, 29 orbits",
+        "11110026 maximum block cost 497235134114645998/497303794178296875",
+        "11110224 maximum block cost 369349627243492552/369424973767224375",
+        "Joint allocations 225 maximum cost 198903274063455503/198920702093911875",
+        "Remaining split orbits 28",
+        "Verified 14449 integer weight tables",
+        "Remaining seven-pattern roots 11110026 11110222",
+        "PASS Q13: four effective xy patterns required",
+    ], "p=7 seven-pattern reduction")
+
     out = run(
         "projected integer budget limitations",
         [sys.executable, "artifacts/slice_n12/budget.py"],

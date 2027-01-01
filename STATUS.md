@@ -238,6 +238,80 @@ certified relative margin is below 0.021. The worst added uncapped cost
 under a separate uniform estimate is at least 0.052 per unit mass
 `[proved]` with exact fractions `[verified]`. This leaves new tests open.
 
+<a id="s6f"></a>
+## S6f. Necessary patterns at dimension 13 and the fixed-test boundary
+
+**[proved]** For $p=7,r=4,n=13$, any cover must use at least **19 of the
+20 available classes** across moduli $7,11,13,77,91$, including four
+distinct residues modulo 7. After any singleton removal, the $xy,xz$
+lists on the free grid must contain at least seven distinct patterns
+combined. The [proof](research/rstar7_n13/PROOF.md) allows arbitrary
+overlap. The [integer check](research/rstar7_n13/check_shapes.py)
+is [verified] with 12,214 tables. It excludes 244 of 326 filled shapes.
+The surviving list has 82 filled and nine unfilled shapes. None is
+asserted to extend to a cover.
+
+**[proved]** Dimension 13 is the first dimension at which some legal
+prefix defeats every fixed test of the [specified kind](research/rstar7_n13/LIMIT.md).
+In S6d the last case can be closed without observing the $x4$ allocation,
+with cost at most $50601552688958/50675594594625$. From dimension 13 on,
+for this same prefix any fixed nonnegative combination of uncapped
+matching-count tests has some tail placement of normalized cost at least
+$2206557041089781248/2197971578952820125>1$. Each fibre may have its own
+tail order and fixed real schedule. The [upper](research/rstar7_n13/check12.py)
+and [lower](research/rstar7_n13/check13.py) arithmetic checks are [verified].
+S6c retains its stronger quantifier over residual sets in its stated range.
+Both the general dimension-13 question and $r^*_\infty(7)$ remain [open].
+
+<a id="s6g"></a>
+## S6g. Eleven forced primes and at least 27 of 28 classes at dimension 13
+
+**[proved]** A 4-admissible cover on any thirteen distinct primes at
+least 7 must include all eleven primes from 7 through 43. Across the
+seven moduli $7,11,13,17,19,77,91$ it must use at least **27 distinct
+classes**, with four each modulo $7,11,13$. If only seven classes occur
+across $17,19$, both $xy,xz$ must retain all four patterns on every
+standard free grid. Arbitrary overlaps are allowed.
+
+**[proved]** In particular the minimum direction multiplicity is exactly
+5 for every such thirteen-prime set containing $7,11,13,17,19$ and missing
+any of $23,29,31,37,41,43$. The upper bound lifts the S5 witness.
+
+The [proof](research/rstar7_alphabets/PROOF.md) uses the S6f shape
+restrictions, keeps extra alphabet values and chooses weights after
+observing fourth-coordinate lists. The [arithmetic](research/rstar7_alphabets/check.py)
+is [verified] with 9,798 integer weight tables. The last two count
+allocations on the difficult prefix require 2,584 cases up to relabelling.
+In 40 of them the checker enumerates all 35,721 triples of lines.
+The [covering-number corollary](research/rstar7_alphabets/PROOF.md#5-覆盖数推论)
+applies to $8M$ with $M$ squarefree and coprime to 30.
+
+These tests do not exclude the standard free grid with all pairs filled.
+The thirteen-dimensional existence question and $r^*_{\infty}(7)$ remain [open].
+
+<a id="s6h"></a>
+## S6h. Four classes modulo 77 and the seven-pattern cases at dimension 13
+
+**[proved]** In the setting of S6g, every standard free grid retains
+four distinct $xy$ patterns. Thus each of $7,11,13,77$ must have four
+classes. If $xz$ has only three effective patterns, $xy$ uses a single
+$x$ value and all three $xz$ patterns avoid it. Only two of the nine
+S6f seven-pattern roots remain.
+
+- In `11110222`, $xz$ uses a single $x$ value and at least three $yz$
+  patterns are required.
+- In `11110026`, $xz$ uses two $x$ values. Both $yz$ and $xyz$ must
+  have four effective patterns, with the $yz$ lines sharing one $y$
+  value. Two $xyz$ points are forced. The other two have at most
+  [28 choices up to symmetry](research/rstar7_seven/PROOF.md#3-枚举未满方向和剩余点集).
+
+The [proof](research/rstar7_seven/PROOF.md) uses S6f and the S6g
+comparison on the standard grid. The [integer check](research/rstar7_seven/check.py)
+is [verified] with 14,449 tables, including all 15 fourth-coordinate
+allocations at the final three-$xy$ prefix. A joint test of all 225
+$x4,x5$ allocations excludes one of 29 split cases. The 82 filled S6f roots
+are outside this reduction. The general dimension-13 problem remains [open].
+
 <a id="s7"></a>
 ## S7. Shifted $r=4$ obstruction for primes at least 11
 
