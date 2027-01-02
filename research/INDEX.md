@@ -1,4 +1,4 @@
-# 研究交接总览 · 2026-12-31
+# 研究交接总览 · 2027-01-02
 
 [独立横截集](#counting) · [平方自由覆盖](#squarefree) · [大素因子覆盖](#rough) · [复现](#replay)
 
@@ -63,7 +63,7 @@
 <a id="squarefree"></a>
 ## 平方自由覆盖与单个例外模数
 
-**从 7 开始的十三维问题**　[S6f](../STATUS.md#s6f) 给出[五个模数至少使用十九个余数类的必要条件](rstar7_n13/PROOF.md)，排除 326 种填满的 $xy,xz$ 形状中的 244 种。只缺一个模式时还有 9 种候选。[固定三坐标检验](rstar7_n13/LIMIT.md)在十二维仍能处理所有前缀，从十三维起有具体前缀让这一检验失效。[S6g](../STATUS.md#s6g) 进一步证明，任意十三个不小于 7 的素数若容许四次覆盖，必须包含从 7 到 43 的所有素数，且[七个模数合计至少使用 27 个余数类](rstar7_alphabets/PROOF.md)。[S6h](rstar7_seven/PROOF.md) 在标准网格上证明模 77 的四类必须全部有效。七模式只剩两种形状，其中分散在两个 $x$ 值的情形只剩 28 个完整前缀代表。一般十三维覆盖仍为 [open]。
+**从 7 开始的十三维问题**　[S6f](../STATUS.md#s6f) 给出[五个模数至少使用十九个余数类的必要条件](rstar7_n13/PROOF.md)，排除 326 种填满的 $xy,xz$ 形状中的 244 种。只缺一个模式时还有 9 种候选。[固定三坐标检验](rstar7_n13/LIMIT.md)在十二维仍能处理所有前缀，从十三维起有具体前缀让这一检验失效。[S6g](../STATUS.md#s6g) 进一步证明，任意十三个不小于 7 的素数若容许四次覆盖，必须包含从 7 到 43 的所有素数，且[七个模数合计至少使用 27 个余数类](rstar7_alphabets/PROOF.md)。[S6h](rstar7_seven/PROOF.md) 在标准网格上证明模 77 的四类必须全部有效。七模式只剩两种形状，其中分散在两个 $x$ 值的情形只剩 28 个完整前缀代表。[S6i](rstar7_prefix_i/PROOF.md) 对八模式的困难前缀 I 保留九份平面列表的分块计数，证明 $x4,x5,x6$ 中至少两个盒子取 $x=2$。一般十三维覆盖仍为 [open]。
 
 **2026-12-31 · 从 11 开始的平方自由覆盖**　[结论与证据范围](../STATUS.md#s7)
 
@@ -86,7 +86,7 @@
 - [Stroud 外部研究审计](stroud_audit/STROUD_AUDIT_REPORT.md)与[主张台账](stroud_audit/CLAIM_LEDGER.md)记录 [computer-assisted] 结论和原生求值信任边界。版本历史更正见后续研究第 1 节。Stroud 的 $\tau_7=6$ 限制仅模数 7 可以重复。这里没有把它赋给 $r^*_\infty(7)$。外部源码及 Lean 构建缓存不随仓库分发。
 - [旧研究审稿勘误](referee_audit/ERRATA_AND_REVISED_FINDINGS.md)和[复核](referee_followup/FINDINGS.md)说明逐历史估计出错的原因。[修正补证](referee_audit/REPAIRED_D_PROOF_v2.md)取代已标作废的 v1。
 - **2026-12-26 查新**：[平方自由盒覆盖查新报告](literature_squarefree/REPORT.md)（[查询日志](literature_squarefree/QUERIES.tsv) · [关键来源](literature_squarefree/SOURCES.tsv)）。211 组查询式覆盖 arXiv、Crossref、zbMATH、OpenAlex、GitHub 与公开网页；结论为 [searched]，绝对优先权仍 [open]。最接近的是 HSW 的 $\tau_p$ 单素数重复模型、KKL 的一般有界重数定理和 Balister–Walker Mackay 的 $M$-覆盖；未发现本仓库核心数值、区间和有限证书的公开先例。引用时必须继续区分 $r^*_\infty(p)$ 与 $\tau_p$；SCAL 比较引理现已在 Lean 中验证。
-- **SCAL 审稿、Lean 形式化与证据状态（2026-12-29）**：[独立审稿报告](scal_review/REPORT.md)（ACCEPT WITH CORRECTIONS）、[Lean 形式化目录](scal_formal/README.md)和[证据状态审计](scal_review/EVIDENCE_STATUS_AUDIT.md)。审稿把 SCAL 归属于 arXiv:2611.15110v1 §2 的失真比较（Lemma 2.1、Lemma 2.5、Theorem 2.6）加 $r$-重复计数改写，不是原文直接定理；同时补出自由盒归一化、$c>2$ 延拓和 S1 所用整盒变体。归一化后的自由盒与整盒 SCAL、任意 $B_n(p)$ 覆盖到自由盒的归一化/恢复两个方向（§1.1）、存在性等价以及直接推论 `scal_of_cover` 已在 Lean 4.37.1 中证明（无 `sorry`，公理仅 `propext`、`Classical.choice`、`Quot.sound`）。证据状态审计据此撤回 S1、S3、S4、S6、S7、S8 的 “conditional on SCAL” 限定：`[proved]` 标签不变，`using SCAL` 现在指内部 Lean 已验证定理。$r^*_\infty$ 的极限提升和下游有理数/尾部证书的 Lean 形式化**尚未完成**，不宣称全机器检查。
+- **SCAL 审稿、Lean 形式化与证据状态（2026-12-29；极值定义 2027-01-02）**：[独立审稿报告](scal_review/REPORT.md)（ACCEPT WITH CORRECTIONS）、[Lean 形式化目录](scal_formal/README.md)和[证据状态审计](scal_review/EVIDENCE_STATUS_AUDIT.md)。审稿把 SCAL 归属于 arXiv:2611.15110v1 §2 的失真比较（Lemma 2.1、Lemma 2.5、Theorem 2.6）加 $r$-重复计数改写，不是原文直接定理；同时补出自由盒归一化、$c>2$ 延拓和 S1 所用整盒变体。归一化后的自由盒与整盒 SCAL、任意 $B_n(p)$ 覆盖到自由盒的归一化/恢复两个方向（§1.1）、存在性等价以及直接推论 `scal_of_cover` 已在 Lean 4.37.1 中证明（无 `sorry`，公理仅 `propext`、`Classical.choice`、`Quot.sound`）。2027-01-02 新增 [Extremal 定义与基本定理](scal_formal/EXTREMAL_NOTES.md)：连续素数索引、$r_p^*(n)$ 与 $r^*_\infty(p)$ 的定义、极值存在性、覆盖提升单调性、最终稳定与极限收敛均已在 Lean 中检查。证据状态审计据此撤回 S1、S3、S4、S6、S7、S8 的 “conditional on SCAL” 限定：`[proved]` 标签不变，`using SCAL` 现在指内部 Lean 已验证定理。下游有理数/尾部证书以及从 $U_n<1$ 推出具体数值界的 Lean 形式化**尚未完成**，不宣称全机器检查。
 
 <a id="rough"></a>
 ## 大素因子覆盖

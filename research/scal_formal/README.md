@@ -1,13 +1,17 @@
 # SCAL formalization: definitions and machine-checked proofs
 
-2026-12-29. **Status: both normalized SCAL inequalities and the review §1.1
-free-box normalization/recovery are proved in Lean.**
+2026-12-29; extremal definitions added 2027-01-02. **Status: both normalized
+SCAL inequalities, the review §1.1 free-box normalization/recovery, and the
+definitions and elementary theory of $r_p^*(n)$ and $r^*_\infty(p)$ are
+proved in Lean.**
 `SquarefreeBoxCover.scal_statement` (free boxes),
 `SquarefreeBoxCover.scal_full_statement` (singleton directions allowed),
 `SquarefreeBoxCover.normalization_free_cover`,
 `SquarefreeBoxCover.recovery_full_cover`,
 `SquarefreeBoxCover.exists_full_cover_iff_exists_free_cover`, and
-`SquarefreeBoxCover.scal_of_cover` are fully checked; there is no
+`SquarefreeBoxCover.scal_of_cover` are fully checked, as are
+`SquarefreeBoxCover.rStar`, `rStarInfty`, their existence/monotonicity lemmas,
+and the convergence theorem; there is no
 `sorry`/`admit`/custom axiom, and `lake build SCAL` succeeds.  The separate
 [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) (2026-12-29)
 withdraws the former "conditional on SCAL" qualification for S1, S3, S4,
@@ -20,9 +24,13 @@ Lean proof formalizes the normalized comparison, its distortion/counting
 ingredients, and the free-box normalization of review §1.1 (from an arbitrary
 \(r\)-admissible cover of \(B_n(p)\) to a singleton-free cover of
 \(\prod_i[p_i-r]\), together with the converse and the resulting
-`scal_of_cover` corollary).  It does **not** formalize the consecutive-prime
-specialization, the lift to \(r^*_\infty(p)\), or the downstream rational
-certificates; see “What is not here” below.  The evidence-status audit
+`scal_of_cover` corollary).  Since 2027-01-02 it also formalizes the
+consecutive-prime indexing, the definitions of \(r_p^*(n)\) and
+\(r^*_\infty(p)\), the cover-lifting monotonicity, and existence of the
+limit.  It does **not** instantiate SCAL with concrete rational schedules,
+formalize the downstream rational/analytic-tail certificates, or derive
+specific numerical bounds on \(r_p^*(n)\) from them; see “What is not here”
+below.  The evidence-status audit
 withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
 S7 and S8; the `[proved]` labels remain.
 
@@ -40,6 +48,11 @@ S7 and S8; the `[proved]` labels remain.
 - [ScalFormal/Normalization.lean](ScalFormal/Normalization.lean): the Lean
   proof of review §1.1, including both directions of the free-box
   normalization, their equivalence, and the direct `scal_of_cover` corollary.
+- [ScalFormal/Extremal.lean](ScalFormal/Extremal.lean): consecutive-prime
+  indexing, the definitions `rStar` and `rStarInfty`, their basic
+  existence/monotonicity results, and the convergence theorem.
+- [EXTREMAL_NOTES.md](EXTREMAL_NOTES.md): statement audit and scope of the
+  extremal definitions.
 - [PROOF_NOTES.md](PROOF_NOTES.md): short proof explanation and a
   lemma-to-review-section cross-reference.
 - [DEPENDENCY_GRAPH.md](DEPENDENCY_GRAPH.md): mathematical/formalization
@@ -156,6 +169,14 @@ finite-coordinate comparison sufficient for SCAL:
   (`normalization_free_cover`, `recovery_full_cover`), the cover-existence
   equivalence, and the combined corollary `scal_of_cover` for arbitrary
   \(r\)-admissible full-box covers of \(B_n(p)\).
+- **Consecutive-prime indexing and the extremal definitions**:
+  `consecutivePrime`, `primeSizes`, `rStar p n` (the least full-box
+  multiplicity for \(B_n(p)\)), and
+  `rStarInfty p` (the infimum over positive dimensions).
+- **Basic theory of the extremal multiplicity**: a minimizer exists
+  (`rStar_spec`), covers imply the bound (`rStar_le_of_cover`), boxes lift to
+  larger dimensions (`boxCastLE`), `rStar p (n+2) ≤ rStar p (n+1)`, and
+  `rStar p` converges to `rStarInfty p` (`tendsto_rStar`).
 - A self-contained finite-probability comparison argument for the two
   inequalities.  It does not rely on the paper's Lemma 2.5/Theorem 2.6 as a
   black box, and it covers all \(1\le c_i\le q_i\), not only \(c_i\le2\).
@@ -164,14 +185,13 @@ finite-coordinate comparison sufficient for SCAL:
 
 ## What is not here
 
-- **No consecutive-prime specialization or lift.**  `q`/`p` are arbitrary
-  finite coordinate sizes; the prime sequence and the limit
-  \(r^*_\infty(p)\) are specializations outside these Lean files.
-- **No downstream arithmetic certified to Lean (G3/G4).**  Repo exact rational
-  computations and tail bounds are separate checks; formalizing the
-  instantiation from `U<1` to a particular finite exclusion, and combining it
-  with the normalization to obtain the stated all-\(n\) results, is another
-  task.
+- **No concrete rational instantiation or downstream arithmetic certified to
+  Lean (G3/G4).**  The definitions and elementary theory of
+  \(r^*_\infty(p)\) are in `ScalFormal/Extremal.lean`, and `scal_of_cover`
+  can be applied to `primeSizes p n`, but repo exact rational computations and
+  tail bounds remain separate checks.  Deriving a particular finite exclusion
+  from `U<1`, and hence a specific numerical bound on `rStar` or
+  `rStarInfty`, is not formalized.
 - **No general Lorentz–Tchen/Lemma 2.5 statement.**  `convex_step_indexed`
   proves exactly the chord inequality needed for the increasing convex
   function \(\Phi(t)=(t-\delta)_+\); the general rearrangement lemma is not
@@ -183,8 +203,9 @@ finite-coordinate comparison sufficient for SCAL:
   [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws
   the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8 but
   leaves their `[proved]` labels unchanged.  The audit still does not cover
-  the downstream rational/analytic-tail certificates or the lift to
-  \(r^*_\infty(p)\) (G3/G4).
+  the downstream rational/analytic-tail certificates or the numerical
+  instantiation of G4.  The limit and lifting interface is now formalized in
+  `ScalFormal/Extremal.lean` (2027-01-02).
 
 ## How it was checked
 
@@ -197,25 +218,29 @@ lake build SCAL
 
 The build completes successfully.  The final `SCAL.lean` contains
 `#print axioms` checks for `scal_statement`, `scal_full_statement`, and the
-four normalization/corollary theorems; all report:
+four normalization/corollary theorems, together with `rStar_spec`,
+`rStar_le_iff`, `rStar_succ_le`, and `tendsto_rStarInfty`; all report:
 
 ```text
 depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-No `sorryAx` appears.  See [CHECK.txt](CHECK.txt) for the recorded output.
+No `sorryAx` appears.  The 2027-01-02 build including `ScalFormal.Extremal`
+completed successfully (6688 jobs); see [CHECK.txt](CHECK.txt) and
+[EXTREMAL_NOTES.md](EXTREMAL_NOTES.md).
 
 ## Next formalization steps
 
-1. Formalize the specialization to consecutive primes and the lift to
-   \(r^*_\infty(p)\).
+1. Use the formalized `rStar`/`rStarInfty` definitions to state and prove the
+   concrete rational instantiation of SCAL (G3) and its consequences for
+   specific dimensions.
 2. Formalize the general Lemma 2.5/Lorentz–Tchen comparison and the
    stage-union version if those structural applications are needed.
-3. Instantiate SCAL for the repository's concrete fixed schedules and combine
-   with certified rational arithmetic (G3/G4).
+3. Combine the concrete rational arithmetic (G3/G4) with the now-formalized
+   limit and lifting interface.
 
 The [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) records
 the resulting status change.  Do not further upgrade the `[proved]` labels to
-"fully machine-checked": the prime-sequence/lift definitions and the remaining
-downstream certificates still need separate formalization.  The mathematical
-attribution to Dai–Li–Li–Yi remains.
+"fully machine-checked": the downstream numerical certificates and their
+instantiation of the extremal bounds still need separate formalization.  The
+mathematical attribution to Dai–Li–Li–Yi remains.

@@ -1,6 +1,6 @@
 # SCAL proof-obligation dependency graph
 
-Updated 2026-12-29 after the independent review
+Updated 2026-12-29; extremal definitions added 2027-01-02 after the independent review
 [../scal_review/REPORT.md](../scal_review/REPORT.md) (ACCEPT WITH CORRECTIONS)
 and the subsequent Lean formalization of its §1.1 free-box normalization.
 This is a mathematical/formalization dependency map, not a verified proof DAG.
@@ -22,7 +22,7 @@ This is a mathematical/formalization dependency map, not a verified proof DAG.
 | G2e | Joint directional-convexity comparison | Dai–Li–Li–Yi §3; **not needed for SCAL** according to review §2.2 | not needed (out of this target) |
 | G2f | Extend distortion algebra from the paper's illustrative \(c\le2\) to all \(1\le c\le q\) | review §3.2 | **formalized: all `1≤c≤q` via `delta_*`, `stepWeight_*`, `fiber_stage_sum`** |
 | G3 | Choose a specific admissible \(c\) and rigorously bound \(U_n(c)<1\) | repository certificates | not formalized in Lean |
-| G4 | Instantiate SCAL for specific \((p,r,n)\), combine with G3, lift to \(r^*_\infty\) | repository STATUS claims | **not formalized in Lean**; only the general implication `scal_of_cover` is formalized |
+| G4 | Instantiate SCAL for specific \((p,r,n)\), combine with G3, lift to \(r^*_\infty\) | repository STATUS claims; `ScalFormal/Extremal.lean` | **partially formalized (2027-01-02)**: the consecutive-prime indexing, definitions of \(r_p^*(n)\) and \(r^*_\infty(p)\), cover-lifting monotonicity, and limit convergence are in Lean; the concrete numerical instantiation and the derivation of bounds from \(U_n<1\) remain **not formalized** |
 
 ## Edges
 
@@ -76,12 +76,16 @@ both the free-box and full-box normalized statements.  In particular,
 directions of review §1.1, and `scal_of_cover` combines normalization with
 G0 to obtain the scalar inequality directly from an arbitrary
 `AdmissibleFull` cover of \(B_n(p)\).  The downstream rational certificates
-G3 and their lift G4 remain outside Lean.  The 2026-12-29
+G3 and the numerical part of G4 remain outside Lean.  The definitions and
+elementary theory needed to state G4 are in
+`ScalFormal/Extremal.lean` (2027-01-02): consecutive primes, `rStar`,
+`rStarInfty`, lifting monotonicity, and convergence.  The 2026-12-29
 [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) accordingly
 withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
 S7 and S8; their `[proved]` labels remain.  The machine-checked statements
-do not include the downstream arithmetic or the lift to
-\(r^*_\infty(p)\).
+do not include the downstream arithmetic or the derivation of concrete
+numerical bounds from \(U_n<1\); the limit itself is now defined and its
+existence is proved.
 
 ## Pinning
 

@@ -1,10 +1,13 @@
 # Proof notes and review cross-reference
 
-2026-12-29.  This note records how the Lean proof works and how its
+2026-12-29; extremal definitions added 2027-01-02.  This note records how the Lean proof works and how its
 declarations relate to [../scal_review/REPORT.md](../scal_review/REPORT.md).
 The target theorems are `scal_statement` (free boxes, review §1),
 `scal_full_statement` (full boxes, review §1.2), and the free-box
 normalization/recovery of review §1.1 with its corollary `scal_of_cover`.
+The definitions and elementary theory of the extremal multiplicity are in
+[ScalFormal/Extremal.lean](ScalFormal/Extremal.lean) and
+[EXTREMAL_NOTES.md](EXTREMAL_NOTES.md).
 They are proved in [SCAL.lean](SCAL.lean) using the lemmas in
 [ScalFormal/Proof.lean](ScalFormal/Proof.lean) and
 [ScalFormal/Normalization.lean](ScalFormal/Normalization.lean).
@@ -138,9 +141,13 @@ the rows above:
   existence equivalence (`exists_full_cover_iff_exists_free_cover`); hence the
   scalar inequality for an arbitrary `AdmissibleFull` cover of `B_n(p)` is
   available as `scal_of_cover`.
-- The consecutive-prime specialization, the lift to
-  \(r^*_\infty(p)\), and the repository's exact rational certificates (G3/G4)
-  are not formalized in this directory.
+- The consecutive-prime indexing and the definitions of \(r_p^*(n)\) and
+  \(r^*_\infty(p)\), together with existence, lifting monotonicity, and
+  convergence, are formalized in
+  [ScalFormal/Extremal.lean](ScalFormal/Extremal.lean).
+- The repository's exact rational certificates and analytic tails (G3), and
+  the derivation of concrete bounds on \(r_p^*(n)\) or \(r^*_\infty(p)\) from
+  them, are not formalized in this directory.
 - The paper's full Lemma 2.5/Theorem 2.6 and the stage-union
   (`SCAL-U`, review §5.3) statement are not separately formalized; the Lean
   comparison is the self-contained special case needed for SCAL.

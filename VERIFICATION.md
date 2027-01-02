@@ -66,6 +66,7 @@ The manifest count changes whenever a file is added; the stored `MANIFEST.sha256
 - The [slice obstruction](artifacts/slice_n12/PROOF.md) checks all 35,721 line triples at a fixed center and 994 strictly positive integer margins. It exhausts the 345 cases including all 15 final slice allocations. The smallest margin is 317387115305.
 - The [budget examples](artifacts/slice_n12/BUDGET.md) evaluate a fixed test at dimension 11 and lower bounds on per-slice scalar tests at dimension 20 with exact fractions.
 - The dimension-12 checker also compares all 994 relative margins with an exact lower bound for a separate added charge at dimension 13.
+- For the [adaptive tests on prefix I](research/rstar7_prefix_i/PROOF.md), run `python3 -B research/rstar7_prefix_i/check.py` separately with NumPy 2.x and a C11 compiler (GCC or Clang on Linux or macOS). The checker compiles the integer loops under `.work/`, verifies the two-box requirement with 69 tables, and checks the full count and a surviving allocation with all 100 tables. The core replay checks the file hashes only.
 - For the [dimension-13 seven-pattern reduction](research/rstar7_seven/PROOF.md), run `python3 -B research/rstar7_n13/check_shapes.py` followed by `python3 -B research/rstar7_seven/check.py`. The latter verifies 14,449 tables, the 15 allocations on the final three-$xy$ prefix and the 480 labelled quadruples in 29 orbits for `11110026`, and the 225 joint allocations excluding one of these orbits. It imports the S6g integer routines and uses Python 3.11+, lzma and NumPy.
 - The [dimension-13 alphabet tests](research/rstar7_alphabets/PROOF.md) use the S6f shape input below. Run `python3 -B research/rstar7_n13/check_shapes.py` followed by `python3 -B research/rstar7_alphabets/check.py`. The second check verifies 9,798 tables across eight tests, including all 15 fourth-coordinate allocations on each final prefix. It uses Python 3.11+, lzma and NumPy.
 - The [p=7 dimension-13 package](research/rstar7_n13/PROOF.md) checks 12,214 integer weight tables and enumerates partial and filled pair lists. Its [fixed-test checks](research/rstar7_n13/LIMIT.md) use 62 groups of coefficients at dimension 12 and 326,876 endpoint sequences on each of 17 orbits at dimension 13. All three checks use Python 3.11+, standard-library lzma and NumPy, with no solver.
@@ -119,9 +120,13 @@ independent review [research/scal_review/REPORT.md](research/scal_review/REPORT.
 [research/scal_formal/](research/scal_formal/README.md). The
 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)
 withdraws the former conditional-on-SCAL qualification for S1, S3, S4, S6,
-S7 and S8; the `[proved]` labels remain. This check does **not** formalize
-the lift to $r^*_\infty(p)$ or the downstream rational/analytic-tail
-certificates, and does not claim the full numerical theorems are
+S7 and S8; the `[proved]` labels remain. The consecutive-prime indexing, the
+definitions of $r_p^*(n)$ and $r^*_\infty(p)$, cover-lifting monotonicity,
+and limit convergence are formalized in `ScalFormal/Extremal.lean` and
+checked by the separate `lake build SCAL`; they are not rerun by
+`verify_core.py`. This check does **not** formalize the downstream
+rational/analytic-tail certificates or the derivation of specific numerical
+bounds from $U_n<1$, and does not claim the full numerical theorems are
 machine-checked.
 
 The [Revision 3 referee programs](research/strong_blockers_revision3_referee/README.md) are preserved for reproducibility. Read the [corrections](RETRACTIONS.md) before interpreting the historical output. The two follow-up programs verify 67,756 recovery comparisons and 424 matrix distances on finite inputs. The Revision 2 referee programs run in temporary directories. The independent counting verifier uses `--verify independent_certificate.json` and does not regenerate the certificate.

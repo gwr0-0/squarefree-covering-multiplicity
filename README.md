@@ -25,7 +25,7 @@ A box fixes one residue on each coordinate in a nonempty set $S$, its **directio
 | Starting prime | What is known | Evidence |
 |---|---|---|
 | 5 | $r_5^*(n)=3$ for $n\ge8$. The explicit cover has 765 boxes and covers all 1,078,282,205 points. | [Lower bound](STATUS.md#s1) · [Witness and enumeration](STATUS.md#s2) |
-| 7 | $r_7^*(n)=5$ for $5\le n\le12$ and $4\le r^*_\infty(7)\le5$. The finite target $P(12,4)$ is excluded; conditionally, all 495 four-coordinate slab targets and 149/220 three-coordinate slab targets are excluded. | [Four classes modulo 77 and two seven-pattern cases](STATUS.md#s6h) · [Eleven forced primes and 27 of 28 classes at dimension 13](STATUS.md#s6g) · [Dimension 13 method boundary](STATUS.md#s6f) · [All-dimension lower bound](STATUS.md#s4) · [5-cover](STATUS.md#s5) · [Obstruction through 12](STATUS.md#s6d) · [Recent structural bounds](research/p7_recent_structural/REPORT.md) · [Finite $P(12,4)$ exclusion](STATUS.md#s12) · [Repair of the all-fifteen census](research/rstar7_p12_exclusion_repair/REPORT.md) · [Conditional all-slab thresholds](research/p7_allslab_threshold/README.md) · [Further structural bounds](research/p7_structural_round2/REPORT.md) · [Isolated-hole and roof bounds](research/p7_structural_round3/REPORT.md) |
+| 7 | $r_7^*(n)=5$ for $5\le n\le12$ and $4\le r^*_\infty(7)\le5$. The finite target $P(12,4)$ is excluded; conditionally, all 495 four-coordinate slab targets and 149/220 three-coordinate slab targets are excluded. | [Adaptive tests on prefix I](STATUS.md#s6i) · [Four classes modulo 77 and two seven-pattern cases](STATUS.md#s6h) · [Eleven forced primes and 27 of 28 classes at dimension 13](STATUS.md#s6g) · [Dimension 13 method boundary](STATUS.md#s6f) · [All-dimension lower bound](STATUS.md#s4) · [5-cover](STATUS.md#s5) · [Obstruction through 12](STATUS.md#s6d) · [Recent structural bounds](research/p7_recent_structural/REPORT.md) · [Finite $P(12,4)$ exclusion](STATUS.md#s12) · [Repair of the all-fifteen census](research/rstar7_p12_exclusion_repair/REPORT.md) · [Conditional all-slab thresholds](research/p7_allslab_threshold/README.md) · [Further structural bounds](research/p7_structural_round2/REPORT.md) · [Isolated-hole and roof bounds](research/p7_structural_round3/REPORT.md) |
 | 11 and above | $5\le r^*_\infty(11)\le7$ and $r_{11}^*(9)=r_{11}^*(10)=7$. The first open dimension for a 6-cover is 11. For $5\le n\le8$ the value is 7 or 8. The inherited $r=5$ baseline gives $r_{11}^*(n)\ge6$ through $n=36$. The lower bound 5 holds for all $p\ge11$ and reaches 46 for $p\ge167$. | [Status and scope](STATUS.md#s7) · [Nine-dimensional 7-cover](artifacts/p11r7n9/FINDINGS.md) · [Lower bounds at 9 and 10](research/rstar11_r6_boundary/PROOF.md) · [Comparison limit](research/rstar11_r6_boundary/LIMIT.md) · [Corrected finite sweep](research/rstar11_six_tuple/REPORT.md) · [Joint closure at n=33](research/rstar11_n33_joint/REPORT.md) · [Joint closure at n=34](research/rstar11_n34_joint/REPORT.md) · [n=36 closure](research/rstar11_n35_n36/REPORT.md) · [Prime staircase](STATUS.md#s8) |
 | 13 | $6\le r^*_\infty(13)\le10$; the finite value $r_{13}^*(3)=11$ is also proved. | [Finite upper bounds](STATUS.md#s16) · [Staircase lower bound](STATUS.md#s8) |
 | 17 | $7\le r^*_\infty(17)\le13$; the finite value $r_{17}^*(3)=13$ is also proved. | [Finite upper bounds](STATUS.md#s16) · [Staircase lower bound](STATUS.md#s8) |
@@ -46,11 +46,13 @@ standard axioms `propext`, `Classical.choice`, `Quot.sound`. The
 [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)
 therefore withdraws the former "conditional on SCAL" qualification for
 S1, S3, S4, S6, S7 and S8; the `[proved]` labels remain. The Lean theorem
-is stated for arbitrary finite coordinate sizes, so the consecutive-prime
-instance is immediate. The downstream exact rational computations,
-analytic-tail certificates, and the lift to $r^*_\infty$ are not
-formalized in Lean and keep their individual evidence descriptions; this
-is not a claim that the full numerical theorems are machine-checked.
+is stated for arbitrary finite coordinate sizes. The consecutive-prime
+indexing, the definitions of $r_p^*(n)$ and $r^*_\infty(p)$, cover-lifting
+monotonicity, and limit convergence are also formalized (2027-01-02). The
+downstream exact rational computations and analytic-tail certificates, and
+the derivation of specific numerical bounds from `U<1`, are not formalized
+in Lean and keep their individual evidence descriptions; this is not a
+claim that the full numerical theorems are machine-checked.
 
 ## Independent transversals
 

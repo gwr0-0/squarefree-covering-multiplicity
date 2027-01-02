@@ -45,13 +45,17 @@ The [evidence-status audit](research/scal_review/EVIDENCE_STATUS_AUDIT.md)
 therefore withdraws the former "conditional on SCAL" qualification for S1,
 S3, S4, S6, S7 and S8: in this file `using SCAL` now refers to the internal
 Lean-verified theorem, not an external assumption. The `[proved]` labels
-remain. This is **not** a claim that the downstream exact rational
-computations, analytic-tail certificates, or the lift to the limit
-$r^*_\infty(p)$ are formalized in Lean; those keep their individual
-evidence descriptions. The Lean theorem is stated for arbitrary finite
-coordinate sizes $p_i\ge r+2$, so the consecutive-prime instance is
-immediate. See `research/scal_review/REPORT.md` and
-`research/scal_formal/README.md`.
+remain. The consecutive-prime indexing, the definitions of $r_p^*(n)$ and
+$r^*_\infty(p)$, cover-lifting monotonicity, and convergence to the limit
+are formalized in `research/scal_formal/ScalFormal/Extremal.lean`
+(2027-01-02). This is **not** a claim that the downstream exact rational
+computations, analytic-tail certificates, or the derivation of specific
+numerical bounds from $U_n<1$ are formalized in Lean; those keep their
+individual evidence descriptions. The Lean theorem is stated for arbitrary
+finite coordinate sizes $p_i\ge r+2$, so the consecutive-prime instance is
+immediate. See `research/scal_review/REPORT.md`,
+`research/scal_formal/README.md`, and
+`research/scal_formal/EXTREMAL_NOTES.md`.
 
 <a id="s1"></a>
 ## S1. All-$n$ no-2 theorem
@@ -311,6 +315,26 @@ is [verified] with 14,449 tables, including all 15 fourth-coordinate
 allocations at the final three-$xy$ prefix. A joint test of all 225
 $x4,x5$ allocations excludes one of 29 split cases. The 82 filled S6f roots
 are outside this reduction. The general dimension-13 problem remains [open].
+
+<a id="s6i"></a>
+## S6i. A necessary slice count for prefix I at dimension 13
+
+**[proved]** On the standard free grid, suppose the first three coordinates
+of a four-cover have [prefix I](research/rstar7_n13/LIMIT.md#1-检验的定义和共同前缀),
+up to relabelling. At least two boxes across the three exact directions
+$x4,x5,x6$ must use $x=2$, the slice used by neither $xy$ nor $xz$.
+They may belong to the same direction. The corresponding moduli are
+$119,133,161$.
+
+The [proof](research/rstar7_prefix_i/PROOF.md) observes block counts on
+nine plane lists before selecting a weighted combination of fixed tests.
+It combines costs by actual tail subset even when the order varies.
+The [integer replay](research/rstar7_prefix_i/check.py) is [verified].
+The first 69 tables exclude all 4,841,015,625 padded block allocations with
+at most one such box. All 100 tables leave 496,858,875 of 38,443,359,375
+allocations, including one with both entries on $x4$. These counts concern
+the specified inequalities. Extension of prefix I and the general
+dimension-13 question remain [open].
 
 <a id="s7"></a>
 ## S7. Shifted $r=4$ obstruction for primes at least 11

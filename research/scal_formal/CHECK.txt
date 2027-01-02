@@ -1,3 +1,6 @@
+Historical records. The 2026-12-29 block below is superseded in part by the
+2027-01-02 section at the end.
+
 2026-12-29 — Lean 4.37.1 / Mathlib v4.37.1
 Environment: workspace-local toolchain; lakefile.toml and lake-manifest.json in this directory.
 
@@ -40,3 +43,26 @@ equivalence, and the combined corollary `scal_of_cover` are formalized here.
 The prime specialization, the downstream rational certificates, and the lift
 to r^*_\infty(p) are not formalized; see README.md and PROOF_NOTES.md.  No
 evidence label in STATUS.md is changed by this directory.
+
+2027-01-02 — extremal definitions and basic theory
+
+Environment: Lean 4.37.1 / Mathlib v4.37.1; ScalFormal.Extremal added to the
+ScalFormal library roots and imported by SCAL.lean.
+
+Command:
+  lake build SCAL
+
+Result:
+  Build completed successfully (6688 jobs).
+  Axiom output for the new declarations:
+    'SquarefreeBoxCover.rStar_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.rStar_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.rStar_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'SquarefreeBoxCover.tendsto_rStarInfty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+No `sorryAx` appears.  This supersedes the sentence above about the prime
+specialization and the lift: the consecutive-prime indexing, rStar,
+rStarInfty, lifting monotonicity, and convergence are now formalized.
+The downstream rational/analytic-tail certificates (G3) and the derivation of
+specific numerical bounds from U<1 remain outside Lean; see
+EXTREMAL_NOTES.md.  No evidence label in STATUS.md is changed.

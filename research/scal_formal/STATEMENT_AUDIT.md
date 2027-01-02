@@ -39,7 +39,10 @@ The questions raised in the previous draft are now answered as follows.
 2. **Does the free-box normalization yield exactly this `Admissible`
    predicate?** Yes. Review §1.1 proves the equivalence between an arbitrary
    r-admissible cover of \(B_n(p)\) and a singleton-free r-admissible cover
-   of \(\prod_i\mathrm{Fin}(p_i-r)\). This is still a paper proof, not Lean.
+   of \(\prod_i\mathrm{Fin}(p_i-r)\). The mathematical route is the review's;
+   the equivalence is formalized by `normalization_free_cover`,
+   `recovery_full_cover`, and `exists_full_cover_iff_exists_free_cover` in
+   `ScalFormal/Normalization.lean`.
 3. **Is the factor \(r(2^{K_{j-1}}-1)\) correct?** Yes. Review §3.3 explains
    the factor \(r\) from the direction cap and the \(-1\) from removing the
    empty predecessor direction (singleton directions already removed). The
@@ -106,18 +109,25 @@ statement.
 
 ## Current verification status
 
-As of 2026-12-29, `SCAL.lean` compiles under Lean 4.37.1 with Mathlib
-v4.37.1 and the normalized SCAL theorems plus the normalization/recovery
-theorems are fully proved (no `sorry`).  `#print axioms` for each of the six
-main theorems reports only `[propext, Classical.choice, Quot.sound]`; there is
-no `sorryAx`.  See [PROOF_NOTES.md](PROOF_NOTES.md) for the proof architecture
-and the declaration-to-review-section cross-reference.
+As of 2027-01-02, `SCAL.lean` compiles under Lean 4.37.1 with Mathlib
+v4.37.1 and the normalized SCAL theorems, the normalization/recovery
+theorems, and the extremal definitions/basic theory are fully proved (no
+`sorry`).  `#print axioms` for each of the six SCAL theorems and for
+`rStar_spec`, `rStar_le_iff`, `rStar_succ_le`, and `tendsto_rStarInfty`
+reports only `[propext, Classical.choice, Quot.sound]`; there is no
+`sorryAx`.  See [PROOF_NOTES.md](PROOF_NOTES.md) for the proof architecture
+and the declaration-to-review-section cross-reference, and
+[EXTREMAL_NOTES.md](EXTREMAL_NOTES.md) for the definitions
+\(r_p^*(n)\)/\(r^*_\infty(p)\) and their elementary properties.
 
 This verifies the normalized free-box inequality, the full-box inequality,
 the review §1.1 free-box normalization/recovery, the existence equivalence,
 and the direct `scal_of_cover` corollary from an arbitrary `AdmissibleFull`
-cover of `B_n(p)`.  It does **not** formalize the lift to
-\(r^*_\infty(p)\) or the downstream rational certificates.  The
+cover of `B_n(p)`.  The consecutive-prime indexing, definitions of
+\(r_p^*(n)\) and \(r^*_\infty(p)\), cover lifting monotonicity, and
+limit convergence are formalized in `ScalFormal/Extremal.lean`.  It does
+**not** instantiate SCAL with concrete rational schedules or formalize the
+downstream rational/analytic-tail certificates.  The
 [evidence-status audit](../scal_review/EVIDENCE_STATUS_AUDIT.md) withdraws
 the former conditional-on-SCAL qualifier for S1, S3, S4, S6, S7 and S8; the
 `[proved]` labels remain.

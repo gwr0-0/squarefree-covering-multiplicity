@@ -1,5 +1,17 @@
 # SCAL evidence-status audit (after Lean normalization)
 
+> Addendum 2027-01-02. This file is the 2026-12-29 audit record. The
+> subsequent [Extremal formalization](../scal_formal/EXTREMAL_NOTES.md) defines
+> \(r_p^*(n)\) and \(r^*_\infty(p)\), formalizes cover-lifting monotonicity,
+> and proves existence of the limit in
+> [../scal_formal/ScalFormal/Extremal.lean](../scal_formal/ScalFormal/Extremal.lean).
+> Therefore the second bullet under "What remains outside Lean" below is
+> superseded to that extent: limit and lifting are no longer outside Lean.
+> The downstream rational/analytic-tail certificates, the numerical
+> instantiation (G3 and the remaining part of G4), and the general
+> comparison/Lorentz–Tchen statements remain outside Lean. No evidence label
+> is upgraded by this addendum.
+
 2026-12-29. This audit answers whether the previous "conditional on SCAL"
 qualification can be withdrawn now that the Lean formalization includes the
 free-box normalization. It does not re-audit the analytic-tail inequalities,
